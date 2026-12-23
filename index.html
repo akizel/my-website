@@ -3,398 +3,321 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content="Akhil Jain — Family enterprise steward, Jain practitioner, endurance runner and institution builder. Speaker on purpose, legacy and long-horizon leadership."/>
-<meta property="og:title" content="Akhil Jain — Building for the generations after us"/>
+<meta name="description" content="I'm Akhil Jain. I run a family clothing business in India, and I write about work, sitting still and running long distances."/>
+<meta property="og:title" content="Akhil Jain"/>
+<meta property="og:description" content="I run a family clothing business in India, and I write about work, sitting still and running long distances."/>
 <meta property="og:url" content="https://akiduggar.com"/>
-<title>Akhil Jain — akiduggar.com</title>
+<title>Akhil Jain</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-img{display:block;max-width:100%}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+img{display:block;width:100%;object-fit:cover}
 :root{
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --sans:'DM Sans',system-ui,sans-serif;
-  --ink:#1a1916;--ink-mid:#4a4845;--ink-soft:#8a8780;
-  --bg:#faf9f7;--bg-warm:#f4f1ec;--bg-card:#ffffff;
-  --line:rgba(26,25,22,0.1);--line-mid:rgba(26,25,22,0.18);
-  --gold:#9a7850;--gold-pale:#f0e8dc;
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'Source Sans 3',system-ui,sans-serif;
+  --ink:#1d1d1b;--ink-mid:#55534e;
+  --bg:#ffffff;--tint:#f5f2ec;--line:#dcd8cf;
+  --accent:#8a1f3d;
 }
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:1.125rem;line-height:1.65}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-bottom:1.25rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.5rem}
+section{padding:4.5rem 0}
 /* NAV */
-nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 2.5rem;background:rgba(250,249,247,0.94);backdrop-filter:blur(8px);border-bottom:0.5px solid var(--line)}
-.nav-name{font-family:var(--serif);font-size:1.1rem;font-weight:400;letter-spacing:0.04em;color:var(--ink);text-decoration:none}
-.nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);transition:color 0.2s}
-.nav-links a:hover{color:var(--ink)}
-.nav-cta{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.55rem 1.25rem;border:0.5px solid var(--line-mid);background:transparent;color:var(--ink);cursor:pointer;transition:background 0.2s;text-decoration:none}
-.nav-cta:hover{background:var(--bg-warm)}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
-.hamburger span{width:22px;height:0.5px;background:var(--ink);display:block}
+nav{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;min-height:4rem}
+.nav-name{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--ink);text-decoration:none}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{font-size:1rem;color:var(--ink);text-decoration:none}
+.nav-links a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.hamburger{display:none;background:none;border:none;padding:10px;cursor:pointer}
+.hamburger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0}
 /* HERO */
-.hero{display:grid;grid-template-columns:1fr 1fr;min-height:88vh;align-items:center;padding:5rem 2.5rem 4rem;gap:4rem}
-.hero-tag{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:1.5rem}
-.hero-name{font-family:var(--serif);font-size:clamp(2.8rem,5.5vw,5rem);font-weight:300;line-height:1.06;letter-spacing:-0.01em;margin-bottom:2rem}
-.hero-name em{font-style:italic;color:var(--gold)}
-.hero-why{font-family:var(--serif);font-size:1.15rem;font-weight:300;font-style:italic;color:var(--ink-mid);line-height:1.75;border-left:1.5px solid var(--gold);padding-left:1.5rem;margin-bottom:2.5rem}
-.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
-.btn-primary{font-family:var(--sans);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.8rem 2rem;background:var(--ink);color:var(--bg);border:none;cursor:pointer;transition:opacity 0.2s;text-decoration:none;display:inline-block}
-.btn-primary:hover{opacity:0.78}
-.btn-secondary{font-family:var(--sans);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.8rem 2rem;background:transparent;color:var(--ink);border:0.5px solid var(--line-mid);cursor:pointer;transition:background 0.2s;text-decoration:none;display:inline-block}
-.btn-secondary:hover{background:var(--bg-warm)}
-.hero-photo-wrap{display:flex;align-items:flex-end;justify-content:center;position:relative}
-.hero-photo-frame{width:100%;max-width:420px;aspect-ratio:3/4;background:var(--bg-warm);border:0.5px solid var(--line);position:relative;overflow:hidden}
-.hero-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:top center}
-.hero-photo-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;color:var(--ink-soft);padding:2rem;text-align:center}
-.hero-photo-placeholder svg{opacity:0.22}
-.hero-photo-placeholder p{font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;line-height:1.9}
-.hero-photo-badge{position:absolute;bottom:1.5rem;left:-1.5rem;background:var(--bg-card);border:0.5px solid var(--line);padding:1rem 1.25rem;max-width:200px}
-.hero-photo-badge p{font-family:var(--serif);font-size:0.9rem;font-style:italic;color:var(--ink-mid);line-height:1.5}
-.hero-photo-badge span{display:block;margin-top:0.4rem;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold)}
-/* PILLARS */
-.pillars{display:grid;grid-template-columns:repeat(4,1fr);border-top:0.5px solid var(--line);border-bottom:0.5px solid var(--line)}
-.pillar{padding:2.5rem 2rem;border-right:0.5px solid var(--line);transition:background 0.2s}
-.pillar:last-child{border-right:none}
-.pillar:hover{background:var(--bg-warm)}
-.pillar-num{font-family:var(--serif);font-size:1.8rem;font-weight:300;color:var(--gold);line-height:1;margin-bottom:0.75rem}
-.pillar-title{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;margin-bottom:0.6rem}
-.pillar-desc{font-size:0.8rem;color:var(--ink-soft);line-height:1.7}
-/* SECTIONS */
-section{padding:5rem 2.5rem}
-.section-label{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:3rem}
-.divider{height:0.5px;background:var(--line);margin:0 2.5rem}
-/* ABOUT */
-#about{background:var(--bg)}
-.about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:5rem;align-items:start}
-.about-text h2{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:300;line-height:1.25;margin-bottom:1.75rem}
-.about-text p{font-size:0.88rem;color:var(--ink-mid);line-height:1.9;margin-bottom:1rem}
-.facts-col{display:flex;flex-direction:column;gap:1.25rem}
-.fact-card{padding:1.5rem;background:var(--bg-warm);border-left:2px solid var(--gold)}
-.fact-card-label{font-size:0.63rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:0.5rem}
-.fact-card-text{font-family:var(--serif);font-size:1rem;font-weight:300;line-height:1.55;color:var(--ink)}
-/* PHOTOS */
-#photos{background:var(--bg-warm);padding:5rem 2.5rem}
-.photo-intro{max-width:480px;margin-bottom:3rem}
-.photo-intro h2{font-family:var(--serif);font-size:2rem;font-weight:300;margin-bottom:0.75rem}
-.photo-intro p{font-size:0.85rem;color:var(--ink-soft);line-height:1.8}
-.photo-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto;gap:1px;background:var(--line-mid)}
-.photo-cell{background:var(--bg-card);overflow:hidden;position:relative;cursor:pointer}
-.photo-cell:first-child{grid-row:span 2}
-.photo-cell img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;display:block}
-.photo-cell:hover img{transform:scale(1.03)}
-.photo-cell-placeholder{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;background:var(--bg-warm);color:var(--ink-soft);padding:1.5rem;text-align:center}
-.photo-cell:first-child .photo-cell-placeholder{aspect-ratio:unset;min-height:380px}
-.photo-cell-placeholder svg{opacity:0.18}
-.photo-cell-placeholder p{font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;line-height:1.8}
-.photo-caption{position:absolute;bottom:0;left:0;right:0;padding:0.75rem 1rem;background:linear-gradient(transparent,rgba(26,25,22,0.55));color:#fff;font-size:0.72rem;letter-spacing:0.05em;opacity:0;transition:opacity 0.3s}
-.photo-cell:hover .photo-caption{opacity:1}
-@media(hover:none){.photo-caption{opacity:1}}
-.photo-add-note{margin-top:1.5rem;font-size:0.72rem;color:var(--ink-soft);font-style:italic}
-/* PRACTICE */
-#practice{background:var(--bg)}
-.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line)}
-.practice-card{background:var(--bg-card);padding:2.25rem 2rem;transition:background 0.2s}
-.practice-card:hover{background:var(--gold-pale)}
-.practice-icon{width:24px;height:24px;margin-bottom:1.25rem;color:var(--gold)}
-.practice-card h3{font-family:var(--serif);font-size:1.15rem;font-weight:400;margin-bottom:0.5rem}
-.practice-card p{font-size:0.8rem;color:var(--ink-soft);line-height:1.75}
+.hero{padding:3.5rem 0 4rem}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 0.75fr;gap:4rem;align-items:center}
+.hero h1{font-size:clamp(2.2rem,4.8vw,3.7rem);margin-bottom:1.5rem}
+.hero p{font-size:1.25rem;max-width:34em;margin-bottom:1rem}
+.hero img{aspect-ratio:4/5;object-position:top}
+.actions{display:flex;flex-wrap:wrap;gap:0.9rem;margin-top:1.75rem}
+.btn{font:600 1.05rem var(--sans);display:inline-block;padding:0.8rem 1.5rem;background:var(--accent);color:#fff;border:2px solid var(--accent);cursor:pointer;text-decoration:none}
+.btn:hover{background:#6d1730;border-color:#6d1730}
+.btn.light{background:transparent;color:var(--accent)}
+.btn.light:hover{background:var(--tint);border-color:var(--accent)}
+.btn:disabled{opacity:0.5;cursor:default}
+/* STORY CARDS */
+.cards{background:var(--tint)}
+.card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.card{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);text-decoration:none}
+.card img{aspect-ratio:4/3}
+.card .quote{aspect-ratio:4/3;background:var(--accent);color:#fff;font-family:var(--serif);font-size:1.3rem;line-height:1.35;padding:1.25rem;display:flex;align-items:center}
+.card div.text{padding:1.25rem 1.25rem 1.5rem}
+.card h3{font-size:1.35rem;margin-bottom:0.5rem}
+.card:hover h3{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.card p{font-size:1.02rem;line-height:1.5;color:var(--ink-mid)}
+/* STORIES */
+.story .wrap{display:grid;grid-template-columns:1.2fr 0.8fr;gap:4rem;align-items:start}
+.story.flip .wrap{grid-template-columns:0.8fr 1.2fr}
+.story.flip .copy{order:2}
+.story.solo .wrap{grid-template-columns:1fr;max-width:calc(42rem + 3rem)}
+.story+.story{border-top:1px solid var(--line)}
+.copy{max-width:42rem}
+.copy p{margin-bottom:1.15rem}
+.copy p:last-child{margin-bottom:0}
+blockquote{font-family:var(--serif);font-size:1.35rem;line-height:1.5;border-left:4px solid var(--accent);padding-left:1.25rem;margin:1.75rem 0}
+figure+figure{margin-top:2rem}
+figcaption{font-size:0.98rem;color:var(--ink-mid);margin-top:0.6rem}
+/* WHY */
+.why{background:var(--accent);color:#fff}
+.why .wrap{max-width:900px}
+.why p{font-size:1.2rem}
+.why blockquote{font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.35;border:none;padding:0;margin:1rem 0 0}
+/* TIMELINE */
+.timeline{list-style:none;max-width:46rem}
+.timeline li{display:grid;grid-template-columns:6.5rem 1fr;gap:1.25rem;padding:0.95rem 0;border-top:1px solid var(--line)}
+.timeline b{color:var(--accent)}
 /* SPEAKING */
-#speaking{background:var(--bg-warm)}
-.speak-inner{max-width:720px}
-.speak-inner h2{font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;font-style:italic;line-height:1.2;margin-bottom:1.5rem}
-.speak-inner p{font-size:0.88rem;color:var(--ink-mid);line-height:1.9;margin-bottom:2rem}
-.topics{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2.5rem}
-.topic{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.45rem 1rem;border:0.5px solid var(--line-mid);color:var(--ink-mid);transition:all 0.2s;cursor:default}
-.topic:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-/* JOURNEY */
-#journey{background:var(--bg)}
-.timeline{display:flex;flex-direction:column;max-width:760px}
-.tl-item{display:grid;grid-template-columns:90px 1fr;gap:2rem;padding:1.4rem 0;border-bottom:0.5px solid var(--line);align-items:baseline}
-.tl-year{font-family:var(--serif);font-size:0.85rem;color:var(--gold);font-weight:400}
-.tl-content h4{font-size:0.88rem;font-weight:500;margin-bottom:0.25rem}
-.tl-content p{font-size:0.8rem;color:var(--ink-soft);line-height:1.7}
-/* WRITING */
-#writing{background:var(--bg-warm)}
-.reflections{max-width:620px;scroll-margin-top:6rem}
-.reflections h2{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:300;line-height:1.25;margin-bottom:1rem}
-.reflections>p{font-size:0.88rem;color:var(--ink-mid);line-height:1.9;margin-bottom:1rem}
-.reflections-form .btn-primary{margin-top:1.5rem}
-/* CONTACT */
-#contact{background:var(--bg);border-top:0.5px solid var(--line)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem}
-.contact-left h2{font-family:var(--serif);font-size:2.2rem;font-weight:300;margin-bottom:1rem}
-.contact-left p{font-size:0.86rem;color:var(--ink-mid);line-height:1.9;margin-bottom:2rem}
-.social-links{display:flex;flex-direction:column}
-.social-link{display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--ink-mid);font-size:0.84rem;padding:0.9rem 0;border-bottom:0.5px solid var(--line);transition:color 0.2s}
-.social-link:first-child{border-top:0.5px solid var(--line)}
-.social-link:hover{color:var(--ink)}
-.social-link:hover .s-icon{opacity:1}
-.s-icon{width:20px;height:20px;flex-shrink:0;opacity:0.5;transition:opacity 0.2s}
-.s-handle{font-size:0.82rem}
-.s-label-text{font-size:0.63rem;color:var(--ink-soft);letter-spacing:0.08em;text-transform:uppercase;margin-left:auto}
-.contact-form{display:flex;flex-direction:column}
-.form-field{display:flex;flex-direction:column;border-bottom:0.5px solid var(--line)}
-.form-field label{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);padding:1.25rem 0 0.3rem}
-.form-field input,.form-field textarea,.form-field select{font-family:var(--sans);font-size:0.88rem;color:var(--ink);background:transparent;border:none;outline:none;padding:0.3rem 0 1rem;resize:none}
-.form-field textarea{min-height:80px}
-.form-submit{margin-top:1.75rem}
-.form-note{font-size:0.75rem;color:var(--ink-mid);line-height:1.7;margin-top:1.25rem}
-.form-result{font-size:0.88rem;line-height:1.7;margin-top:1rem}
+.topics{margin:0 0 1.5rem 1.2rem}
+.topics li{margin-bottom:0.35rem}
+/* FORMS */
+.signup{background:var(--tint)}
+.signup .copy{max-width:36rem}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.form-field{margin-bottom:1.1rem}
+.form-field label{display:block;font-weight:600;margin-bottom:0.3rem}
+.form-field input,.form-field textarea,.form-field select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #8b877e;border-radius:0;padding:0.65rem 0.75rem}
+.form-field textarea{min-height:8rem;resize:vertical}
+.form-note{font-size:0.98rem;color:var(--ink-mid);line-height:1.55;margin-top:1.1rem}
+.form-result{margin-top:1rem;font-weight:600}
 .form-result:empty{display:none}
-.form-result.ok{color:#2f6b3a}
+.form-result.ok{color:#22613a}
 .form-result.error{color:#a3281e}
-.btn-primary:disabled{opacity:0.5;cursor:default}
+.social-links{margin-top:2rem}
+.social-link{display:flex;align-items:center;gap:0.9rem;padding:0.8rem 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.social-link:hover{color:var(--accent)}
+.s-icon{width:20px;height:20px;flex-shrink:0}
+.s-label-text{margin-left:auto;font-size:0.98rem;color:var(--ink-mid)}
 /* FOOTER */
-footer{padding:2rem 2.5rem;border-top:0.5px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
-footer p{font-size:0.72rem;color:var(--ink-soft);letter-spacing:0.04em}
-footer a{color:var(--gold);text-decoration:none}
-.footer-icons{display:flex;gap:1.25rem;align-items:center}
-.footer-icons a{color:var(--ink-soft);transition:color 0.2s}
-.footer-icons a:hover{color:var(--gold)}
-/* MOBILE */
-@media(max-width:900px){.pillars{grid-template-columns:1fr 1fr}}
+footer{border-top:1px solid var(--line);padding:2rem 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-icons{display:flex;gap:1.25rem}
+.footer-icons a{color:var(--ink-mid)}
+@media(max-width:960px){.card-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:768px){
-  nav{padding:1rem 1.5rem}
-  .nav-links,.nav-cta{display:none}
-  .hamburger{display:flex}
-  nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:56px;left:0;right:0;background:var(--bg);border-bottom:0.5px solid var(--line);padding:1.5rem;gap:1.25rem}
-  .hero{grid-template-columns:1fr;padding:3rem 1.5rem;gap:2.5rem;min-height:auto}
-  .hero-photo-wrap{order:-1}
-  .hero-photo-frame{max-width:100%;aspect-ratio:4/3}
-  .hero-photo-badge{left:0.5rem}
-  section{padding:3.5rem 1.5rem}
-  .about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
-  .photo-grid{grid-template-columns:1fr 1fr}
-  .photo-cell:first-child{grid-column:span 2;grid-row:span 1}
-  footer{padding:1.5rem}
-  .divider{margin:0 1.5rem}
+  section{padding:3rem 0}
+  .hero{padding:2rem 0 3rem}
+  .hero .wrap,.story .wrap,.story.flip .wrap,.contact .wrap{grid-template-columns:1fr;gap:2rem}
+  .story.flip .copy{order:0}
+  .hero-photo{order:-1}
+  .hero img{aspect-ratio:1}
+  .nav-links{display:none}
+  .hamburger{display:block}
+  nav.open .nav-links{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:0.5rem 1.5rem 1rem}
+  nav.open .nav-links a{display:block;padding:0.65rem 0;font-size:1.15rem}
+  .timeline li{grid-template-columns:4.75rem 1fr;gap:1rem}
 }
-@media(max-width:480px){
-  .pillars{grid-template-columns:1fr}
-  .pillar{border-right:none;border-bottom:0.5px solid var(--line)}
-  .hero-name{font-size:2.5rem}
-  .photo-grid{grid-template-columns:1fr}
-  .photo-cell:first-child{grid-column:span 1}
-}
+@media(max-width:520px){.card-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <nav id="mainNav">
-  <a class="nav-name" href="#">Akhil Jain</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#photos">Moments</a></li>
-    <li><a href="#practice">Practice</a></li>
-    <li><a href="#speaking">Speaking</a></li>
-    <li><a href="#writing">Writing</a></li>
-    <li><a href="#contact">Connect</a></li>
-  </ul>
-  <a class="nav-cta" href="#contact">Invite to speak</a>
-  <button class="hamburger" aria-label="Menu" onclick="document.getElementById('mainNav').classList.toggle('open')">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="wrap">
+    <a class="nav-name" href="#home">Akhil Jain</a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#silence">Silence</a></li>
+      <li><a href="#running">Running</a></li>
+      <li><a href="#journey">Timeline</a></li>
+      <li><a href="#speaking">Speaking</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menu" onclick="document.getElementById('mainNav').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
-<!-- HERO -->
 <section class="hero" id="home">
-  <div class="hero-left">
-    <div class="hero-tag">Family enterprise · Jain practice · Institution building</div>
-    <h1 class="hero-name">Building for the<br><em>generations after us.</em></h1>
-    <p class="hero-why">"To nurture people and build enduring institutions so that future generations inherit opportunities greater than those we received."</p>
-    <div class="hero-cta">
-      <a class="btn-primary" href="#contact">Invite to speak</a>
-      <a class="btn-secondary" href="#reflections">Get one reflection a month</a>
-    </div>
-  </div>
-  <div class="hero-photo-wrap">
-    <div class="hero-photo-frame">
-      <img src="akhil.jpg" alt="Akhil Jain"/>
-    </div>
-    <div class="hero-photo-badge">
-      <p>Gurugram, India</p>
-      <span>CEO · Preparing for the board</span>
-    </div>
-  </div>
-</section>
-
-<div class="pillars">
-  <div class="pillar"><div class="pillar-num">01</div><div class="pillar-title">Family Enterprise</div><p class="pillar-desc">Two decades navigating a multi-generational apparel company from operator to steward</p></div>
-  <div class="pillar"><div class="pillar-num">02</div><div class="pillar-title">Mentor &amp; Builder</div><p class="pillar-desc">Growing people, systems and institutions with a long-horizon lens</p></div>
-  <div class="pillar"><div class="pillar-num">03</div><div class="pillar-title">Jain Practitioner</div><p class="pillar-desc">Daily Samayik, Sudarshan Kriya, Vipassana — inner practice as leadership foundation</p></div>
-  <div class="pillar"><div class="pillar-num">04</div><div class="pillar-title">Endurance Athlete</div><p class="pillar-desc">Ultra marathons, trail runs — training the mind to hold long distances</p></div>
-</div>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-label">About</div>
-  <div class="about-grid">
-    <div class="about-text">
-      <h2>Leadership shaped by a journal started in 1999.</h2>
-      <p>Akhil Jain has spent over two decades inside the real, unglamorous machinery of a family enterprise — navigating operations, governance tensions, and generational transitions in India's apparel industry. He led sales and marketing for Madame, the family's fashion brand, built a team from scratch, launched a Family Business Board and guided his family through a formal constitution process with Deloitte.</p>
-      <p>The work has not been smooth. He has written resignation letters he didn't send, started over after cash-flow crises, and learned — slowly — that the gap between vision and execution in a family business requires patience far more than strategy. That honesty is the core of what he brings to a room.</p>
-      <p>His Jain roots run deep. He attempted his first Samayik in 2004 on a Sunday morning after an overnight factory shift. The practice has continued since, alongside 15+ years of Art of Living, a 10-day Vipassana in Leh (2025), and an endurance running habit that began with a half marathon in 2018 and has extended to 50K trail events and the Athens Authentic Marathon (2024).</p>
-      <p>He became CEO in 2025, and is using the role to prepare for the next step: from executive operator to board steward, building conditions for the next generation to lead with confidence.</p>
-    </div>
-    <div class="facts-col">
-      <div class="fact-card">
-        <div class="fact-card-label">WHY — Simon Sinek framework</div>
-        <div class="fact-card-text">"To nurture people and build enduring institutions so that future generations inherit opportunities greater than those we received."</div>
-      </div>
-      <div class="fact-card">
-        <div class="fact-card-label">Samayik practice</div>
-        <div class="fact-card-text">Daily 48-minute Jain practice of equanimity. First completed in 2004, formally committed since 2022.<br><em>What I'm working towards:</em> growing from one session a day to five by age 60, in 2042.</div>
-      </div>
-      <div class="fact-card">
-        <div class="fact-card-label">Running milestones</div>
-        <div class="fact-card-text">Half marathon 2018. Full marathon 2019. Ultra 50K trail, 2022. Athens Authentic Marathon, 2024. Ironman 70.3 Bahrain, 2026.</div>
-      </div>
-      <div class="fact-card">
-        <div class="fact-card-label">Spiritual practice lineage</div>
-        <div class="fact-card-text">Art of Living since 2009 — Part 1, AMP, DSN, Sahaj Samadhi, Chakra Kriya. Vipassana, Dhamma Laddha Leh, 2025.</div>
+  <div class="wrap">
+    <div>
+      <h1>I run a family clothing business, and I write down what it teaches me.</h1>
+      <p>I'm Akhil. I joined Jain Amar more than twenty years ago with no desk and no clear job. Today I'm its managing director, and CEO of Madame, our women's fashion brand.</p>
+      <p>Outside work I run long distances, and I try to sit still for 48 minutes a day.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Invite me to speak</a>
+        <a class="btn light" href="#reflections">Get one reflection a month</a>
       </div>
     </div>
+    <div class="hero-photo"><img src="akhil.jpg" alt="Akhil Jain"/></div>
   </div>
 </section>
 
-<!-- PHOTOS -->
-<section id="photos">
-  <div class="section-label">Moments</div>
-  <div class="photo-intro">
-    <h2>A life built on long distances.</h2>
-    <p>Retreats, trails, family, forums — and the everyday practice of building something worth passing on.</p>
-  </div>
-  <div class="photo-grid">
-    <div class="photo-cell">
-      <img src="akhil-jain-india-fashion-forum-panel.jpg" alt="Akhil Jain speaking on stage at India Fashion Forum"/>
-      <div class="photo-caption">India Fashion Forum — panel conversation</div>
-    </div>
-    <div class="photo-cell">
-      <img src="akhil-jain-samayik-practice.jpg" alt="Akhil Jain in meditation practice"/>
-      <div class="photo-caption">Samayik — noticing how rarely we are truly still</div>
-    </div>
-    <div class="photo-cell">
-      <img src="akhil-jain-training-run.jpg" alt="Akhil Jain running outdoors"/>
-      <div class="photo-caption">Training miles — without music, so the mind turns inward</div>
-    </div>
-    <div class="photo-cell">
-      <img src="akhil-jain-madame-team.jpg" alt="Akhil Jain with the Madame leadership team"/>
-      <div class="photo-caption">With the Madame team</div>
-    </div>
-    <div class="photo-cell">
-      <img src="akhil-jain-with-jain-guru.jpg" alt="Akhil Jain with his Jain guru"/>
-      <div class="photo-caption">With his Jain guru</div>
+<section class="cards" id="stories">
+  <div class="wrap">
+    <h2>A few things I've learned</h2>
+    <div class="card-grid">
+      <a class="card" href="#work">
+        <img src="akhil-jain-madame-team.jpg" alt="" style="object-position:center 60%"/>
+        <div class="text"><h3>The resignation letters I never sent</h3><p>Two decades in a family business, including the bad years.</p></div>
+      </a>
+      <a class="card" href="#silence">
+        <div class="quote">"I relived office boardroom battles."</div>
+        <div class="text"><h3>Ten days without talking</h3><p>What happened at a silent retreat in Leh.</p></div>
+      </a>
+      <a class="card" href="#running">
+        <img src="akhil-jain-training-run.jpg" alt=""/>
+        <div class="text"><h3>I still start too fast</h3><p>Running since 2018, and what my own Strava notes say about it.</p></div>
+      </a>
+      <a class="card" href="#samayik">
+        <img src="akhil-jain-samayik-practice.jpg" alt=""/>
+        <div class="text"><h3>48 minutes of sitting still</h3><p>A Jain practice I began after a night shift.</p></div>
+      </a>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
+<section class="story" id="work">
+  <div class="wrap">
+    <div class="copy">
+      <h2>The resignation letters I never sent</h2>
+      <p>I joined the family company after studying at NIFT Delhi. There was no desk waiting for me, and nobody had decided what I would do. My first real project was MYG, our men's line, which I built from scratch.</p>
+      <p>Later I led sales and marketing for Madame. In 2017 I moved my family to Gurugram to set up a proper corporate office. The distance from Ludhiana caused friction. It also helped me work out what kind of leader I wanted to be.</p>
+      <p>It hasn't been smooth. I've started over after cash-flow crises. I've written resignation letters and not sent them. What I learned, slowly, is that getting from a plan to a result in a family business takes far more patience than strategy.</p>
+      <p>From 2021 to 2024 I led the work, with Deloitte, on a family constitution and a Family Business Board. They cover who decides what, who takes over, and the values we share across three generations.</p>
+      <p>I became CEO in 2025. The next step is to move from running things day to day to a board role, so that the next generation can lead.</p>
+    </div>
+    <figure><img src="akhil-jain-madame-team.jpg" alt="Akhil Jain with three colleagues in front of a Madame backdrop" loading="lazy"/><figcaption>With the Madame team</figcaption></figure>
+  </div>
+</section>
 
-<!-- PRACTICE -->
-<section id="practice">
-  <div class="section-label">Inner practice</div>
-  <div class="practice-grid">
-    <div class="practice-card">
-      <svg class="practice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="22"/></svg>
-      <h3>Jain Samayik</h3>
-      <p>Daily 48-minute practice of equanimity. First attempted in 2004 on a Sunday morning after an overnight factory shift. Formally committed since 2022. What I'm working towards: five daily sessions by age 60, in 2042. Each session is a laboratory for noticing how rarely we are truly still.</p>
-    </div>
-    <div class="practice-card">
-      <svg class="practice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75"><path d="M3 16 Q12 3 21 16"/><line x1="12" y1="16" x2="12" y2="21"/><line x1="7" y1="21" x2="17" y2="21"/></svg>
-      <h3>Sudarshan Kriya</h3>
-      <p>Breath-based practice from Art of Living, maintained since 2009 — Part 1 (three times across Ludhiana), AMP, DSN, Sahaj Samadhi, Chakra Kriya. Rishikesh and Bangalore ashrams. Practised at least once a week; consistently renewed after each retreat.</p>
-    </div>
-    <div class="practice-card">
-      <svg class="practice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75"><rect x="3" y="3" width="18" height="18"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="10" x2="12" y2="21"/></svg>
-      <h3>Vipassana</h3>
-      <p>10-day silent retreat at Dhamma Laddha, Leh — April 2025. 10.5 hours of daily practice in near-zero temperatures, taught by 82-year-old Acharya Sh. Pramod K. Bhave. The first three days replayed the CEO transition in the subconscious; by day nine, clarity arrived without effort.</p>
-    </div>
-    <div class="practice-card">
-      <svg class="practice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-      <h3>Endurance running</h3>
-      <p>First half marathon: 2018. First ultra: 50K trail, Mukteshwar 2022. Athens Authentic Marathon, 2024. Running without music leads to automatic introspection — the same insight a monk once shared about walking between destinations. The miles are a practice in themselves.</p>
+<section class="story solo" id="silence">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Ten days without talking</h2>
+      <p>In April 2025 I went to Dhamma Laddha in Leh for a ten-day silent Vipassana retreat. We meditated for ten and a half hours a day, in temperatures close to zero. Our teacher, Acharya Pramod K. Bhave, was 82.</p>
+      <p>For the first three days my mind kept replaying the move to CEO. Afterwards I wrote about it for our company newsletter:</p>
+      <blockquote>"I relived office boardroom battles, imagined conversations, even planned future events, all while sitting quietly, eyes closed. But slowly, that noise softened."</blockquote>
+      <p>By the ninth day things felt clear, and I hadn't forced it. I ended that piece like this:</p>
+      <blockquote>"You don't have to go to the mountains. You don't need ten days of silence. You just need a few moments of sincerity, consistently."</blockquote>
     </div>
   </div>
 </section>
 
-<!-- SPEAKING -->
-<section id="speaking">
-  <div class="speak-inner">
-    <div class="section-label">Speaking &amp; panels</div>
-    <h2>The conversations worth having<br>in a room that's ready for them.</h2>
-    <p>Akhil speaks from lived experience at the intersection of family enterprise governance, Jain spiritual practice, and purposeful leadership. That includes the parts that went badly: the resignation letters he never sent, the restarts after cash-flow crises, and how slowly he learned that patience matters more than strategy. He does not lecture from a safe distance — he thinks with a room.</p>
-    <p>Rooms he has learned in so far include IIM-A growth accelerator programmes, JITO Mahakumbh, Economic Times forums, and LPU. He is available for panels, leadership retreats, family business conclaves, and college forums. He accepts both paid and unpaid invitations; if you have a budget, mention it when you write.</p>
-    <div class="topics">
-      <div class="topic">Finding your WHY</div>
-      <div class="topic">Family enterprise governance</div>
-      <div class="topic">Spiritual practice &amp; leadership</div>
-      <div class="topic">Stewardship vs ownership</div>
-      <div class="topic">CEO to Board transitions</div>
-      <div class="topic">Multi-generational institutions</div>
-      <div class="topic">Inner work as strategy</div>
-      <div class="topic">Legacy &amp; long-horizon thinking</div>
-      <div class="topic">Running as a leadership metaphor</div>
-      <div class="topic">Family charter &amp; governance</div>
+<section class="story" id="running">
+  <div class="wrap">
+    <div class="copy">
+      <h2>I still start too fast</h2>
+      <p>I started running because of a high cholesterol reading. I ran my first half marathon in December 2018 and a full marathon the year after.</p>
+      <p>In September 2022 I ran my first ultra, 50 km of trail at Mukteshwar in Uttarakhand. It took me 6 hours and 19 minutes, and I came 7th.</p>
+      <p>You'd think I would know how to pace myself by now. This is the note I left on Strava after the 2026 Mumbai Marathon:</p>
+      <blockquote>"HM-1 amazing<br>HM-2 struggle"</blockquote>
+      <p>And this is from an 80 km training ride five months later:</p>
+      <blockquote>"First hour - Amazing<br>Next hours - Dead"</blockquote>
+      <p>In December 2026 I finished my first Ironman 70.3, in Bahrain, in 7 hours and 45 minutes.</p>
+      <p>I run without music. After a while I start looking inward without trying to.</p>
     </div>
-    <a class="btn-primary" href="#contact">Invite Akhil to speak</a>
+    <figure><img src="akhil-jain-training-run.jpg" alt="Akhil Jain running in a park, pointing at the camera" loading="lazy"/><figcaption>A training run</figcaption></figure>
   </div>
 </section>
 
-<!-- JOURNEY -->
+<section class="story flip" id="samayik">
+  <div class="wrap">
+    <div class="copy">
+      <h2>48 minutes of sitting still</h2>
+      <p>Samayik is a Jain practice. You sit for 48 minutes and try to stay even-minded, whatever comes up.</p>
+      <p>I did my first one on a Sunday morning in 2004, after a night shift at the factory. I had been meaning to do it all year. In 2022 I made a formal commitment to it.</p>
+      <p>Mostly it shows me how rarely I'm still.</p>
+      <p><strong>What I'm working towards:</strong> going from one session a day to five by the time I turn 60, in 2042.</p>
+      <p>I also practise Sudarshan Kriya, a breathing technique I learned through the Art of Living in 2009. I do it at least once a week.</p>
+    </div>
+    <div>
+      <figure><img src="akhil-jain-samayik-practice.jpg" alt="Akhil Jain sitting cross-legged with his eyes closed" loading="lazy"/><figcaption>Samayik</figcaption></figure>
+      <figure><img src="akhil-jain-with-jain-guru.jpg" alt="Akhil Jain smiling with his Jain guru" loading="lazy"/><figcaption>With my Jain guru</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <p>I used Simon Sinek's Find Your Why exercise to put my reason for doing all this into one sentence:</p>
+    <blockquote>"To nurture people and build enduring institutions so that future generations inherit opportunities greater than those we received."</blockquote>
+  </div>
+</section>
+
 <section id="journey">
-  <div class="section-label">Journey</div>
-  <div class="timeline">
-    <div class="tl-item"><div class="tl-year">1999</div><div class="tl-content"><h4>Begins writing his autobiography</h4><p>A journal that has run continuously since age 17, tracking business, family, friendship, and the slow evolution of a worldview. This website is partly drawn from it.</p></div></div>
-    <div class="tl-item"><div class="tl-year">2001–02</div><div class="tl-content"><h4>Joins the family enterprise</h4><p>Joins Jain Amar Clothing after studying at NIFT Delhi. Starts with no desk and no clear role. Launches MYG, the men's line — his first independent unit — and carves a path from scratch.</p></div></div>
-    <div class="tl-item"><div class="tl-year">2004</div><div class="tl-content"><h4>First Samayik</h4><p>Completes his first 48-minute Jain Samayik on a Sunday morning after an overnight factory shift — a moment he had been circling all year. The practice, once started, does not stop.</p></div></div>
-    <div class="tl-item"><div class="tl-year">2007</div><div class="tl-content"><h4>Marriage to Sumedha</h4><p>Meets and marries Sumedha in January — a partnership he describes as his most reliable anchor. She later becomes the company's head of marketing and e-commerce.</p></div></div>
-    <div class="tl-item"><div class="tl-year">2009–24</div><div class="tl-content"><h4>Art of Living — deepening practice</h4><p>15 years of continuous programmes: Part 1 (three times), AMP, DSN, Sahaj Samadhi, Yoga Level 1, Chakra Kriya. Sudarshan Kriya becomes an at-least-weekly practice that outlasts every disruption.</p></div></div>
-    <div class="tl-item"><div class="tl-year">2017</div><div class="tl-content"><h4>Shift to Gurugram</h4><p>Moves family to Gurugram and builds a proper corporate office. The distance from Ludhiana creates friction — and eventually clarity about what kind of leader he wants to be.</p></div></div>
-    <div class="tl-item"><div class="tl-year">2018–22</div><div class="tl-content"><h4>Running as practice</h4><p>First half marathon (Dec 2018) after a high cholesterol reading. Full marathon 2019. Ultra marathon debut — 50K trail, Mukteshwar 2022, where he ranked 7th. What outlasts the ranking is the lesson: the discipline of endurance sport reshapes his relationship with patience and process.</p></div></div>
-    <div class="tl-item"><div class="tl-year">2021–24</div><div class="tl-content"><h4>Family charter &amp; governance</h4><p>Initiates and leads a multi-year process with Deloitte to create a Family Business Board and formal family constitution for Jain Amar — covering decision rights, succession, and shared values across three generations.</p></div></div>
-    <div class="tl-item"><div class="tl-year">2024</div><div class="tl-content"><h4>Athens Marathon &amp; Find Your WHY</h4><p>Runs the Athens Authentic Marathon in November. Completes Simon Sinek's Find Your Why process — crystallising a purpose that had been taking shape across twenty-five years of journal writing.</p></div></div>
-    <div class="tl-item"><div class="tl-year">2025</div><div class="tl-content"><h4>Vipassana, Leh &amp; elevation to CEO</h4><p>10-day silent retreat at Dhamma Laddha, Leh in April. Formally elevated to CEO of Jain Amar Clothing. The deepening of inner practice alongside the assumption of highest executive responsibility is, for him, the point.</p></div></div>
-    <div class="tl-item"><div class="tl-year">2025</div><div class="tl-content"><h4>Independent Director registration</h4><p>Joins the Independent Director's Databank of the Indian Institute of Corporate Affairs in November — a formal step towards board service beyond the family enterprise.</p></div></div>
-    <div class="tl-item"><div class="tl-year">2026</div><div class="tl-content"><h4>Ironman 70.3 Bahrain</h4><p>Completes his first Ironman 70.3 in December — a 1.9 km swim, 90 km ride and 21.1 km run in 7 hours 45 minutes, a year after training began.</p></div></div>
-    <div class="tl-item"><div class="tl-year">Now</div><div class="tl-content"><h4>CEO → Board</h4><p>Deliberately building the transition from executive operator to board steward. The goal: create conditions for the next generation to lead — and to have something worth saying publicly about what that actually requires.</p></div></div>
+  <div class="wrap">
+    <h2>How I got here</h2>
+    <ul class="timeline">
+      <li><b>1999</b><span>I start writing my life story, aged 17. I'm still adding to it, and parts of this site come from it.</span></li>
+      <li><b>2001–02</b><span>I finish at NIFT Delhi and join the family company.</span></li>
+      <li><b>2004</b><span>My first Samayik.</span></li>
+      <li><b>2007</b><span>I marry Sumedha, the person I rely on most. She later becomes our head of marketing and e-commerce.</span></li>
+      <li><b>2009</b><span>My first Art of Living course.</span></li>
+      <li><b>2017</b><span>We move to Gurugram.</span></li>
+      <li><b>2018</b><span>My first half marathon.</span></li>
+      <li><b>2021–24</b><span>We write our family constitution and set up a Family Business Board.</span></li>
+      <li><b>2022</b><span>My first ultra, at Mukteshwar.</span></li>
+      <li><b>2024</b><span>I run the Athens Marathon, on the original course.</span></li>
+      <li><b>2025</b><span>I become CEO, and spend ten days in silence in Leh. In November I register with the Independent Director's Databank, a first step towards serving on boards outside the family.</span></li>
+      <li><b>2026</b><span>My first Ironman 70.3, in Bahrain.</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- WRITING -->
-<section id="writing">
-  <div class="section-label">Writing</div>
-  <div class="reflections" id="reflections">
-    <h2>Get one reflection a month.</h2>
-    <p>One short note from Akhil on purpose, family stewardship, or the place where inner practice meets long-horizon leadership. No event or invitation needed.</p>
-    <form class="reflections-form" id="reflectionsForm" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="c4a705f4-d1b7-4c0e-a686-3ae568bbd922">
-      <input type="hidden" name="subject" value="Monthly reflection sign-up">
-      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
-      <div class="form-field">
-        <label for="remail">Email address</label>
-        <input type="email" id="remail" name="email" placeholder="name@example.com" pattern=".+@.+\..+" autocomplete="email" required>
-      </div>
-      <button type="submit" class="btn-primary">Sign up</button>
-      <p class="form-note">Your email address reaches Akhil through Web3Forms, a form delivery service, and is used only to send the monthly reflection. Reply to any of them to stop.</p>
-      <p class="form-result" role="status"></p>
-    </form>
+<section class="story flip" id="speaking" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Ask me to speak</h2>
+      <p>I'd rather think with a room than lecture it. I've spoken at IIM Ahmedabad's growth accelerator programmes, JITO Mahakumbh, Economic Times forums and LPU. I talk about what went wrong as well as what worked.</p>
+      <p>These are the subjects I know from experience:</p>
+      <ul class="topics">
+        <li>How a business family agrees its own rules</li>
+        <li>Moving from CEO to the board</li>
+        <li>Owning a company versus looking after it</li>
+        <li>Finding your WHY</li>
+        <li>What meditation and long runs have to do with work</li>
+      </ul>
+      <p>Some events have a speaker budget and some don't. Tell me which yours is when you write.</p>
+      <p><a class="btn" href="#contact">Invite me to speak</a></p>
+    </div>
+    <figure><img src="akhil-jain-india-fashion-forum-panel.jpg" alt="Akhil Jain speaking into a microphone on stage" loading="lazy"/><figcaption>On a panel at India Fashion Forum</figcaption></figure>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-grid">
-    <div class="contact-left">
-      <div class="section-label">Connect</div>
-      <h2>Let's think together.</h2>
-      <p>Whether you're curating a panel, running a leadership programme, or want to exchange ideas — reach out. Akhil accepts both paid and unpaid speaking invitations, and you don't need an event to write.</p>
+<section class="signup" id="reflections">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Get one reflection a month</h2>
+      <p>I'll send you one short note a month about work, family or practice.</p>
+      <form id="reflectionsForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="c4a705f4-d1b7-4c0e-a686-3ae568bbd922">
+        <input type="hidden" name="subject" value="Monthly reflection sign-up">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
+        <div class="form-field">
+          <label for="remail">Your email</label>
+          <input type="email" id="remail" name="email" pattern=".+@.+\..+" autocomplete="email" required>
+        </div>
+        <button type="submit" class="btn">Sign up</button>
+        <p class="form-note">Your address comes to me through a service called Web3Forms. I'll only use it to send you the note. Reply to any of them if you want to stop.</p>
+        <p class="form-result" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Write to me</h2>
+      <p>Invite me to an event, ask me a question, or tell me about your own family business. You don't need a formal reason.</p>
       <div class="social-links">
-        <a class="social-link" href="https://akiduggar.com" target="_blank">
-          <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span class="s-handle">akiduggar.com</span><span class="s-label-text">Web</span>
-        </a>
         <a class="social-link" href="https://instagram.com/akiduggar" target="_blank">
           <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           <span class="s-handle">@akiduggar</span><span class="s-label-text">Instagram</span>
@@ -409,78 +332,53 @@ footer a{color:var(--gold);text-decoration:none}
         </a>
       </div>
     </div>
-    <div>
-      <div class="section-label" style="margin-bottom:1.5rem">Send a message</div>
-      <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-
-    <!-- Hidden Web3Forms fields -->
-    <input type="hidden" name="access_key" value="c4a705f4-d1b7-4c0e-a686-3ae568bbd922">
-    <input type="hidden" name="subject" value="New Contact Form Submission">
-    <input type="checkbox" name="botcheck" style="display:none">
-
-    <div class="form-field">
+    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="c4a705f4-d1b7-4c0e-a686-3ae568bbd922">
+      <input type="hidden" name="subject" value="New Contact Form Submission">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
+      <div class="form-field">
         <label for="fname">Your name</label>
-        <input type="text" id="fname" name="name" placeholder="Full name" required>
-    </div>
-
-    <div class="form-field">
-        <label for="femail">Email address</label>
-        <input type="email" id="femail" name="email" placeholder="i.e. name@company.com" pattern=".+@.+\..+" required>
-    </div>
-
-    <div class="form-field">
-        <label for="forg">Organisation &amp; context</label>
-        <input type="text" id="forg" name="organisation" placeholder="Where are you writing from?" required>
-    </div>
-
-    <div class="form-field">
-        <label for="ftype">Type of enquiry</label>
-
+        <input type="text" id="fname" name="name" autocomplete="name" required>
+      </div>
+      <div class="form-field">
+        <label for="femail">Your email</label>
+        <input type="email" id="femail" name="email" pattern=".+@.+\..+" autocomplete="email" required>
+      </div>
+      <div class="form-field">
+        <label for="forg">Where you work or study</label>
+        <input type="text" id="forg" name="organisation" autocomplete="organization" required>
+      </div>
+      <div class="form-field">
+        <label for="ftype">What is it about?</label>
         <select id="ftype" name="type" required>
-            <option value="" disabled selected>Select one</option>
-            <option>A question for Akhil</option>
-            <option>Speaking / panel invitation</option>
-            <option>College / forum event</option>
-            <option>Mentoring conversation</option>
-            <option>Media / press enquiry</option>
-            <option>General conversation</option>
-        </select> 
-    </div>
-
-    <div class="form-field">
+          <option value="" disabled selected>Choose one</option>
+          <option>A question for Akhil</option>
+          <option>Speaking / panel invitation</option>
+          <option>College / forum event</option>
+          <option>Mentoring conversation</option>
+          <option>Media / press enquiry</option>
+          <option>General conversation</option>
+        </select>
+      </div>
+      <div class="form-field">
         <label for="fmsg">Your message</label>
-
-        <textarea
-            id="fmsg"
-            name="message"
-            placeholder="Your question, or a little about your event"
-            required></textarea>
-    </div>
-
-    <div class="form-submit">
-
-        <button
-            type="submit"
-            class="btn-primary">
-            Send Message
-        </button>
-
-        <p class="form-note">Your message reaches Akhil through Web3Forms, a form delivery service. Your details are used only to reply to you, and you won't be added to a mailing list.</p>
-        <p class="form-result" role="status"></p>
-
-    </div>
-
-</form>
-    </div>
+        <textarea id="fmsg" name="message" required></textarea>
+      </div>
+      <button type="submit" class="btn">Send</button>
+      <p class="form-note">Your message comes to me through a service called Web3Forms. I'll only use your details to reply, and I won't add you to a mailing list.</p>
+      <p class="form-result" role="status"></p>
+    </form>
   </div>
 </section>
 
 <footer>
-  <p>© 2026 Akhil Jain &nbsp;·&nbsp; <a href="https://akiduggar.com">akiduggar.com</a> &nbsp;·&nbsp; Gurugram, India</p>
-  <div class="footer-icons">
+  <div class="wrap">
+    <p>© 2026 Akhil Jain, Gurugram, India</p>
+    <div class="footer-icons">
     <a href="https://instagram.com/akiduggar" target="_blank" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
     <a href="https://linkedin.com/in/akhilduggarjain" target="_blank" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
     <a href="https://x.com/akiduggar" target="_blank" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+  </div>
   </div>
 </footer>
 
@@ -517,7 +415,7 @@ function handleForm(id, successText) {
             form.reset();
         } catch (err) {
             console.error("Form submission failed:", err);
-            show("Sorry, that didn't send. Nothing you typed has been lost, so please try again, or reach Akhil on LinkedIn.", "error");
+            show("Sorry, that didn't send. Nothing you typed has been lost, so please try again, or message me on LinkedIn.", "error");
         } finally {
             button.disabled = false;
             button.textContent = label;
@@ -525,8 +423,8 @@ function handleForm(id, successText) {
     });
 }
 
-handleForm("contactForm", "Thank you. Your message has been sent to Akhil.");
-handleForm("reflectionsForm", "Thank you. You're on the list for the monthly reflection.");
+handleForm("contactForm", "Thank you. Your message is on its way to me.");
+handleForm("reflectionsForm", "Thank you. You're on the list.");
 </script>
 </body>
 </html>
