@@ -8,129 +8,292 @@
 <meta property="og:description" content="I run a family clothing business in India, and I write about work, sitting still and running long distances."/>
 <meta property="og:url" content="https://akiduggar.com"/>
 <title>Akhil Jain</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet"/>
+<meta name="theme-color" content="#bcb6b1"/>
+<link rel="preload" href="fonts/source-serif-400.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin/>
+<script>document.documentElement.classList.add("js")</script>
 <style>
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-400.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-600.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-display:swap;src:url(fonts/source-serif-400.woff2) format("woff2")}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:5rem}
-img{display:block;width:100%;object-fit:cover}
 :root{
-  --serif:'Source Serif 4',Georgia,serif;
-  --sans:'Source Sans 3',system-ui,sans-serif;
-  --ink:#1d1d1b;--ink-mid:#55534e;
-  --bg:#ffffff;--tint:#f5f2ec;--line:#dcd8cf;
+  --sans:Figtree,system-ui,sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  --ink:#1f1a1c;--ink-mid:#5b5355;
+  --studio:#bcb6b1;      /* the backdrop of the portrait */
+  --night:#260a18;
+  --sun:#ffe08a;         /* first light, and the running section */
+  --plum:#6a2c45;        /* the wall behind the guru photo */
   --accent:#8a1f3d;
+  --line:#e4dedb;
+  --round:8px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --gutter:max(1.5rem,calc((100vw - 1180px)/2));
 }
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:1.125rem;line-height:1.65}
+html{scroll-behavior:smooth;scroll-padding-top:6rem;-webkit-text-size-adjust:100%}
+body{font:400 1.125rem/1.6 var(--sans);background:#fff;color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+img{height:auto}
 a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;text-wrap:balance}
-h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-bottom:1.25rem}
-.wrap{max-width:1120px;margin:0 auto;padding:0 1.5rem}
-section{padding:4.5rem 0}
-/* NAV */
-nav{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;min-height:4rem}
-.nav-name{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--ink);text-decoration:none}
-.nav-links{display:flex;gap:1.75rem;list-style:none}
-.nav-links a{font-size:1rem;color:var(--ink);text-decoration:none}
-.nav-links a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
-.hamburger{display:none;background:none;border:none;padding:10px;cursor:pointer}
-.hamburger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0}
-/* HERO */
-.hero{padding:3.5rem 0 4rem}
-.hero .wrap{display:grid;grid-template-columns:1.25fr 0.75fr;gap:4rem;align-items:center}
-.hero h1{font-size:clamp(2.2rem,4.8vw,3.7rem);margin-bottom:1.5rem}
-.hero p{font-size:1.25rem;max-width:34em;margin-bottom:1rem}
-.hero img{aspect-ratio:4/5;object-position:top}
-.actions{display:flex;flex-wrap:wrap;gap:0.9rem;margin-top:1.75rem}
-.btn{font:600 1.05rem var(--sans);display:inline-block;padding:0.8rem 1.5rem;background:var(--accent);color:#fff;border:2px solid var(--accent);cursor:pointer;text-decoration:none}
-.btn:hover{background:#6d1730;border-color:#6d1730}
-.btn.light{background:transparent;color:var(--accent)}
-.btn.light:hover{background:var(--tint);border-color:var(--accent)}
-.btn:disabled{opacity:0.5;cursor:default}
-/* STORY CARDS */
-.cards{background:var(--tint)}
-.card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
-.card{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);text-decoration:none}
-.card img{aspect-ratio:4/3}
-.card .quote{aspect-ratio:4/3;background:var(--accent);color:#fff;font-family:var(--serif);font-size:1.3rem;line-height:1.35;padding:1.25rem;display:flex;align-items:center}
-.card div.text{padding:1.25rem 1.25rem 1.5rem}
-.card h3{font-size:1.35rem;margin-bottom:0.5rem}
-.card:hover h3{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
-.card p{font-size:1.02rem;line-height:1.5;color:var(--ink-mid)}
-/* STORIES */
-.story .wrap{display:grid;grid-template-columns:1.2fr 0.8fr;gap:4rem;align-items:start}
-.story.flip .wrap{grid-template-columns:0.8fr 1.2fr}
-.story.flip .copy{order:2}
-.story.solo .wrap{grid-template-columns:1fr;max-width:calc(42rem + 3rem)}
-.story+.story{border-top:1px solid var(--line)}
-.copy{max-width:42rem}
-.copy p{margin-bottom:1.15rem}
-.copy p:last-child{margin-bottom:0}
-blockquote{font-family:var(--serif);font-size:1.35rem;line-height:1.5;border-left:4px solid var(--accent);padding-left:1.25rem;margin:1.75rem 0}
-figure+figure{margin-top:2rem}
-figcaption{font-size:0.98rem;color:var(--ink-mid);margin-top:0.6rem}
-/* WHY */
-.why{background:var(--accent);color:#fff}
-.why .wrap{max-width:900px}
-.why p{font-size:1.2rem}
-.why blockquote{font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.35;border:none;padding:0;margin:1rem 0 0}
-/* TIMELINE */
-.timeline{list-style:none;max-width:46rem}
-.timeline li{display:grid;grid-template-columns:6.5rem 1fr;gap:1.25rem;padding:0.95rem 0;border-top:1px solid var(--line)}
-.timeline b{color:var(--accent)}
-/* SPEAKING */
-.topics{margin:0 0 1.5rem 1.2rem}
-.topics li{margin-bottom:0.35rem}
-/* FORMS */
-.signup{background:var(--tint)}
-.signup .copy{max-width:36rem}
-.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(2.2rem,5vw,3.9rem);margin-bottom:1.75rem}
+section{position:relative;padding:clamp(5rem,11vw,9rem) var(--gutter)}
+.copy{max-width:36rem}
+.copy p{margin-bottom:1.15rem;text-wrap:pretty}
+.copy>:last-child{margin-bottom:0}
+blockquote{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.05rem);line-height:1.32;letter-spacing:-.012em;margin:2.25rem 0;text-wrap:pretty}
+figcaption{font-size:.95rem;color:var(--ink-mid);margin-top:.9rem}
+.frame{overflow:hidden;border-radius:var(--round)}
+.frame img{width:100%;height:100%;object-fit:cover}
+
+/* Buttons */
+.btn{display:inline-block;font:600 1.05rem/1.2 var(--sans);padding:.95rem 1.5rem;border-radius:5px;border:0;background:var(--accent);color:#fff;text-decoration:none;cursor:pointer;transition:background-color .2s}
+.btn.light{background:#ffffffb8;color:var(--ink)}
+.btn:disabled{opacity:.55;cursor:default}
+@media(hover:hover){.btn:hover{background:#6d1730}.btn.light:hover{background:#fff}}
+
+/* Menu: plain text on the page. It steps aside as you read down and returns when you scroll up,
+   wearing the colour of the section you are in. */
+nav{position:fixed;z-index:10;inset:0 0 auto;color:var(--ink);transition:transform .45s var(--ease)}
+nav.solid{background:var(--ground,#fff)}
+nav.dark{color:#fff}
+nav.away:not(.open,:focus-within){transform:translateY(-101%)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:4.75rem;padding:0 var(--gutter)}
+.nav-name{font:400 1.5rem/1 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{display:block;padding:.6rem 0;font-size:1.05rem;color:inherit;text-decoration:none;background:linear-gradient(90deg,currentColor 65%,#0000 0) 0 85%/9px 2px repeat-x;background-size:9px 0}
+.nav-links a[aria-current]{background-size:9px 2px}
+@media(hover:hover){.nav-links a:hover{background-size:9px 2px}}
+.hamburger{display:none;width:44px;height:44px;margin-right:-11px;border:0;background:none;color:inherit;cursor:pointer}
+.hamburger span{display:block;width:22px;height:2px;margin:6px auto;background:currentColor;transition:transform .35s var(--ease)}
+
+/* Opening: the page takes the colour of the portrait's backdrop, so the photo has no edges */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:3rem;align-items:end;min-height:min(100svh,60rem);padding-top:7rem;padding-bottom:0;background:var(--studio);clip-path:ellipse(140% 100% at 50% 0);overflow:clip}
+.hero-text{align-self:center;padding-bottom:4rem}
+h1{font-size:clamp(2.55rem,5.7vw,5rem);margin-bottom:1.75rem}
+.hero-text p{text-wrap:pretty;font-size:1.2rem;line-height:1.5;max-width:31em;margin-bottom:.9rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.hero-photo{align-self:end}
+.hero-photo img{width:auto;max-width:none;height:min(84svh,50rem,58vw);margin-left:50%;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
+
+/* Four ways in */
+.card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3.5rem}
+.card{display:block;color:var(--ink);text-decoration:none}
+.card:nth-child(even){margin-top:3.5rem}
+.card .frame{aspect-ratio:3/4;position:relative}
+.card .frame>*{transition:transform .9s var(--ease)}
+.card h3{font-size:1.6rem;line-height:1.15;margin:1.2rem 0 .5rem}
+.card p{font-size:1.02rem;line-height:1.45;color:var(--ink-mid)}
+.quote{display:flex;align-items:flex-start;height:100%;padding:1.5rem;background:linear-gradient(#260a18,#6d1c38 48%,#d8604a 78%,#ffc06a);color:#fff;font-family:var(--serif);font-size:1.65rem;line-height:1.22}
+.card .frame svg{position:absolute;left:0;bottom:0;width:100%;height:34%}
+@media(hover:hover){.card:hover .frame>img,.card:hover .frame>svg{transform:scale(1.06)}.card:hover h3{color:var(--accent)}}
+
+/* Work */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2.5rem,7vw,7rem);align-items:start}
+.split figure{position:sticky;top:6.5rem}
+.work .frame{aspect-ratio:4/5;max-height:76svh;width:100%}
+
+/* Silence: dusk, night, then sunrise over the ridge */
+.silence{color:#fbeef0;padding-top:clamp(17rem,30vw,25rem);padding-bottom:0;overflow:clip;background:linear-gradient(#fff,#fdeadb 5rem,#f2b195 9rem,#b9485a 13rem,#5e1a38 17rem,var(--night) 23rem,var(--night) calc(100% - 38rem),#651934 calc(100% - 25rem),#d4553f calc(100% - 14rem),#ffb65c calc(100% - 6rem))}
+.silence .copy{position:relative;z-index:1;margin:0 auto;max-width:42rem}
+.scene{position:relative;height:clamp(20rem,44vw,38rem);margin:0 calc(var(--gutter)*-1)}
+.scene svg{position:absolute;left:0;bottom:-1px;width:100%}
+.scene .far{height:64%}.scene .mid{height:44%}.scene .near{height:22%}
+.sun{position:absolute;left:62%;bottom:34%;width:clamp(6rem,13vw,11rem);aspect-ratio:1;border-radius:50%;background:#ffe9a6}
+
+/* Running: daylight */
+.running{padding-top:clamp(2rem,5vw,4rem);background:linear-gradient(var(--sun),#ffe9ab 45%,#fff)}
+.running .split{grid-template-columns:.95fr 1.05fr}
+.running .copy{order:2}
+.running .frame{aspect-ratio:1;margin-left:calc(var(--gutter)*-1);border-radius:0 var(--round) var(--round) 0}
+.running blockquote{margin:1.5rem 0 1.75rem}
+
+/* Samayik: one mark for each of the 48 minutes */
+.samayik .split{align-items:center;grid-template-columns:1fr 1fr}
+.samayik .copy{order:2}
+.samayik figure{position:static;text-align:center}
+.dial{position:relative;width:min(100%,33rem);aspect-ratio:1;margin:auto}
+.dial .breath{position:absolute;inset:9%;border-radius:50%;background:#f8dcd2}
+.dial .frame{position:absolute;inset:13%;border-radius:50%}
+.dial .frame img{object-position:50% 20%}
+.dial i{position:absolute;left:50%;top:50%;width:3px;height:4.2%;margin-left:-1.5px;border-radius:3px;background:var(--accent);transform:rotate(calc(var(--n)*7.5deg)) translateY(-1140%);transform-origin:50% 0}
+
+/* WHY: the section takes the colour of the wall in the photo */
+.why{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;min-height:min(92svh,54rem);padding-top:5rem;padding-bottom:5rem;background:var(--plum);color:#fff;clip-path:ellipse(105% 50%);overflow:clip}
+.why-text{position:relative;z-index:1}
+.why-text p{font-size:1.15rem;max-width:30rem;color:#f6e3ea}
+.why blockquote{font-size:clamp(1.9rem,3.6vw,3.1rem);line-height:1.18;letter-spacing:-.02em;margin:1.5rem 0 0}
+.why figure{align-self:end;margin:0 calc(var(--gutter)*-1) -5rem -4rem;position:relative}
+.why img{width:100%;-webkit-mask-image:linear-gradient(90deg,#0000,#000 34%),linear-gradient(#0000,#000 34%);mask-image:linear-gradient(90deg,#0000,#000 34%),linear-gradient(#0000,#000 34%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.why figcaption{position:absolute;right:3rem;bottom:4rem;margin:0;padding:.35rem .8rem;border-radius:4px;background:#260a18cc;color:#fff}
+
+/* Timeline */
+.journey{display:grid;grid-template-columns:.75fr 1.25fr;gap:3rem}
+.journey h2{position:sticky;top:7rem;align-self:start;grid-row:1/3}
+.talk{margin-bottom:1rem}
+.talk .frame{position:relative;display:block;aspect-ratio:16/9;background:var(--night)}
+.talk iframe{display:block;width:100%;height:100%;border:0}
+.play{position:absolute;left:1.5rem;bottom:1.5rem;width:4.75rem;height:4.75rem;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--accent);box-shadow:0 8px 30px #260a1859;transition:transform .5s var(--ease)}
+@media(hover:hover){.talk a:hover .play{transform:scale(1.1)}}
+.years{position:relative}
+.timeline{list-style:none;padding-left:2.5rem}
+/* a thread stitched down the years, with the needle at its end */
+.thread,.needle{position:absolute;left:0;top:.6rem;bottom:0;width:10px}
+.thread{overflow:hidden}
+.thread i{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='22'%3E%3Crect x='3.5' y='2' width='3' height='14' rx='1.5' fill='%238a1f3d' transform='rotate(7 5 9)'/%3E%3C/svg%3E") repeat-y}
+.needle svg{position:absolute;left:-1px;bottom:-3.4rem;width:12px;height:3.6rem;overflow:visible}
+.timeline li{padding-bottom:2.6rem}
+.timeline li:last-child{padding-bottom:0}
+.timeline b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.015em;color:var(--accent);margin-bottom:.25rem;font-variant-numeric:tabular-nums}
+.timeline span{display:block;max-width:34rem}
+
+/* Speaking */
+.speaking{padding-top:1rem}
+.speaking figure{margin:0 calc(var(--gutter)*-1 + 1rem) clamp(3rem,6vw,5rem)}
+.speaking .frame{aspect-ratio:16/9;max-height:88svh;width:100%}
+.speaking .frame img{object-position:50% 14%}
+.speaking figcaption{padding-left:calc(var(--gutter) - 1rem)}
+.speaking .split{grid-template-columns:1fr 1fr}
+.topics{list-style:none;margin:1.25rem 0 2rem}
+.topics li{padding:.85rem 0;border-top:1px solid var(--line);font-family:var(--serif);font-size:1.4rem;line-height:1.3;letter-spacing:-.01em}
+
+/* Forms */
+.signup{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,7rem);align-items:center;padding-top:6rem;padding-bottom:6rem;background:var(--sun);clip-path:ellipse(85% 50%)}
+.signup h2{margin-bottom:1rem}
+.signup .form-note{color:#4d4226}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,7vw,7rem)}
 .form-field{margin-bottom:1.1rem}
-.form-field label{display:block;font-weight:600;margin-bottom:0.3rem}
-.form-field input,.form-field textarea,.form-field select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #8b877e;border-radius:0;padding:0.65rem 0.75rem}
-.form-field textarea{min-height:8rem;resize:vertical}
-.form-note{font-size:0.98rem;color:var(--ink-mid);line-height:1.55;margin-top:1.1rem}
+.form-field label{display:block;font-weight:600;margin-bottom:.35rem}
+.form-field input,.form-field textarea,.form-field select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid #8f8587;border-radius:5px;padding:.8rem 1rem;transition:border-color .2s,box-shadow .2s}
+.form-field :is(input,textarea,select):focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px #8a1f3d2e}
+.form-field textarea{min-height:9rem;resize:vertical}
+.form-note{font-size:.95rem;line-height:1.5;color:var(--ink-mid);margin-top:1.1rem}
 .form-result{margin-top:1rem;font-weight:600}
 .form-result:empty{display:none}
-.form-result.ok{color:#22613a}
+.form-result.ok{color:#1d5a35}
 .form-result.error{color:#a3281e}
-.social-links{margin-top:2rem}
-.social-link{display:flex;align-items:center;gap:0.9rem;padding:0.8rem 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
-.social-link:hover{color:var(--accent)}
-.s-icon{width:20px;height:20px;flex-shrink:0}
-.s-label-text{margin-left:auto;font-size:0.98rem;color:var(--ink-mid)}
-/* FOOTER */
-footer{border-top:1px solid var(--line);padding:2rem 0}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
-.footer-icons{display:flex;gap:1.25rem}
-.footer-icons a{color:var(--ink-mid)}
-@media(max-width:960px){.card-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:768px){
-  section{padding:3rem 0}
-  .hero{padding:2rem 0 3rem}
-  .hero .wrap,.story .wrap,.story.flip .wrap,.contact .wrap{grid-template-columns:1fr;gap:2rem}
-  .story.flip .copy{order:0}
-  .hero-photo{order:-1}
-  .hero img{aspect-ratio:1}
-  .nav-links{display:none}
-  .hamburger{display:block}
-  nav.open .nav-links{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:0.5rem 1.5rem 1rem}
-  nav.open .nav-links a{display:block;padding:0.65rem 0;font-size:1.15rem}
-  .timeline li{grid-template-columns:4.75rem 1fr;gap:1rem}
+.social-links{margin-top:2.5rem}
+.social-link{display:flex;align-items:center;gap:.9rem;padding:1rem 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .4s var(--ease),color .2s}
+.s-icon{width:22px;height:22px;flex:none}
+.s-label-text{margin-left:auto;color:var(--ink-mid);font-size:1rem}
+@media(hover:hover){.social-link:hover{color:var(--accent);transform:translateX(8px)}}
+
+/* Footer: the same ridge, at night */
+footer{position:relative;margin-top:clamp(5rem,12vw,11rem);padding:2.5rem var(--gutter);background:var(--night);color:#f6e3ea;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(4rem,11vw,10rem)}
+.footer-icons{display:flex}
+.footer-icons a{display:grid;place-items:center;width:44px;height:44px;color:inherit}
+
+@media(max-width:960px){
+  .hero,.why{min-height:0}
+  .hero h1{font-size:2.9rem}
+  .card-grid{grid-template-columns:1fr 1fr}
 }
-@media(max-width:520px){.card-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:768px){
+  .hamburger{display:block}
+  .nav-links{position:absolute;top:100%;left:0;right:0;display:block;padding:.5rem 1.5rem 2rem;background:var(--ground,var(--studio));opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .4s var(--ease),visibility 0s .25s}
+  nav.open{background:var(--ground,var(--studio))}
+  nav.open .nav-links{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  nav.open .hamburger span:first-child{transform:translateY(4px) rotate(45deg)}
+  nav.open .hamburger span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .nav-links a{display:table;padding:.55rem 0;font:400 1.6rem/1.3 var(--serif)}
+  .hero{display:block;min-height:0;padding-top:6rem;clip-path:ellipse(190% 100% at 50% 0)}
+  .hero-text{display:contents}
+  .hero{display:flex;flex-direction:column;align-items:stretch}
+  .hero-photo{order:1;margin:0 -1.5rem .5rem}
+  .hero-photo img{height:auto;width:100%;aspect-ratio:1/1.05;object-fit:cover;object-position:top;margin:0;transform:none;-webkit-mask-image:linear-gradient(#000 80%,#0000);mask-image:linear-gradient(#000 80%,#0000)}
+  .hero h1{font-size:clamp(2.3rem,10.4vw,4rem);margin-bottom:.75rem}
+  .hero-text p{order:2}
+  .actions{order:3;margin:1rem 0 3rem}
+  .split,.running .split,.samayik .split,.speaking .split,.why,.journey,.signup,.contact{grid-template-columns:minmax(0,1fr)}
+  .split figure{position:static}
+  .scene svg{width:230%;max-width:none;left:-75%}
+  .scene .sun{left:56%}
+  .running .copy,.samayik .copy{order:0}
+  .running figure{order:-1}
+  .running .frame{margin-right:0}
+  /* the four cards become a row you swipe */
+  .card-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:1.5rem;margin:2rem -1.5rem 0;padding:0 1.5rem;gap:1rem;scrollbar-width:none}
+  .card-grid::-webkit-scrollbar{display:none}
+  .card{flex:0 0 74%;scroll-snap-align:start}
+  .card:nth-child(even){margin-top:0}
+  .why{padding-bottom:0;gap:1rem;clip-path:ellipse(150% 50%)}
+  .why figure{margin:0 -1.5rem}
+  .why img{-webkit-mask-image:linear-gradient(#0000,#000 45%);mask-image:linear-gradient(#0000,#000 45%)}
+  .journey{gap:.5rem}
+  .journey h2{position:static;grid-row:auto}
+  .talk{margin:0 0 2.5rem}
+  .play{left:1rem;bottom:1rem;width:3.75rem;height:3.75rem}
+  .speaking figure{margin-inline:-.75rem}
+  .speaking .frame{aspect-ratio:4/5}
+  .speaking .frame img{object-position:50% 50%}
+  .speaking figcaption{padding-left:.75rem}
+  .signup{clip-path:ellipse(150% 50%)}
+}
+
+/* ---------- Motion ----------
+   Only transform and opacity move, so the browser can animate without redrawing the page.
+   Body text never waits for an animation. Everything here is off for people who ask for less motion. */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}}
+  @keyframes arrive{from{opacity:0;transform:translateY(5%) scale(1.04)}}
+  h1{animation:rise .9s var(--ease) both}
+  .hero-text p,.actions{animation:rise .9s .12s var(--ease) both}
+  .hero-photo{animation:arrive 1.2s var(--ease) both}
+
+  /* pictures settle in once, the first time you reach them */
+  .js .rv{opacity:0;transform:translateY(48px) scale(.96);transition:opacity .7s ease-out,transform 1.1s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+  .js .rv.in{opacity:1;transform:none}
+
+  /* 48 marks, lit one by one */
+  .js .dial i{opacity:.16;transition:opacity .5s calc(var(--n)*45ms)}
+  .js .dial.in i{opacity:1}
+  @keyframes breathe{to{transform:scale(1.085)}}
+  .dial .breath{animation:breathe 4.5s ease-in-out infinite alternate paused}
+  .dial.near .breath{animation-play-state:running}
+
+  /* movement tied to the scroll itself */
+  @supports(animation-timeline:view()){
+    @keyframes sink{to{transform:translateY(9%)}}
+    @keyframes drift{from{transform:scale(1.16) translateY(-5%)}to{transform:scale(1.16) translateY(5%)}}
+    @keyframes run{from{transform:translateX(-14%)}}
+    @keyframes open{from{transform:scale(.8)}}
+    @keyframes zoom{from{transform:scale(1.22)}}
+    @keyframes sunrise{from{transform:translateY(190%)}}
+    @keyframes ridge{from{transform:translateY(var(--from))}}
+    @keyframes pull{from{transform:translateY(-100%)}}
+    @keyframes hold{from{transform:translateY(100%)}}
+    @keyframes light{from{opacity:.5}}
+    .hero-sink{animation:sink 1s linear both;animation-timeline:scroll(root);animation-range:0 100svh}
+    .drift img{animation:drift 1s linear both;animation-timeline:view()}
+    .running .frame{animation:run 1s ease-out both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    .speaking .frame{animation:open 1s ease-out both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    .speaking .frame img{animation:zoom 1s ease-out both;animation-timeline:view();animation-range:entry 0% cover 55%}
+    .scene{view-timeline:--scene}
+    .sun,.far,.mid{animation:ridge 1s linear both;animation-timeline:--scene;animation-range:entry 0% cover 62%}
+    .sun{animation-name:sunrise}
+    .far{--from:34%}.mid{--from:20%}
+    .years{view-timeline:--years}
+    .thread,.needle,.thread i{animation:pull 1s linear both;animation-timeline:--years;animation-range:cover 22% cover 78%}
+    .thread i{animation-name:hold}
+    .words{view-timeline:--words}
+    .words span{animation:light 1s linear both;animation-timeline:--words;animation-range:cover calc(18% + var(--p)*24%) cover calc(26% + var(--p)*24%)}
+  }
+}
 </style>
 </head>
 <body>
 
-<nav id="mainNav">
-  <div class="wrap">
+<nav id="mainNav" aria-label="Main">
+  <div class="bar">
     <a class="nav-name" href="#home">Akhil Jain</a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="#work">Work</a></li>
       <li><a href="#silence">Silence</a></li>
       <li><a href="#running">Running</a></li>
@@ -138,53 +301,48 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       <li><a href="#speaking">Speaking</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="hamburger" aria-label="Menu" onclick="document.getElementById('mainNav').classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
   </div>
 </nav>
 
+<main>
 <section class="hero" id="home">
-  <div class="wrap">
-    <div>
-      <h1>I run a family clothing business, and I write down what it teaches me.</h1>
-      <p>I'm Akhil. I joined Jain Amar more than twenty years ago with no desk and no clear job. Today I'm its managing director, and CEO of Madame, our women's fashion brand.</p>
-      <p>Outside work I run long distances, and I try to sit still for 48 minutes a day.</p>
-      <div class="actions">
-        <a class="btn" href="#contact">Invite me to speak</a>
-        <a class="btn light" href="#reflections">Get one reflection a month</a>
-      </div>
+  <div class="hero-text">
+    <h1>I run my family's clothing business, and I write about what I learn.</h1>
+    <p>I'm Akhil. I joined Jain Amar more than twenty years ago with no desk and no clear job. Today I'm its managing director, and CEO of Madame, our women's fashion brand.</p>
+    <p>Outside work I run long distances, and I try to sit still for 48 minutes a day.</p>
+    <div class="actions">
+      <a class="btn" href="#contact">Invite me to speak</a>
+      <a class="btn light" href="#reflections">Get one reflection a month</a>
     </div>
-    <div class="hero-photo"><img src="akhil.jpg" alt="Akhil Jain"/></div>
   </div>
+  <div class="hero-photo"><div class="hero-sink"><img src="img/portrait-600.webp" width="600" height="900" alt="Akhil Jain" fetchpriority="high"/></div></div>
 </section>
 
 <section class="cards" id="stories">
-  <div class="wrap">
-    <h2>A few things I've learned</h2>
-    <div class="card-grid">
-      <a class="card" href="#work">
-        <img src="akhil-jain-madame-team.jpg" alt="" style="object-position:center 60%"/>
-        <div class="text"><h3>The resignation letters I never sent</h3><p>Two decades in a family business, including the bad years.</p></div>
-      </a>
-      <a class="card" href="#silence">
-        <div class="quote">"I relived office boardroom battles."</div>
-        <div class="text"><h3>Ten days without talking</h3><p>What happened at a silent retreat in Leh.</p></div>
-      </a>
-      <a class="card" href="#running">
-        <img src="akhil-jain-training-run.jpg" alt=""/>
-        <div class="text"><h3>I still start too fast</h3><p>Running since 2018, and what my own Strava notes say about it.</p></div>
-      </a>
-      <a class="card" href="#samayik">
-        <img src="akhil-jain-samayik-practice.jpg" alt=""/>
-        <div class="text"><h3>48 minutes of sitting still</h3><p>A Jain practice I began after a night shift.</p></div>
-      </a>
-    </div>
+  <h2>A few things I've learned</h2>
+  <div class="card-grid">
+    <a class="card rv" href="#work">
+      <div class="frame"><img src="img/team-1200.webp" srcset="img/team-700.webp 700w, img/team-1200.webp 1200w" sizes="(max-width:768px) 74vw, 280px" width="1200" height="1594" alt="" loading="lazy" decoding="async"/></div>
+      <h3>The resignation letters I never sent</h3><p>Two decades in a family business, including the bad years.</p>
+    </a>
+    <a class="card rv" style="--d:1" href="#silence">
+      <div class="frame"><div class="quote">"I relived office boardroom battles."</div><svg viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true"><path fill="#7c2039" d="M0 70 42 38 70 56 118 8 158 52 190 34 236 72 268 50 300 74V130H0Z"/><path fill="#3a0f22" d="M0 104 54 76 96 98 150 66 206 100 252 82 300 106V130H0Z"/></svg></div>
+      <h3>Ten days without talking</h3><p>What happened at a silent retreat in Leh.</p>
+    </a>
+    <a class="card rv" style="--d:2" href="#running">
+      <div class="frame"><img src="img/running-1538.webp" srcset="img/running-800.webp 800w, img/running-1538.webp 1538w" sizes="(max-width:768px) 100vw, 380px" width="1538" height="1538" alt="" loading="lazy" decoding="async"/></div>
+      <h3>I still start too fast</h3><p>Running since 2018, and what my own Strava notes say about it.</p>
+    </a>
+    <a class="card rv" style="--d:3" href="#samayik">
+      <div class="frame"><img src="img/samayik-1200.webp" srcset="img/samayik-600.webp 600w, img/samayik-1200.webp 1200w" sizes="(max-width:768px) 100vw, 380px" width="1200" height="1200" alt="" loading="lazy" decoding="async"/></div>
+      <h3>48 minutes of sitting still</h3><p>A Jain practice I began after a night shift.</p>
+    </a>
   </div>
 </section>
 
-<section class="story" id="work">
-  <div class="wrap">
+<section class="work" id="work">
+  <div class="split">
     <div class="copy">
       <h2>The resignation letters I never sent</h2>
       <p>I joined the family company after studying at NIFT Delhi. There was no desk waiting for me, and nobody had decided what I would do. My first real project was MYG, our men's line, which I built from scratch.</p>
@@ -193,25 +351,29 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       <p>From 2021 to 2024 I led the work, with Deloitte, on a family constitution and a Family Business Board. They cover who decides what, who takes over, and the values we share across three generations.</p>
       <p>I became CEO in 2025. The next step is to move from running things day to day to a board role, so that the next generation can lead.</p>
     </div>
-    <figure><img src="akhil-jain-madame-team.jpg" alt="Akhil Jain with three colleagues in front of a Madame backdrop" loading="lazy"/><figcaption>With the Madame team</figcaption></figure>
+    <figure><div class="rv"><div class="frame drift"><img src="img/team-1200.webp" srcset="img/team-700.webp 700w, img/team-1200.webp 1200w" sizes="(max-width:768px) 100vw, 520px" width="1200" height="1594" alt="Akhil Jain with three colleagues in front of a Madame backdrop" loading="lazy" decoding="async"/></div></div><figcaption>With the Madame team</figcaption></figure>
   </div>
 </section>
 
-<section class="story solo" id="silence">
-  <div class="wrap">
-    <div class="copy">
-      <h2>Ten days without talking</h2>
-      <p>In April 2025 I went to Dhamma Laddha in Leh for a ten-day silent Vipassana retreat. We meditated for ten and a half hours a day, in temperatures close to zero. Our teacher, Acharya Pramod K. Bhave, was 82.</p>
-      <p>For the first three days my mind kept replaying the move to CEO. Afterwards I wrote about it for our company newsletter:</p>
-      <blockquote>"I relived office boardroom battles, imagined conversations, even planned future events, all while sitting quietly, eyes closed. But slowly, that noise softened."</blockquote>
-      <p>By the ninth day things felt clear, and I hadn't forced it. I ended that piece like this:</p>
-      <blockquote>"You don't have to go to the mountains. You don't need ten days of silence. You just need a few moments of sincerity, consistently."</blockquote>
-    </div>
+<section class="silence" id="silence">
+  <div class="copy">
+    <h2>Ten days without talking</h2>
+    <p>In April 2025 I went to Dhamma Laddha in Leh for a ten-day silent Vipassana retreat. We meditated for ten and a half hours a day, in temperatures close to zero. Our teacher, Acharya Pramod K. Bhave, was 82.</p>
+    <p>For the first three days my mind kept replaying the move to CEO. Afterwards I wrote about it for our company newsletter:</p>
+    <blockquote class="words">"I relived office boardroom battles, imagined conversations, even planned future events, all while sitting quietly, eyes closed. But slowly, that noise softened."</blockquote>
+    <p>By the ninth day things felt clear, and I hadn't forced it. I ended that piece like this:</p>
+    <blockquote class="words">"You don't have to go to the mountains. You don't need ten days of silence. You just need a few moments of sincerity, consistently."</blockquote>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="sun"></div>
+    <svg class="far" viewBox="0 0 1440 360" preserveAspectRatio="none"><path fill="#a63146" d="M0 210 90 158 150 186 262 84 330 140 392 112 520 214 604 164 700 222 816 128 880 172 1002 46 1092 142 1148 112 1262 204 1346 150 1440 206V360H0Z"/><path fill="#c9504d" d="M1002 46 1092 142 1060 160 1030 120 1012 150Z M262 84 330 140 300 150 280 122 268 146Z M816 128 880 172 846 176 830 160Z"/></svg>
+    <svg class="mid" viewBox="0 0 1440 260" preserveAspectRatio="none"><path fill="#571430" d="M0 96 118 40 214 104 300 72 446 158 560 104 668 146 792 60 900 134 1010 96 1130 164 1256 74 1350 118 1440 82V260H0Z"/></svg>
+    <svg class="near" viewBox="0 0 1440 130" preserveAspectRatio="none"><path fill="#ffe08a" d="M0 44C140 6 268 20 420 62S700 112 860 70 1160 4 1290 22 1400 44 1440 52V131H0Z"/></svg>
   </div>
 </section>
 
-<section class="story" id="running">
-  <div class="wrap">
+<section class="running" id="running">
+  <div class="split">
     <div class="copy">
       <h2>I still start too fast</h2>
       <p>I started running because of a high cholesterol reading. I ran my first half marathon in December 2018 and a full marathon the year after.</p>
@@ -223,12 +385,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       <p>In December 2026 I finished my first Ironman 70.3, in Bahrain, in 7 hours and 45 minutes.</p>
       <p>I run without music. After a while I start looking inward without trying to.</p>
     </div>
-    <figure><img src="akhil-jain-training-run.jpg" alt="Akhil Jain running in a park, pointing at the camera" loading="lazy"/><figcaption>A training run</figcaption></figure>
+    <figure><div class="frame"><img src="img/running-1538.webp" srcset="img/running-800.webp 800w, img/running-1538.webp 1538w" sizes="(max-width:768px) 100vw, 50vw" width="1538" height="1538" alt="Akhil Jain running in a park, pointing at the camera" loading="lazy" decoding="async"/></div><figcaption>A training run</figcaption></figure>
   </div>
 </section>
 
-<section class="story flip" id="samayik">
-  <div class="wrap">
+<section class="samayik" id="samayik">
+  <div class="split">
     <div class="copy">
       <h2>48 minutes of sitting still</h2>
       <p>Samayik is a Jain practice. You sit for 48 minutes and try to stay even-minded, whatever comes up.</p>
@@ -237,24 +399,28 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       <p><strong>What I'm working towards:</strong> going from one session a day to five by the time I turn 60, in 2042.</p>
       <p>I also practise Sudarshan Kriya, a breathing technique I learned through the Art of Living in 2009. I do it at least once a week.</p>
     </div>
-    <div>
-      <figure><img src="akhil-jain-samayik-practice.jpg" alt="Akhil Jain sitting cross-legged with his eyes closed" loading="lazy"/><figcaption>Samayik</figcaption></figure>
-      <figure><img src="akhil-jain-with-jain-guru.jpg" alt="Akhil Jain smiling with his Jain guru" loading="lazy"/><figcaption>With my Jain guru</figcaption></figure>
-    </div>
+    <figure><div class="dial"><div class="breath"></div><div class="frame"><img src="img/samayik-1200.webp" srcset="img/samayik-600.webp 600w, img/samayik-1200.webp 1200w" sizes="(max-width:768px) 74vw, 400px" width="1200" height="1200" alt="Akhil Jain sitting cross-legged with his eyes closed" loading="lazy" decoding="async"/></div></div><figcaption>Samayik</figcaption></figure>
   </div>
 </section>
 
 <section class="why" id="why">
-  <div class="wrap">
+  <div class="why-text">
     <p>I used Simon Sinek's Find Your Why exercise to put my reason for doing all this into one sentence:</p>
-    <blockquote>"To nurture people and build enduring institutions so that future generations inherit opportunities greater than those we received."</blockquote>
+    <blockquote class="words">"To nurture people and build enduring institutions so that future generations inherit opportunities greater than those we received."</blockquote>
   </div>
+  <figure><img src="img/guru-1290.webp" srcset="img/guru-700.webp 700w, img/guru-1290.webp 1290w" sizes="(max-width:768px) 100vw, 50vw" width="1290" height="1265" alt="Akhil Jain smiling with his Jain guru" loading="lazy" decoding="async"/><figcaption>With my Jain guru</figcaption></figure>
 </section>
 
-<section id="journey">
-  <div class="wrap">
-    <h2>How I got here</h2>
-    <ul class="timeline">
+<section class="journey" id="journey">
+  <h2>How I got here</h2>
+  <figure class="talk"><a class="frame rv" href="https://www.youtube.com/watch?v=euCdRQU8ISs" target="_blank" rel="noopener" data-video="euCdRQU8ISs" aria-label="Play my Josh Talks video">
+    <img src="img/talk-1280.webp" srcset="img/talk-700.webp 700w, img/talk-1280.webp 1280w" sizes="(max-width:768px) 100vw, 700px" width="1280" height="720" alt="" loading="lazy" decoding="async"/>
+    <span class="play"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M8 5.5v13L18.5 12z"/></svg></span>
+  </a><figcaption>I told the whole story on Josh Talks. It's in Hindi, about 20 minutes long.</figcaption></figure>
+  <div class="years">
+    <div class="thread" aria-hidden="true"><i></i></div>
+    <div class="needle" aria-hidden="true"><svg viewBox="0 0 10 48"><path fill="#4b4449" fill-rule="evenodd" d="M5 0C7 0 7.6 2 7.4 6L6 34 5 48 4 34 2.6 6C2.4 2 3 0 5 0ZM5 3C4.3 3 4.2 5 4.3 7L4.7 11H5.3L5.7 7C5.8 5 5.7 3 5 3Z"/></svg></div>
+  <ul class="timeline">
       <li><b>1999</b><span>I start writing my life story, aged 17. I'm still adding to it, and parts of this site come from it.</span></li>
       <li><b>2001–02</b><span>I finish at NIFT Delhi and join the family company.</span></li>
       <li><b>2004</b><span>My first Samayik.</span></li>
@@ -271,11 +437,14 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   </div>
 </section>
 
-<section class="story flip" id="speaking" style="border-top:1px solid var(--line)">
-  <div class="wrap">
+<section class="speaking" id="speaking">
+  <figure><div class="frame"><img src="img/speaking-1536.webp" srcset="img/speaking-800.webp 800w, img/speaking-1536.webp 1536w" sizes="100vw" width="1536" height="1536" alt="Akhil Jain speaking into a microphone on stage" loading="lazy" decoding="async"/></div><figcaption>On a panel at India Fashion Forum</figcaption></figure>
+  <div class="split">
     <div class="copy">
       <h2>Ask me to speak</h2>
       <p>I'd rather think with a room than lecture it. I've spoken at IIM Ahmedabad's growth accelerator programmes, JITO Mahakumbh, Economic Times forums and LPU. I talk about what went wrong as well as what worked.</p>
+    </div>
+    <div class="copy">
       <p>These are the subjects I know from experience:</p>
       <ul class="topics">
         <li>How a business family agrees its own rules</li>
@@ -287,16 +456,15 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       <p>Some events have a speaker budget and some don't. Tell me which yours is when you write.</p>
       <p><a class="btn" href="#contact">Invite me to speak</a></p>
     </div>
-    <figure><img src="akhil-jain-india-fashion-forum-panel.jpg" alt="Akhil Jain speaking into a microphone on stage" loading="lazy"/><figcaption>On a panel at India Fashion Forum</figcaption></figure>
   </div>
 </section>
 
 <section class="signup" id="reflections">
-  <div class="wrap">
-    <div class="copy">
-      <h2>Get one reflection a month</h2>
-      <p>I'll send you one short note a month about work, family or practice.</p>
-      <form id="reflectionsForm" action="https://api.web3forms.com/submit" method="POST">
+  <div>
+    <h2>Get one reflection a month</h2>
+    <p>I'll send you one short note a month about work, family or practice.</p>
+  </div>
+  <form id="reflectionsForm" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="c4a705f4-d1b7-4c0e-a686-3ae568bbd922">
         <input type="hidden" name="subject" value="Monthly reflection sign-up">
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
@@ -308,31 +476,28 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
         <p class="form-note">Your address comes to me through a service called Web3Forms. I'll only use it to send you the note. Reply to any of them if you want to stop.</p>
         <p class="form-result" role="status"></p>
       </form>
-    </div>
-  </div>
 </section>
 
 <section class="contact" id="contact">
-  <div class="wrap">
-    <div>
-      <h2>Write to me</h2>
-      <p>Invite me to an event, ask me a question, or tell me about your own family business. You don't need a formal reason.</p>
-      <div class="social-links">
-        <a class="social-link" href="https://instagram.com/akiduggar" target="_blank">
+  <div>
+    <h2>Write to me</h2>
+    <p>Invite me to an event, ask me a question, or tell me about your own family business. You don't need a formal reason.</p>
+    <div class="social-links">
+        <a class="social-link" href="https://instagram.com/akiduggar" target="_blank" rel="noopener">
           <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           <span class="s-handle">@akiduggar</span><span class="s-label-text">Instagram</span>
         </a>
-        <a class="social-link" href="https://linkedin.com/in/akhilduggarjain" target="_blank">
+        <a class="social-link" href="https://linkedin.com/in/akhilduggarjain" target="_blank" rel="noopener">
           <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           <span class="s-handle">akhilduggarjain</span><span class="s-label-text">LinkedIn</span>
         </a>
-        <a class="social-link" href="https://x.com/akiduggar" target="_blank">
+        <a class="social-link" href="https://x.com/akiduggar" target="_blank" rel="noopener">
           <svg class="s-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           <span class="s-handle">@akiduggar</span><span class="s-label-text">X</span>
         </a>
       </div>
-    </div>
-    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+  </div>
+  <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="c4a705f4-d1b7-4c0e-a686-3ae568bbd922">
       <input type="hidden" name="subject" value="New Contact Form Submission">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
@@ -368,27 +533,122 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       <p class="form-note">Your message comes to me through a service called Web3Forms. I'll only use your details to reply, and I won't add you to a mailing list.</p>
       <p class="form-result" role="status"></p>
     </form>
-  </div>
 </section>
+</main>
 
 <footer>
-  <div class="wrap">
-    <p>© 2026 Akhil Jain, Gurugram, India</p>
-    <div class="footer-icons">
-    <a href="https://instagram.com/akiduggar" target="_blank" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
-    <a href="https://linkedin.com/in/akhilduggarjain" target="_blank" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
-    <a href="https://x.com/akiduggar" target="_blank" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-  </div>
+  <svg class="ridge" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path fill="#f0b9a4" d="M0 96 130 40 240 88 392 16 520 84 640 52 790 104 960 28 1090 86 1230 34 1440 92V161H0Z"/><path fill="#260a18" d="M0 128 160 86 310 126 470 74 640 130 830 92 1000 132 1180 78 1320 118 1440 98V161H0Z"/></svg>
+  <p>© 2026 Akhil Jain, Gurugram, India</p>
+  <div class="footer-icons">
+    <a href="https://instagram.com/akiduggar" target="_blank" rel="noopener" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+    <a href="https://linkedin.com/in/akhilduggarjain" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+    <a href="https://x.com/akiduggar" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
   </div>
 </footer>
 
 <script>
-// Close the phone menu after a tap
-document.querySelectorAll(".nav-links a").forEach(function (link) {
-    link.addEventListener("click", function () {
-        document.getElementById("mainNav").classList.remove("open");
+// Phone menu
+const nav = document.getElementById("mainNav");
+const menuButton = nav.querySelector(".hamburger");
+function setMenu(open) {
+    nav.classList.toggle("open", open);
+    menuButton.setAttribute("aria-expanded", open);
+}
+menuButton.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+document.addEventListener("click", function (e) {
+    if (!nav.contains(e.target) || e.target.closest("a")) setMenu(false);
+});
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuButton.focus(); }
+});
+
+// Mark the section you are in on the menu
+const menuLinks = new Map();
+nav.querySelectorAll(".nav-links a").forEach(function (a) { menuLinks.set(a.hash.slice(1), a); });
+const sectionWatch = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+        const link = menuLinks.get(entry.target.id);
+        if (!link) return;
+        if (entry.isIntersecting) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+    });
+}, { rootMargin: "-45% 0px -54.9% 0px" });
+document.querySelectorAll("section[id]").forEach(function (s) { sectionWatch.observe(s); });
+
+// The menu steps aside while you read down, and comes back in the section's colour when you scroll up
+const grounds = { home: "studio", silence: "night", running: "sun", why: "plum", reflections: "sun" };
+const groundWatch = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        const ground = grounds[entry.target.id];
+        nav.style.setProperty("--ground", ground ? "var(--" + ground + ")" : "#fff");
+        nav.classList.toggle("dark", ground === "night" || ground === "plum");
+    });
+}, { rootMargin: "-40px 0px -95% 0px" });
+document.querySelectorAll("section[id]").forEach(function (s) { groundWatch.observe(s); });
+let lastY = scrollY;
+addEventListener("scroll", function () {
+    const y = scrollY;
+    if (Math.abs(y - lastY) < 6 && y > 8) return;
+    nav.classList.toggle("away", y > lastY && y > 40);
+    nav.classList.toggle("solid", y > 40);
+    lastY = y;
+}, { passive: true });
+
+// 48 marks around the Samayik photo, one for each minute
+const dial = document.querySelector(".dial");
+for (let n = 0; n < 48; n++) {
+    const mark = document.createElement("i");
+    mark.style.setProperty("--n", n);
+    dial.append(mark);
+}
+
+// Quotes that light up word by word as you scroll
+document.querySelectorAll(".words").forEach(function (quote) {
+    const words = quote.textContent.trim().split(/\s+/);
+    quote.textContent = "";
+    words.forEach(function (word, i) {
+        const span = document.createElement("span");
+        span.textContent = word;
+        span.style.setProperty("--p", (i / words.length).toFixed(3));
+        quote.append(span, " ");
     });
 });
+
+// The YouTube player loads only when someone presses play, so it never slows the page
+document.querySelectorAll("[data-video]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        const box = document.createElement("div");
+        box.className = "frame";
+        const player = document.createElement("iframe");
+        player.src = "https://www.youtube-nocookie.com/embed/" + link.dataset.video + "?autoplay=1&rel=0&playsinline=1";
+        player.title = "Akhil Jain on Josh Talks";
+        player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        player.referrerPolicy = "strict-origin-when-cross-origin";
+        player.allowFullscreen = true;
+        box.append(player);
+        link.replaceWith(box);
+        player.focus();
+    });
+});
+
+// Pictures settle in once, the first time they are reached
+const revealWatch = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        revealWatch.unobserve(entry.target);
+    });
+}, { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".rv").forEach(function (el) { revealWatch.observe(el); });
+new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+        dial.classList.toggle("near", entry.isIntersecting);
+        if (entry.intersectionRatio > 0.45) dial.classList.add("in");
+    });
+}, { threshold: [0, 0.5] }).observe(dial);
 
 function handleForm(id, successText) {
     const form = document.getElementById(id);
