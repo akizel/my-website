@@ -128,7 +128,12 @@ h1{font-size:clamp(2.55rem,5.7vw,5rem);margin-bottom:1.75rem}
 
 /* Timeline */
 .journey{display:grid;grid-template-columns:.75fr 1.25fr;gap:3rem}
-.journey h2{position:sticky;top:7rem;align-self:start}
+.journey h2{position:sticky;top:7rem;align-self:start;grid-row:1/3}
+.talk{margin-bottom:1rem}
+.talk .frame{position:relative;display:block;aspect-ratio:16/9;background:var(--night)}
+.talk iframe{display:block;width:100%;height:100%;border:0}
+.play{position:absolute;left:1.5rem;bottom:1.5rem;width:4.75rem;height:4.75rem;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--accent);box-shadow:0 8px 30px #260a1859;transition:transform .5s var(--ease)}
+@media(hover:hover){.talk a:hover .play{transform:scale(1.1)}}
 .timeline{position:relative;list-style:none;padding-left:2.25rem}
 .timeline::before,.timeline::after{content:"";position:absolute;left:0;top:.9rem;bottom:.9rem;width:4px;border-radius:4px;background:var(--line)}
 .timeline::after{background:var(--accent);transform-origin:top}
@@ -210,7 +215,9 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
   .why figure{margin:0 -1.5rem}
   .why img{-webkit-mask-image:linear-gradient(#0000,#000 45%);mask-image:linear-gradient(#0000,#000 45%)}
   .journey{gap:.5rem}
-  .journey h2{position:static}
+  .journey h2{position:static;grid-row:auto}
+  .talk{margin:0 0 2.5rem}
+  .play{left:1rem;bottom:1rem;width:3.75rem;height:3.75rem}
   .speaking figure{margin-inline:-.75rem}
   .speaking .frame{aspect-ratio:4/5;border-radius:var(--round)}
   .speaking .frame img{object-position:50% 50%}
@@ -396,6 +403,10 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
 
 <section class="journey" id="journey">
   <h2>How I got here</h2>
+  <figure class="talk"><a class="frame rv" href="https://www.youtube.com/watch?v=euCdRQU8ISs" target="_blank" rel="noopener" data-video="euCdRQU8ISs" aria-label="Play my Josh Talks video">
+    <img src="img/talk-1280.webp" srcset="img/talk-700.webp 700w, img/talk-1280.webp 1280w" sizes="(max-width:768px) 100vw, 700px" width="1280" height="720" alt="" loading="lazy" decoding="async"/>
+    <span class="play"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M8 5.5v13L18.5 12z"/></svg></span>
+  </a><figcaption>I told the whole story on Josh Talks. It's in Hindi, about 20 minutes long.</figcaption></figure>
   <ul class="timeline">
       <li><b>1999</b><span>I start writing my life story, aged 17. I'm still adding to it, and parts of this site come from it.</span></li>
       <li><b>2001–02</b><span>I finish at NIFT Delhi and join the family company.</span></li>
@@ -567,6 +578,25 @@ document.querySelectorAll(".words").forEach(function (quote) {
         span.textContent = word;
         span.style.setProperty("--p", (i / words.length).toFixed(3));
         quote.append(span, " ");
+    });
+});
+
+// The YouTube player loads only when someone presses play, so it never slows the page
+document.querySelectorAll("[data-video]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        const box = document.createElement("div");
+        box.className = "frame";
+        const player = document.createElement("iframe");
+        player.src = "https://www.youtube-nocookie.com/embed/" + link.dataset.video + "?autoplay=1&rel=0&playsinline=1";
+        player.title = "Akhil Jain on Josh Talks";
+        player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        player.referrerPolicy = "strict-origin-when-cross-origin";
+        player.allowFullscreen = true;
+        box.append(player);
+        link.replaceWith(box);
+        player.focus();
     });
 });
 
