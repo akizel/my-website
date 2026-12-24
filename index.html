@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://akiduggar.com"/>
 <title>Akhil Jain</title>
 <meta name="theme-color" content="#bcb6b1"/>
-<link rel="preload" href="fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="fonts/source-serif-400.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin/>
 <script>document.documentElement.classList.add("js")</script>
 <style>
@@ -27,7 +27,7 @@
   --plum:#6a2c45;        /* the wall behind the guru photo */
   --accent:#8a1f3d;
   --line:#e4dedb;
-  --round:28px;
+  --round:8px;
   --ease:cubic-bezier(.22,1,.36,1);
   --gutter:max(1.5rem,calc((100vw - 1180px)/2));
 }
@@ -37,7 +37,7 @@ img,svg{display:block;max-width:100%}
 img{height:auto}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
-h1,h2,h3{font-weight:600;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
 h2{font-size:clamp(2.2rem,5vw,3.9rem);margin-bottom:1.75rem}
 section{position:relative;padding:clamp(5rem,11vw,9rem) var(--gutter)}
 .copy{max-width:36rem}
@@ -49,25 +49,28 @@ figcaption{font-size:.95rem;color:var(--ink-mid);margin-top:.9rem}
 .frame img{width:100%;height:100%;object-fit:cover}
 
 /* Buttons */
-.btn{display:inline-block;font:600 1.05rem/1.2 var(--sans);padding:.95rem 1.6rem;border-radius:99px;border:0;background:var(--accent);color:#fff;text-decoration:none;cursor:pointer;transition:transform .35s var(--ease),background-color .2s}
+.btn{display:inline-block;font:600 1.05rem/1.2 var(--sans);padding:.95rem 1.5rem;border-radius:5px;border:0;background:var(--accent);color:#fff;text-decoration:none;cursor:pointer;transition:background-color .2s}
 .btn.light{background:#ffffffb8;color:var(--ink)}
-.btn:active{transform:scale(.96)}
 .btn:disabled{opacity:.55;cursor:default}
-@media(hover:hover){.btn:hover{transform:scale(1.04);background:#6d1730}.btn.light:hover{background:#fff}}
+@media(hover:hover){.btn:hover{background:#6d1730}.btn.light:hover{background:#fff}}
 
-/* Menu */
-nav{position:fixed;z-index:10;top:.9rem;left:50%;width:min(100% - 1.8rem,54rem);transform:translateX(-50%)}
-.bar{display:flex;align-items:center;justify-content:space-between;min-height:3.4rem;padding:0 .5rem 0 1.4rem;border-radius:1.7rem;background:#fff;box-shadow:0 6px 24px #1f1a1c1f}
-.nav-name{font-weight:600;font-size:1.15rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
-.nav-links{display:flex;list-style:none}
-.nav-links a{display:block;padding:.5rem .9rem;border-radius:99px;font-size:1rem;color:var(--ink);text-decoration:none;transition:background-color .3s,color .3s}
-.nav-links a[aria-current]{background:var(--accent);color:#fff}
-@media(hover:hover){.nav-links a:not([aria-current]):hover{background:#1f1a1c12}}
-.hamburger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer}
-.hamburger span{display:block;width:22px;height:2px;margin:6px auto;border-radius:2px;background:var(--ink);transition:transform .35s var(--ease)}
+/* Menu: plain text on the page. It steps aside as you read down and returns when you scroll up,
+   wearing the colour of the section you are in. */
+nav{position:fixed;z-index:10;inset:0 0 auto;color:var(--ink);transition:transform .45s var(--ease)}
+nav.solid{background:var(--ground,#fff)}
+nav.dark{color:#fff}
+nav.away:not(.open,:focus-within){transform:translateY(-101%)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:4.75rem;padding:0 var(--gutter)}
+.nav-name{font:400 1.5rem/1 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{display:block;padding:.6rem 0;font-size:1.05rem;color:inherit;text-decoration:none;background:linear-gradient(90deg,currentColor 65%,#0000 0) 0 85%/9px 2px repeat-x;background-size:9px 0}
+.nav-links a[aria-current]{background-size:9px 2px}
+@media(hover:hover){.nav-links a:hover{background-size:9px 2px}}
+.hamburger{display:none;width:44px;height:44px;margin-right:-11px;border:0;background:none;color:inherit;cursor:pointer}
+.hamburger span{display:block;width:22px;height:2px;margin:6px auto;background:currentColor;transition:transform .35s var(--ease)}
 
 /* Opening: the page takes the colour of the portrait's backdrop, so the photo has no edges */
-.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:3rem;align-items:end;min-height:min(100svh,60rem);padding-top:7rem;padding-bottom:0;background:var(--studio);border-radius:0 0 48px 48px;overflow:clip}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:3rem;align-items:end;min-height:min(100svh,60rem);padding-top:7rem;padding-bottom:0;background:var(--studio);clip-path:ellipse(140% 100% at 50% 0);overflow:clip}
 .hero-text{align-self:center;padding-bottom:4rem}
 h1{font-size:clamp(2.55rem,5.7vw,5rem);margin-bottom:1.75rem}
 .hero-text p{text-wrap:pretty;font-size:1.2rem;line-height:1.5;max-width:31em;margin-bottom:.9rem}
@@ -81,7 +84,7 @@ h1{font-size:clamp(2.55rem,5.7vw,5rem);margin-bottom:1.75rem}
 .card:nth-child(even){margin-top:3.5rem}
 .card .frame{aspect-ratio:3/4;position:relative}
 .card .frame>*{transition:transform .9s var(--ease)}
-.card h3{font-size:1.4rem;line-height:1.15;margin:1.2rem 0 .5rem}
+.card h3{font-size:1.6rem;line-height:1.15;margin:1.2rem 0 .5rem}
 .card p{font-size:1.02rem;line-height:1.45;color:var(--ink-mid)}
 .quote{display:flex;align-items:flex-start;height:100%;padding:1.5rem;background:linear-gradient(#260a18,#6d1c38 48%,#d8604a 78%,#ffc06a);color:#fff;font-family:var(--serif);font-size:1.65rem;line-height:1.22}
 .card .frame svg{position:absolute;left:0;bottom:0;width:100%;height:34%}
@@ -104,7 +107,7 @@ h1{font-size:clamp(2.55rem,5.7vw,5rem);margin-bottom:1.75rem}
 .running{padding-top:clamp(2rem,5vw,4rem);background:linear-gradient(var(--sun),#ffe9ab 45%,#fff)}
 .running .split{grid-template-columns:.95fr 1.05fr}
 .running .copy{order:2}
-.running .frame{aspect-ratio:1;margin-left:calc(var(--gutter)*-1);border-radius:0 40px 40px 0}
+.running .frame{aspect-ratio:1;margin-left:calc(var(--gutter)*-1);border-radius:0 var(--round) var(--round) 0}
 .running blockquote{margin:1.5rem 0 1.75rem}
 
 /* Samayik: one mark for each of the 48 minutes */
@@ -118,13 +121,13 @@ h1{font-size:clamp(2.55rem,5.7vw,5rem);margin-bottom:1.75rem}
 .dial i{position:absolute;left:50%;top:50%;width:3px;height:4.2%;margin-left:-1.5px;border-radius:3px;background:var(--accent);transform:rotate(calc(var(--n)*7.5deg)) translateY(-1140%);transform-origin:50% 0}
 
 /* WHY: the section takes the colour of the wall in the photo */
-.why{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;min-height:min(92svh,54rem);padding-top:5rem;padding-bottom:5rem;background:var(--plum);color:#fff;border-radius:48px;overflow:clip}
+.why{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;min-height:min(92svh,54rem);padding-top:5rem;padding-bottom:5rem;background:var(--plum);color:#fff;clip-path:ellipse(105% 50%);overflow:clip}
 .why-text{position:relative;z-index:1}
 .why-text p{font-size:1.15rem;max-width:30rem;color:#f6e3ea}
 .why blockquote{font-size:clamp(1.9rem,3.6vw,3.1rem);line-height:1.18;letter-spacing:-.02em;margin:1.5rem 0 0}
 .why figure{align-self:end;margin:0 calc(var(--gutter)*-1) -5rem -4rem;position:relative}
 .why img{width:100%;-webkit-mask-image:linear-gradient(90deg,#0000,#000 34%),linear-gradient(#0000,#000 34%);mask-image:linear-gradient(90deg,#0000,#000 34%),linear-gradient(#0000,#000 34%);-webkit-mask-composite:source-in;mask-composite:intersect}
-.why figcaption{position:absolute;right:2rem;bottom:1.5rem;margin:0;padding:.35rem .9rem;border-radius:99px;background:#260a18cc;color:#fff}
+.why figcaption{position:absolute;right:3rem;bottom:4rem;margin:0;padding:.35rem .8rem;border-radius:4px;background:#260a18cc;color:#fff}
 
 /* Timeline */
 .journey{display:grid;grid-template-columns:.75fr 1.25fr;gap:3rem}
@@ -134,32 +137,36 @@ h1{font-size:clamp(2.55rem,5.7vw,5rem);margin-bottom:1.75rem}
 .talk iframe{display:block;width:100%;height:100%;border:0}
 .play{position:absolute;left:1.5rem;bottom:1.5rem;width:4.75rem;height:4.75rem;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--accent);box-shadow:0 8px 30px #260a1859;transition:transform .5s var(--ease)}
 @media(hover:hover){.talk a:hover .play{transform:scale(1.1)}}
-.timeline{position:relative;list-style:none;padding-left:2.25rem}
-.timeline::before,.timeline::after{content:"";position:absolute;left:0;top:.9rem;bottom:.9rem;width:4px;border-radius:4px;background:var(--line)}
-.timeline::after{background:var(--accent);transform-origin:top}
+.years{position:relative}
+.timeline{list-style:none;padding-left:2.5rem}
+/* a thread stitched down the years, with the needle at its end */
+.thread,.needle{position:absolute;left:0;top:.6rem;bottom:0;width:10px}
+.thread{overflow:hidden}
+.thread i{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='22'%3E%3Crect x='3.5' y='2' width='3' height='14' rx='1.5' fill='%238a1f3d' transform='rotate(7 5 9)'/%3E%3C/svg%3E") repeat-y}
+.needle svg{position:absolute;left:-1px;bottom:-3.4rem;width:12px;height:3.6rem;overflow:visible}
 .timeline li{padding-bottom:2.6rem}
 .timeline li:last-child{padding-bottom:0}
-.timeline b{display:block;font-weight:600;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.03em;color:var(--accent);margin-bottom:.25rem;font-variant-numeric:tabular-nums}
+.timeline b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.015em;color:var(--accent);margin-bottom:.25rem;font-variant-numeric:tabular-nums}
 .timeline span{display:block;max-width:34rem}
 
 /* Speaking */
 .speaking{padding-top:1rem}
 .speaking figure{margin:0 calc(var(--gutter)*-1 + 1rem) clamp(3rem,6vw,5rem)}
-.speaking .frame{aspect-ratio:16/9;max-height:88svh;width:100%;border-radius:40px}
+.speaking .frame{aspect-ratio:16/9;max-height:88svh;width:100%}
 .speaking .frame img{object-position:50% 14%}
 .speaking figcaption{padding-left:calc(var(--gutter) - 1rem)}
 .speaking .split{grid-template-columns:1fr 1fr}
 .topics{list-style:none;margin:1.25rem 0 2rem}
-.topics li{padding:.85rem 0;border-top:1px solid var(--line);font-weight:600;font-size:1.2rem;line-height:1.3;letter-spacing:-.01em}
+.topics li{padding:.85rem 0;border-top:1px solid var(--line);font-family:var(--serif);font-size:1.4rem;line-height:1.3;letter-spacing:-.01em}
 
 /* Forms */
-.signup{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,7rem);align-items:center;padding-top:6rem;padding-bottom:6rem;background:var(--sun);border-radius:48px}
+.signup{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,7rem);align-items:center;padding-top:6rem;padding-bottom:6rem;background:var(--sun);clip-path:ellipse(85% 50%)}
 .signup h2{margin-bottom:1rem}
 .signup .form-note{color:#4d4226}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,7vw,7rem)}
 .form-field{margin-bottom:1.1rem}
 .form-field label{display:block;font-weight:600;margin-bottom:.35rem}
-.form-field input,.form-field textarea,.form-field select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid #8f8587;border-radius:16px;padding:.8rem 1rem;transition:border-color .2s,box-shadow .2s}
+.form-field input,.form-field textarea,.form-field select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid #8f8587;border-radius:5px;padding:.8rem 1rem;transition:border-color .2s,box-shadow .2s}
 .form-field :is(input,textarea,select):focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px #8a1f3d2e}
 .form-field textarea{min-height:9rem;resize:vertical}
 .form-note{font-size:.95rem;line-height:1.5;color:var(--ink-mid);margin-top:1.1rem}
@@ -186,12 +193,13 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
 }
 @media(max-width:768px){
   .hamburger{display:block}
-  .nav-links{position:absolute;top:4rem;left:0;right:0;display:block;padding:.75rem;border-radius:var(--round);background:#fff;box-shadow:0 12px 40px #1f1a1c33;opacity:0;visibility:hidden;transform:translateY(-10px) scale(.97);transform-origin:top;transition:opacity .25s,transform .4s var(--ease),visibility 0s .25s}
+  .nav-links{position:absolute;top:100%;left:0;right:0;display:block;padding:.5rem 1.5rem 2rem;background:var(--ground,var(--studio));opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .4s var(--ease),visibility 0s .25s}
+  nav.open{background:var(--ground,var(--studio))}
   nav.open .nav-links{opacity:1;visibility:visible;transform:none;transition-delay:0s}
   nav.open .hamburger span:first-child{transform:translateY(4px) rotate(45deg)}
   nav.open .hamburger span:last-child{transform:translateY(-4px) rotate(-45deg)}
-  .nav-links a{padding:.75rem 1rem;font-size:1.2rem}
-  .hero{display:block;min-height:0;padding-top:6rem;border-radius:0 0 36px 36px}
+  .nav-links a{display:table;padding:.55rem 0;font:400 1.6rem/1.3 var(--serif)}
+  .hero{display:block;min-height:0;padding-top:6rem;clip-path:ellipse(190% 100% at 50% 0)}
   .hero-text{display:contents}
   .hero{display:flex;flex-direction:column;align-items:stretch}
   .hero-photo{order:1;margin:0 -1.5rem .5rem}
@@ -211,7 +219,7 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
   .card-grid::-webkit-scrollbar{display:none}
   .card{flex:0 0 74%;scroll-snap-align:start}
   .card:nth-child(even){margin-top:0}
-  .why{padding-bottom:0;gap:1rem;border-radius:36px}
+  .why{padding-bottom:0;gap:1rem;clip-path:ellipse(150% 50%)}
   .why figure{margin:0 -1.5rem}
   .why img{-webkit-mask-image:linear-gradient(#0000,#000 45%);mask-image:linear-gradient(#0000,#000 45%)}
   .journey{gap:.5rem}
@@ -219,10 +227,10 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
   .talk{margin:0 0 2.5rem}
   .play{left:1rem;bottom:1rem;width:3.75rem;height:3.75rem}
   .speaking figure{margin-inline:-.75rem}
-  .speaking .frame{aspect-ratio:4/5;border-radius:var(--round)}
+  .speaking .frame{aspect-ratio:4/5}
   .speaking .frame img{object-position:50% 50%}
   .speaking figcaption{padding-left:.75rem}
-  .signup{border-radius:36px}
+  .signup{clip-path:ellipse(150% 50%)}
 }
 
 /* ---------- Motion ----------
@@ -259,7 +267,8 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
     @keyframes zoom{from{transform:scale(1.22)}}
     @keyframes sunrise{from{transform:translateY(190%)}}
     @keyframes ridge{from{transform:translateY(var(--from))}}
-    @keyframes grow{from{transform:scaleY(0)}}
+    @keyframes pull{from{transform:translateY(-100%)}}
+    @keyframes hold{from{transform:translateY(100%)}}
     @keyframes light{from{opacity:.5}}
     .hero-sink{animation:sink 1s linear both;animation-timeline:scroll(root);animation-range:0 100svh}
     .drift img{animation:drift 1s linear both;animation-timeline:view()}
@@ -270,8 +279,9 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
     .sun,.far,.mid{animation:ridge 1s linear both;animation-timeline:--scene;animation-range:entry 0% cover 62%}
     .sun{animation-name:sunrise}
     .far{--from:34%}.mid{--from:20%}
-    .timeline{view-timeline:--years}
-    .timeline::after{animation:grow 1s linear both;animation-timeline:--years;animation-range:cover 22% cover 78%}
+    .years{view-timeline:--years}
+    .thread,.needle,.thread i{animation:pull 1s linear both;animation-timeline:--years;animation-range:cover 22% cover 78%}
+    .thread i{animation-name:hold}
     .words{view-timeline:--words}
     .words span{animation:light 1s linear both;animation-timeline:--words;animation-range:cover calc(18% + var(--p)*24%) cover calc(26% + var(--p)*24%)}
   }
@@ -407,6 +417,9 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
     <img src="img/talk-1280.webp" srcset="img/talk-700.webp 700w, img/talk-1280.webp 1280w" sizes="(max-width:768px) 100vw, 700px" width="1280" height="720" alt="" loading="lazy" decoding="async"/>
     <span class="play"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M8 5.5v13L18.5 12z"/></svg></span>
   </a><figcaption>I told the whole story on Josh Talks. It's in Hindi, about 20 minutes long.</figcaption></figure>
+  <div class="years">
+    <div class="thread" aria-hidden="true"><i></i></div>
+    <div class="needle" aria-hidden="true"><svg viewBox="0 0 10 48"><path fill="#4b4449" fill-rule="evenodd" d="M5 0C7 0 7.6 2 7.4 6L6 34 5 48 4 34 2.6 6C2.4 2 3 0 5 0ZM5 3C4.3 3 4.2 5 4.3 7L4.7 11H5.3L5.7 7C5.8 5 5.7 3 5 3Z"/></svg></div>
   <ul class="timeline">
       <li><b>1999</b><span>I start writing my life story, aged 17. I'm still adding to it, and parts of this site come from it.</span></li>
       <li><b>2001–02</b><span>I finish at NIFT Delhi and join the family company.</span></li>
@@ -421,6 +434,7 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
       <li><b>2025</b><span>I become CEO, and spend ten days in silence in Leh. In November I register with the Independent Director's Databank, a first step towards serving on boards outside the family.</span></li>
       <li><b>2026</b><span>My first Ironman 70.3, in Bahrain.</span></li>
     </ul>
+  </div>
 </section>
 
 <section class="speaking" id="speaking">
@@ -560,6 +574,26 @@ const sectionWatch = new IntersectionObserver(function (entries) {
     });
 }, { rootMargin: "-45% 0px -54.9% 0px" });
 document.querySelectorAll("section[id]").forEach(function (s) { sectionWatch.observe(s); });
+
+// The menu steps aside while you read down, and comes back in the section's colour when you scroll up
+const grounds = { home: "studio", silence: "night", running: "sun", why: "plum", reflections: "sun" };
+const groundWatch = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        const ground = grounds[entry.target.id];
+        nav.style.setProperty("--ground", ground ? "var(--" + ground + ")" : "#fff");
+        nav.classList.toggle("dark", ground === "night" || ground === "plum");
+    });
+}, { rootMargin: "-40px 0px -95% 0px" });
+document.querySelectorAll("section[id]").forEach(function (s) { groundWatch.observe(s); });
+let lastY = scrollY;
+addEventListener("scroll", function () {
+    const y = scrollY;
+    if (Math.abs(y - lastY) < 6 && y > 8) return;
+    nav.classList.toggle("away", y > lastY && y > 40);
+    nav.classList.toggle("solid", y > 40);
+    lastY = y;
+}, { passive: true });
 
 // 48 marks around the Samayik photo, one for each minute
 const dial = document.querySelector(".dial");
