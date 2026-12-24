@@ -9,6 +9,9 @@
 <meta property="og:url" content="https://akiduggar.com"/>
 <title>Akhil Jain</title>
 <meta name="theme-color" content="#bcb6b1"/>
+<link rel="icon" href="favicon.ico" sizes="32x32"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
 <link rel="preload" href="fonts/source-serif-400.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin/>
 <script>document.documentElement.classList.add("js")</script>
@@ -61,7 +64,10 @@ nav.solid{background:var(--ground,#fff)}
 nav.dark{color:#fff}
 nav.away:not(.open,:focus-within){transform:translateY(-101%)}
 .bar{display:flex;align-items:center;justify-content:space-between;min-height:4.75rem;padding:0 var(--gutter)}
-.nav-name{font:400 1.5rem/1 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none}
+.nav-name{display:flex;align-items:center;gap:.6rem;font:400 1.5rem/1 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none}
+.logo{width:2.25rem;height:2.25rem}
+.logo-thread{fill:none;stroke:var(--accent);stroke-width:3.4;stroke-linecap:round}
+nav.dark .logo-thread{stroke:var(--sun)}
 .nav-links{display:flex;gap:2rem;list-style:none}
 .nav-links a{display:block;padding:.6rem 0;font-size:1.05rem;color:inherit;text-decoration:none;background:linear-gradient(90deg,currentColor 65%,#0000 0) 0 85%/9px 2px repeat-x;background-size:9px 0}
 .nav-links a[aria-current]{background-size:9px 2px}
@@ -292,7 +298,15 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
 
 <nav id="mainNav" aria-label="Main">
   <div class="bar">
-    <a class="nav-name" href="#home">Akhil Jain</a>
+    <a class="nav-name" href="#home">
+      <!-- An A whose crossbar is a thread, passing under one leg and over the other -->
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <mask id="weave" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path fill="#fff" d="M0 0h64v64H0z"/><path d="M29 37.6C36.5 41 45 41.2 57.5 31" fill="none" stroke="#000" stroke-width="6.4"/></mask>
+        <path class="logo-thread" d="M6.5 40C13 32.5 20 32.5 27 36.5S43 42 57.5 31"/>
+        <path fill="currentColor" mask="url(#weave)" d="M5 56V53.4C9.4 52.8 11 51.4 12.6 47.2L27.6 8H34.6L50.4 48.4C51.8 51.8 53.4 53 58 53.4V56H36.6V53.4C41.4 53 42.6 51.8 41.4 48.6L28.9 15.6 17 47.2C15.4 51.4 16.6 52.8 21.4 53.4V56Z"/>
+      </svg>
+      Akhil Jain
+    </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#work">Work</a></li>
       <li><a href="#silence">Silence</a></li>
