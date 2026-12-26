@@ -471,13 +471,14 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
   <form id="reflectionsForm" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="c4a705f4-d1b7-4c0e-a686-3ae568bbd922">
         <input type="hidden" name="subject" value="Monthly reflection sign-up">
+        <input type="hidden" name="monthly_reflection" value="Yes">
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
         <div class="form-field">
           <label for="remail">Your email</label>
           <input type="email" id="remail" name="email" pattern=".+@.+\..+" autocomplete="email" required>
         </div>
         <button type="submit" class="btn">Sign up</button>
-        <p class="form-note">Your address comes to me through a service called Web3Forms. I'll only use it to send you the note. Reply to any of them if you want to stop.</p>
+        <p class="form-note">Your address comes to me through a service called Web3Forms and is kept in my private Google spreadsheet. I'll only use it to send you the note. Reply to any of them if you want to stop.</p>
         <p class="form-result" role="status"></p>
       </form>
 </section>
@@ -532,7 +533,7 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
       </div>
       <label class="form-check"><input type="checkbox" id="freflection" name="monthly_reflection" value="Yes"> Send me your monthly reflection</label>
       <button type="submit" class="btn">Send</button>
-      <p class="form-note">Consent: Your message comes through Web3Forms. Your contact will be added to the mailing list only if you tick the box above. You can ask to be removed at any time.</p>
+      <p class="form-note">Consent: Your message comes through Web3Forms and is kept in my private Google spreadsheet. Your contact will be added to the mailing list only if you tick the box above. You can ask to be removed at any time.</p>
       <p class="form-result" role="status"></p>
     </form>
 </section>
@@ -652,16 +653,42 @@ new IntersectionObserver(function (entries) {
     });
 }, { threshold: [0, 0.5] }).observe(dial);
 
-function handleForm(id, successText) {
+// Every submission is also saved as a row in a private Google Sheet.
+// This is the web app address of the script attached to that sheet. While it is empty, forms are only emailed.
+const SHEET_URL = "";
+
+async function saveToSheet(body, formName, submissionId) {
+    const row = new URLSearchParams(body);
+    row.delete("access_key");
+    row.set("form", formName);
+    row.set("submission_id", submissionId);
+    const stop = new AbortController();
+    const timer = setTimeout(function () { stop.abort(); }, 10000);
+    try {
+        const response = await fetch(SHEET_URL, { method: "POST", body: row, signal: stop.signal });
+        return (await response.json()).success === true;
+    } catch (err) {
+        console.error("Saving to the spreadsheet failed:", err);
+        return false;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+function handleForm(id, formName, successText) {
     const form = document.getElementById(id);
     const result = form.querySelector(".form-result");
     const button = form.querySelector("button[type=submit]");
     const label = button.textContent;
+    let submissionId = null; // kept after a failed send, so trying again does not add a second row
 
     function show(text, state) {
         result.textContent = text;
         result.className = "form-result " + state;
     }
+
+    // Edited details are a new submission, not a repeat of the last one
+    form.addEventListener("input", function () { submissionId = null; });
 
     form.addEventListener("submit", async function (e) {
         e.preventDefault();
@@ -673,11 +700,18 @@ function handleForm(id, successText) {
             const body = new FormData(form);
             // An unticked box is left out of form data, so say "No" in the email.
             if (form.elements.monthly_reflection && !body.has("monthly_reflection")) body.set("monthly_reflection", "No");
+            if (SHEET_URL) {
+                submissionId = submissionId || Date.now() + "-" + Math.random().toString(36).slice(2);
+                const saved = await saveToSheet(body, formName, submissionId);
+                // The email says so if the row needs adding by hand.
+                body.set("spreadsheet", saved ? "Saved" : "Not confirmed. Check the sheet and add this by hand if it is missing.");
+            }
             const response = await fetch(form.action, { method: "POST", body });
             const data = await response.json();
             if (!data.success) throw new Error(data.message);
             show(successText, "ok");
             form.reset();
+            submissionId = null;
         } catch (err) {
             console.error("Form submission failed:", err);
             show("Sorry, that didn't send. Nothing you typed has been lost, so please try again, or message me on LinkedIn.", "error");
@@ -688,8 +722,8 @@ function handleForm(id, successText) {
     });
 }
 
-handleForm("contactForm", "Thank you. Your message is on its way to me.");
-handleForm("reflectionsForm", "Thank you. You're on the list.");
+handleForm("contactForm", "Contact", "Thank you. Your message is on its way to me.");
+handleForm("reflectionsForm", "Monthly reflection", "Thank you. You're on the list.");
 </script>
 </body>
 </html>
