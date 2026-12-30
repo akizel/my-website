@@ -11,6 +11,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'none'; connect-src https://api.web3forms.com https://*.sibforms.com; form-action https://api.web3forms.com https://web3forms.com; base-uri 'none'; object-src 'none'"/>
 <title>{{ page_title | escape }}</title>
 <meta name="description" content="{{ about | strip_newlines | escape }}"/>
 <meta property="og:site_name" content="{{ site.title | escape }}"/>
