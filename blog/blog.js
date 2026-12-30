@@ -27,6 +27,13 @@ if (share && navigator.clipboard) {
 }
 
 // Newsletter sign-up, sent through Web3Forms
+// The newsletter list lives in Brevo, which emails people a link to confirm. Its answer can't be read from here,
+// but the sign-up has already reached Akhil through Web3Forms, so nobody is lost if this step fails.
+function joinList(url, email) {
+    if (!url) return;
+    const body = new URLSearchParams({ EMAIL: email, email_address_check: "", locale: "en", html_type: "simple" });
+    fetch(url, { method: "POST", mode: "no-cors", body: body }).catch(function (err) { console.error("Newsletter list:", err); });
+}
 const form = document.getElementById("signupForm");
 if (form) {
     const result = form.querySelector(".result");
@@ -41,6 +48,7 @@ if (form) {
             const response = await fetch(form.action, { method: "POST", body: new FormData(form) });
             const data = await response.json();
             if (!data.success) throw new Error(data.message);
+            joinList(form.dataset.list, form.elements.email.value);
             result.textContent = form.dataset.thanks;
             result.className = "result ok";
             form.reset();
