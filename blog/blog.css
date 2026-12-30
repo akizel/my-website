@@ -23,7 +23,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing
 .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
 
 body>nav{position:absolute;z-index:2;inset:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 2rem;padding:1.1rem var(--gutter)}
-.nav-name{font:400 1.5rem/1 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none;padding:.6rem 0}
+.nav-name{view-transition-name:name;font:400 1.5rem/1 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none;padding:.6rem 0}
 body>nav ul,footer ul{display:flex;flex-wrap:wrap;gap:0 1.75rem;list-style:none}
 body>nav li a{display:block;padding:.6rem 0;font-size:1.05rem;color:inherit;text-decoration:none;background:linear-gradient(90deg,currentColor 65%,#0000 0) 0 85%/9px 0 repeat-x}
 body>nav li a[aria-current]{background-size:9px 2px}
@@ -53,7 +53,7 @@ body>nav li a[aria-current]{background-size:9px 2px}
 }
 
 /* A post */
-.post-head{max-width:46rem;margin:auto;padding:clamp(8.5rem,15vw,12rem) 1.5rem 0}
+.post-head{max-width:41rem;margin:auto;padding:clamp(8.5rem,15vw,12rem) 1.5rem 0}
 .post-head h1{font-size:clamp(2.4rem,6vw,4.4rem);margin:.75rem 0 1.25rem}
 .lead{font-size:1.3rem;line-height:1.45;color:var(--ink-mid);text-wrap:pretty}
 .cover{width:auto;max-width:min(100% - 3rem,1080px);max-height:85svh;margin:3rem auto 0;border-radius:var(--round)}
@@ -105,9 +105,14 @@ footer a{display:block;color:inherit;padding:.3rem 0}
   .signup{grid-template-columns:minmax(0,1fr);clip-path:ellipse(150% 50%)}
 }
 
-/* Pages melt into each other and a title travels from the list to its post, where the browser can do it */
+/* A title travels from the list to its post, where the browser can do it */
 @media(prefers-reduced-motion:no-preference){
+  /* going to the blog and back: this page settles away while the next one rises, and the name stays put */
   @view-transition{navigation:auto}
+  @keyframes page-out{to{opacity:0;transform:scale(.985)}}
+  @keyframes page-in{from{opacity:0;transform:translateY(36px)}}
+  ::view-transition-old(root){animation:page-out .28s ease-in both}
+  ::view-transition-new(root){animation:page-in .6s .12s var(--ease,cubic-bezier(.22,1,.36,1)) both}
   ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
   @keyframes rise{from{opacity:0;transform:translateY(28px)}}
   .hero h1{animation:rise .9s var(--ease) both}
