@@ -1,3 +1,6 @@
+---
+---
+{%- assign s = site.data.settings -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -61,7 +64,7 @@ nav.solid{background:var(--ground,#fff)}
 nav.dark{color:#fff}
 nav.away:not(.open,:focus-within){transform:translateY(-101%)}
 .bar{display:flex;align-items:center;justify-content:space-between;min-height:4.75rem;padding:0 var(--gutter)}
-.nav-name{font:400 1.5rem/1 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none}
+.nav-name{view-transition-name:name;font:400 1.5rem/1 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none}
 .nav-links{display:flex;gap:2rem;list-style:none}
 .nav-links a{display:block;padding:.6rem 0;font-size:1.05rem;color:inherit;text-decoration:none;background:linear-gradient(90deg,currentColor 65%,#0000 0) 0 85%/9px 2px repeat-x;background-size:9px 0}
 .nav-links a[aria-current]{background-size:9px 2px}
@@ -89,6 +92,14 @@ h1{font-size:clamp(2.55rem,min(5.7vw,7.8svh),5rem);margin-bottom:1.75rem}
 .quote{display:flex;align-items:flex-start;height:100%;padding:1.5rem;background:linear-gradient(#260a18,#6d1c38 48%,#d8604a 78%,#ffc06a);color:#fff;font-family:var(--serif);font-size:1.65rem;line-height:1.22}
 .card .frame svg{position:absolute;left:0;bottom:0;width:100%;height:34%}
 @media(hover:hover){.card:hover .frame>img,.card:hover .frame>svg{transform:scale(1.06)}.card:hover h3{color:var(--accent)}}
+
+/* The way to the blog: a thread sewn towards the button */
+.door{display:flex;align-items:center;gap:4.5rem;margin-top:clamp(3.5rem,7vw,5.5rem)}
+.seam{position:relative;flex:1;height:10px;margin-left:calc(var(--gutter)*-1)}
+.run,.tip{position:absolute;inset:0}
+.run{overflow:hidden}
+.run i{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10'%3E%3Crect x='4' y='3.5' width='14' height='3' rx='1.5' fill='%238a1f3d' transform='rotate(-7 11 5)'/%3E%3C/svg%3E") repeat-x 100% 0}
+.tip svg{position:absolute;right:-2.05rem;top:50%;width:12px;height:3.6rem;margin-top:-1.8rem;overflow:visible;transform:rotate(-90deg)}
 
 /* Work */
 .split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2.5rem,7vw,7rem);align-items:start}
@@ -196,6 +207,8 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
   .card-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:768px){
+  .door{display:block;margin-top:3rem}
+  .seam{margin:0 2.4rem 2rem -1.5rem}
   .hamburger{display:block}
   .nav-links{position:absolute;top:100%;left:0;right:0;display:block;padding:.5rem 1.5rem 2rem;background:var(--ground,var(--studio));opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .4s var(--ease),visibility 0s .25s}
   nav.open{background:var(--ground,var(--studio))}
@@ -248,6 +261,12 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
 @media screen and (prefers-reduced-motion:no-preference){
   @keyframes rise{from{opacity:0;transform:translateY(28px)}}
   @keyframes arrive{from{opacity:0;transform:translateY(5%) scale(1.04)}}
+  /* going to the blog and back: this page settles away while the next one rises, and the name stays put */
+  @view-transition{navigation:auto}
+  @keyframes page-out{to{opacity:0;transform:scale(.985)}}
+  @keyframes page-in{from{opacity:0;transform:translateY(36px)}}
+  ::view-transition-old(root){animation:page-out .28s ease-in both}
+  ::view-transition-new(root){animation:page-in .6s .12s var(--ease,cubic-bezier(.22,1,.36,1)) both}
   h1{animation:rise .9s var(--ease) both}
   .hero-text p,.actions{animation:rise .9s .12s var(--ease) both}
   .hero-photo{animation:arrive 1.2s var(--ease) both}
@@ -275,6 +294,8 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
     @keyframes pull{from{transform:translateY(-100%)}}
     @keyframes hold{from{transform:translateY(100%)}}
     @keyframes light{from{opacity:.5}}
+    @keyframes sew{from{transform:translateX(-100%)}}
+    @keyframes stay{from{transform:translateX(100%)}}
     .hero-sink{animation:sink 1s linear both;animation-timeline:scroll(root);animation-range:0 100svh}
     .drift img{animation:drift 1s linear both;animation-timeline:view()}
     .running .frame{animation:run 1s ease-out both;animation-timeline:view();animation-range:entry 0% cover 45%}
@@ -287,6 +308,9 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
     .years{view-timeline:--years}
     .thread,.needle,.thread i{animation:pull 1s linear both;animation-timeline:--years;animation-range:cover 22% cover 78%}
     .thread i{animation-name:hold}
+    .door{view-timeline:--door}
+    .run,.tip,.run i{animation:sew 1s linear both;animation-timeline:--door;animation-range:cover 5% cover 45%}
+    .run i{animation-name:stay}
     .words{view-timeline:--words}
     .words span{animation:light 1s linear both;animation-timeline:--words;animation-range:cover calc(18% + var(--p)*24%) cover calc(26% + var(--p)*24%)}
   }
@@ -304,6 +328,8 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
       <li><a href="#running">Running</a></li>
       <li><a href="#journey">Timeline</a></li>
       <li><a href="#speaking">Speaking</a></li>
+{% if site.posts.size > 0 %}      <li><a href="/blog/">Blog</a></li>
+{% endif -%}
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
@@ -319,7 +345,7 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
     <p>Beyond work, I explore endurance through running and triathlons, and inner discipline through the Jain practice of Samayik.</p>
     <div class="actions">
       <a class="btn" href="#contact">Invite me to speak</a>
-      <a class="btn light" href="#reflections">Get one reflection a month</a>
+      {% if s.signup_show %}<a class="btn light" href="#reflections">{{ s.signup_heading | escape }}</a>{% endif %}
     </div>
   </div>
   <div class="hero-photo"><div class="hero-sink"><img src="img/portrait-600.webp" width="600" height="900" alt="Akhil Jain" fetchpriority="high"/></div></div>
@@ -345,6 +371,11 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
       <h3>48 minutes of sitting still</h3><p>Samayik — a Jain practice of reflection, restraint and equanimity that has been part of my journey for many years.</p>
     </a>
   </div>
+{% if site.posts.size > 0 %}  <div class="door">
+    <div class="seam" aria-hidden="true"><div class="run"><i></i></div><div class="tip"><svg viewBox="0 0 10 48"><path fill="#4b4449" fill-rule="evenodd" d="M5 0C7 0 7.6 2 7.4 6L6 34 5 48 4 34 2.6 6C2.4 2 3 0 5 0ZM5 3C4.3 3 4.2 5 4.3 7L4.7 11H5.3L5.7 7C5.8 5 5.7 3 5 3Z"/></svg></div></div>
+    <a class="btn" href="/blog/">{{ s.home_button | escape }}</a>
+  </div>
+{% endif -%}
 </section>
 
 <section class="work" id="work">
@@ -463,24 +494,26 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
   </div>
 </section>
 
+{% if s.signup_show -%}
 <section class="signup" id="reflections">
   <div>
-    <h2>Get one reflection a month</h2>
-    <p>One thoughtful reflection each month on work, family enterprise, leadership, personal development or the practices that shape everyday life.</p>
+    <h2>{{ s.signup_heading | escape }}</h2>
+    <p>{{ s.signup_text | escape }}</p>
   </div>
-  <form id="reflectionsForm" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="c4a705f4-d1b7-4c0e-a686-3ae568bbd922">
-        <input type="hidden" name="subject" value="Monthly reflection sign-up">
+  <form id="reflectionsForm" data-thanks="{{ s.signup_thanks | escape }}" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="{{ s.web3forms_key | escape }}">
+        <input type="hidden" name="subject" value="{{ s.signup_subject | escape }}">
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
         <div class="form-field">
           <label for="remail">Your email</label>
           <input type="email" id="remail" name="email" pattern=".+@.+\..+" autocomplete="email" required>
         </div>
-        <button type="submit" class="btn">Sign up</button>
-        <p class="form-note">Your address comes to me through a service called Web3Forms. I'll only use it to send you the note. Reply to any of them if you want to stop.</p>
+        <button type="submit" class="btn">{{ s.signup_button | escape }}</button>
+        <p class="form-note">{{ s.signup_note | escape }}</p>
         <p class="form-result" role="status"></p>
       </form>
 </section>
+{%- endif %}
 
 <section class="contact" id="contact">
   <div>
@@ -502,7 +535,7 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
       </div>
   </div>
   <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="c4a705f4-d1b7-4c0e-a686-3ae568bbd922">
+      <input type="hidden" name="access_key" value="{{ s.web3forms_key | escape }}">
       <input type="hidden" name="subject" value="New Contact Form Submission">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
       <div class="form-field">
@@ -689,7 +722,7 @@ function handleForm(id, successText) {
 }
 
 handleForm("contactForm", "Thank you. Your message is on its way to me.");
-handleForm("reflectionsForm", "Thank you. You're on the list.");
+if (document.getElementById("reflectionsForm")) handleForm("reflectionsForm", document.getElementById("reflectionsForm").dataset.thanks);
 </script>
 </body>
 </html>

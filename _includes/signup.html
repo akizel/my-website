@@ -1,0 +1,17 @@
+<section class="signup" id="signup">
+  <div>
+    <h2>{{ s.signup_heading | escape }}</h2>
+    <p>{{ s.signup_text | escape }}</p>
+  </div>
+  <form id="signupForm" action="https://api.web3forms.com/submit" method="POST" data-thanks="{{ s.signup_thanks | escape }}">
+    <input type="hidden" name="access_key" value="{{ s.web3forms_key | escape }}">
+    <input type="hidden" name="subject" value="{{ s.signup_subject | escape }}">
+    <input type="hidden" name="signed_up_from" value="{{ page.title | default: 'Blog page' | escape }}">
+    <input type="checkbox" name="botcheck" class="trap" tabindex="-1" aria-hidden="true">
+    <label for="email">Your email</label>
+    <input type="email" id="email" name="email" pattern=".+@.+\..+" autocomplete="email" required>
+    <button type="submit" class="btn">{{ s.signup_button | escape }}</button>
+    <p class="note">{{ s.signup_note | escape }}</p>
+    <p class="result" role="status"></p>
+  </form>
+</section>
