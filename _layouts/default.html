@@ -1,0 +1,59 @@
+{%- assign s = site.data.settings -%}
+{%- if page.layout == "post" -%}
+  {%- assign page_title = page.title | append: " | " | append: site.title -%}
+  {%- assign about = page.summary | default: s.blog_intro -%}
+{%- else -%}
+  {%- assign page_title = page.title | default: s.blog_heading | append: " | " | append: site.title -%}
+  {%- assign about = s.blog_intro -%}
+{%- endif -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{{ page_title | escape }}</title>
+<meta name="description" content="{{ about | strip_newlines | escape }}"/>
+<meta property="og:site_name" content="{{ site.title | escape }}"/>
+<meta property="og:title" content="{{ page.title | default: s.blog_heading | escape }}"/>
+<meta property="og:description" content="{{ about | strip_newlines | escape }}"/>
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}"/>
+<meta property="og:url" content="{{ page.url | absolute_url }}"/>
+{% if page.cover and page.cover != "" %}<meta property="og:image" content="{{ page.cover | absolute_url }}"/>
+<meta name="twitter:card" content="summary_large_image"/>
+{% endif -%}
+{% if page.updated %}<meta name="post-version" content="{{ page.updated | escape }}"/>
+{% endif -%}
+<link rel="canonical" href="{{ page.url | absolute_url }}"/>
+<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/blog/feed.xml' | relative_url }}"/>
+<link rel="preload" href="{{ '/fonts/source-serif-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="{{ '/fonts/figtree-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="{{ '/blog/blog.css' | relative_url }}?v={{ site.time | date: '%s' }}"/>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<nav aria-label="Main">
+  <a class="nav-name" href="/">{{ site.title }}</a>
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Blog</a></li>
+    {% if s.signup_show %}<li><a href="#signup">Newsletter</a></li>{% endif %}
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+</nav>
+<main id="main">
+{{ content }}
+{% if s.signup_show %}{% include signup.html %}{% endif %}
+</main>
+<footer>
+  <svg class="ridge" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path fill="#f0b9a4" d="M0 96 130 40 240 88 392 16 520 84 640 52 790 104 960 28 1090 86 1230 34 1440 92V161H0Z"/><path fill="#260a18" d="M0 128 160 86 310 126 470 74 640 130 830 92 1000 132 1180 78 1320 118 1440 98V161H0Z"/></svg>
+  <p>© {{ site.time | date: "%Y" }} {{ site.title }}</p>
+  <ul>
+    <li><a href="https://instagram.com/akiduggar">Instagram</a></li>
+    <li><a href="https://linkedin.com/in/akhilduggarjain">LinkedIn</a></li>
+    <li><a href="https://x.com/akiduggar">X</a></li>
+    <li><a href="/blog/feed.xml">RSS</a></li>
+  </ul>
+</footer>
+<script src="{{ '/blog/blog.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>

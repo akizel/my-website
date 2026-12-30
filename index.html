@@ -1,3 +1,6 @@
+---
+---
+{%- assign s = site.data.settings -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -161,6 +164,15 @@ blockquote cite{display:block;margin-top:.5rem;font:400 1rem/1.5 var(--sans);let
 .topics{list-style:none;margin:1.25rem 0 2rem}
 .topics li{padding:.85rem 0;border-top:1px solid var(--line);font-family:var(--serif);font-size:1.4rem;line-height:1.3;letter-spacing:-.01em}
 
+/* Latest posts from the blog */
+.latest{padding-top:0}
+.latest ul{list-style:none;margin-bottom:2rem}
+.latest li a{display:block;padding:1.5rem 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.latest li span{font-size:1rem;color:var(--ink-mid)}
+.latest h3{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15;margin:.3rem 0 .4rem;transition:color .2s}
+.latest li p{max-width:36rem}
+@media(hover:hover){.latest li a:hover h3{color:var(--accent)}}
+
 /* Forms */
 .signup{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,7rem);align-items:center;padding-top:6rem;padding-bottom:6rem;background:var(--sun);clip-path:ellipse(85% 50%)}
 .signup h2{margin-bottom:1rem}
@@ -304,6 +316,8 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
       <li><a href="#running">Running</a></li>
       <li><a href="#journey">Timeline</a></li>
       <li><a href="#speaking">Speaking</a></li>
+{% if site.posts.size > 0 %}      <li><a href="/blog/">Blog</a></li>
+{% endif -%}
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
@@ -319,7 +333,7 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
     <p>Beyond work, I explore endurance through running and triathlons, and inner discipline through the Jain practice of Samayik.</p>
     <div class="actions">
       <a class="btn" href="#contact">Invite me to speak</a>
-      <a class="btn light" href="#reflections">Get one reflection a month</a>
+      {% if s.signup_show %}<a class="btn light" href="#reflections">{{ s.signup_heading | escape }}</a>{% endif %}
     </div>
   </div>
   <div class="hero-photo"><div class="hero-sink"><img src="img/portrait-600.webp" width="600" height="900" alt="Akhil Jain" fetchpriority="high"/></div></div>
@@ -463,24 +477,42 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
   </div>
 </section>
 
+{% if site.posts.size > 0 -%}
+<section class="latest" id="writing">
+  <h2>{{ s.home_heading | escape }}</h2>
+  <ul>
+    {% for post in site.posts limit: 3 %}
+    <li><a href="{{ post.url }}">
+      <span>{{ post.kind }}, {{ post.date | date: "%-d %B %Y" }}</span>
+      <h3>{{ post.title | escape }}</h3>
+      {% if post.summary and post.summary != "" %}<p>{{ post.summary | escape }}</p>{% endif %}
+    </a></li>
+    {% endfor %}
+  </ul>
+  <a href="/blog/">Everything I've written</a>
+</section>
+
+{% endif -%}
+{% if s.signup_show -%}
 <section class="signup" id="reflections">
   <div>
-    <h2>Get one reflection a month</h2>
-    <p>One thoughtful reflection each month on work, family enterprise, leadership, personal development or the practices that shape everyday life.</p>
+    <h2>{{ s.signup_heading | escape }}</h2>
+    <p>{{ s.signup_text | escape }}</p>
   </div>
-  <form id="reflectionsForm" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="c4a705f4-d1b7-4c0e-a686-3ae568bbd922">
-        <input type="hidden" name="subject" value="Monthly reflection sign-up">
+  <form id="reflectionsForm" data-thanks="{{ s.signup_thanks | escape }}" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="{{ s.web3forms_key | escape }}">
+        <input type="hidden" name="subject" value="{{ s.signup_subject | escape }}">
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
         <div class="form-field">
           <label for="remail">Your email</label>
           <input type="email" id="remail" name="email" pattern=".+@.+\..+" autocomplete="email" required>
         </div>
-        <button type="submit" class="btn">Sign up</button>
-        <p class="form-note">Your address comes to me through a service called Web3Forms. I'll only use it to send you the note. Reply to any of them if you want to stop.</p>
+        <button type="submit" class="btn">{{ s.signup_button | escape }}</button>
+        <p class="form-note">{{ s.signup_note | escape }}</p>
         <p class="form-result" role="status"></p>
       </form>
 </section>
+{%- endif %}
 
 <section class="contact" id="contact">
   <div>
@@ -502,7 +534,7 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
       </div>
   </div>
   <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="c4a705f4-d1b7-4c0e-a686-3ae568bbd922">
+      <input type="hidden" name="access_key" value="{{ s.web3forms_key | escape }}">
       <input type="hidden" name="subject" value="New Contact Form Submission">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
       <div class="form-field">
@@ -689,7 +721,7 @@ function handleForm(id, successText) {
 }
 
 handleForm("contactForm", "Thank you. Your message is on its way to me.");
-handleForm("reflectionsForm", "Thank you. You're on the list.");
+if (document.getElementById("reflectionsForm")) handleForm("reflectionsForm", document.getElementById("reflectionsForm").dataset.thanks);
 </script>
 </body>
 </html>

@@ -1,0 +1,22 @@
+# GitHub Pages builds the blog with Jekyll. The wording lives in _data/settings.json,
+# which the dashboard edits. Posts are the files in _posts/.
+title: Akhil Jain
+author: Akhil Jain
+description: Essays and monthly reflections by Akhil Jain.
+url: https://akiduggar.com
+baseurl: ""
+lang: en-IN
+timezone: Asia/Kolkata
+permalink: /blog/:title/
+future: true          # a post never goes missing because of its date
+excerpt_separator: "" # the summary is written by hand
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+feed:
+  path: blog/feed.xml
+  excerpt_only: true
+defaults:
+  - scope: { type: posts }
+    values: { layout: post, kind: Essay }
+exclude: [README.md, Gemfile, Gemfile.lock]
