@@ -9,6 +9,7 @@
   "signup_button": "Sign up",
   "signup_note": "Your address comes to me through a service called Web3Forms. I'll only use it to send you the note. Reply to any of them if you want to stop.",
   "signup_thanks": "Thank you. You're on the list.",
+  "brevo_form": "",
   "signup_subject": "Monthly reflection sign-up",
   "web3forms_key": "c4a705f4-d1b7-4c0e-a686-3ae568bbd922"
 }
