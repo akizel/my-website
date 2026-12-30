@@ -27,11 +27,11 @@ if (share && navigator.clipboard) {
 }
 
 // Newsletter sign-up, sent through Web3Forms
-// The newsletter list lives in Brevo, which emails people a link to confirm. Its answer can't be read from here,
+// The newsletter list lives in Brevo. People join at once, with no confirmation step. Its answer can't be read from here,
 // but the sign-up has already reached Akhil through Web3Forms, so nobody is lost if this step fails.
 function joinList(url, email) {
     if (!url) return;
-    const body = new URLSearchParams({ EMAIL: email, email_address_check: "", locale: "en", html_type: "simple" });
+    const body = new URLSearchParams({ EMAIL: email, OPT_IN: "1", email_address_check: "", locale: "en", html_type: "simple" });
     fetch(url, { method: "POST", mode: "no-cors", body: body }).catch(function (err) { console.error("Newsletter list:", err); });
 }
 const form = document.getElementById("signupForm");

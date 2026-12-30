@@ -681,10 +681,10 @@ new IntersectionObserver(function (entries) {
     });
 }, { threshold: [0, 0.5] }).observe(dial);
 
-// The newsletter list lives in Brevo, which emails people a link to confirm. Its answer can't be read from here,
+// The newsletter list lives in Brevo. People join at once, with no confirmation step. Its answer can't be read from here,
 // but the sign-up has already reached Akhil through Web3Forms, so nobody is lost if this step fails.
 function joinList(url, email) {
-    const body = new URLSearchParams({ EMAIL: email, email_address_check: "", locale: "en", html_type: "simple" });
+    const body = new URLSearchParams({ EMAIL: email, OPT_IN: "1", email_address_check: "", locale: "en", html_type: "simple" });
     fetch(url, { method: "POST", mode: "no-cors", body: body }).catch(function (err) { console.error("Newsletter list:", err); });
 }
 
@@ -716,7 +716,7 @@ function handleForm(id, successText) {
             const box = form.elements.monthly_reflection;
             const joins = form.dataset.list && (!box || box.checked);
             if (joins) joinList(form.dataset.list, form.elements.email.value);
-            show(successText + (joins && box ? " To get the monthly reflection, please confirm in the email you'll receive." : ""), "ok");
+            show(successText + (joins && box ? " You're on the list for the monthly reflection too." : ""), "ok");
             form.reset();
         } catch (err) {
             console.error("Form submission failed:", err);
