@@ -3,7 +3,7 @@
     <h2>{{ s.signup_heading | escape }}</h2>
     <p>{{ s.signup_text | escape }}</p>
   </div>
-  <form id="signupForm" action="https://api.web3forms.com/submit" method="POST" data-thanks="{{ s.signup_thanks | escape }}">
+  <form id="signupForm" action="https://api.web3forms.com/submit" method="POST" data-thanks="{{ s.signup_thanks | escape }}" data-list="{{ s.brevo_form | escape }}">
     <input type="hidden" name="access_key" value="{{ s.web3forms_key | escape }}">
     <input type="hidden" name="subject" value="{{ s.signup_subject | escape }}">
     <input type="hidden" name="signed_up_from" value="{{ page.title | default: 'Blog page' | escape }}">
