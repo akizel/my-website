@@ -31,7 +31,7 @@ if (share && navigator.clipboard) {
 // but the sign-up has already reached Akhil through Web3Forms, so nobody is lost if this step fails.
 function joinList(url, email) {
     if (!url) return;
-    const body = new URLSearchParams({ EMAIL: email, OPT_IN: "1", email_address_check: "", locale: "en", html_type: "simple" });
+    const body = new URLSearchParams({ EMAIL: email, email_address_check: "", locale: "en" });
     fetch(url, { method: "POST", mode: "no-cors", body: body }).catch(function (err) { console.error("Newsletter list:", err); });
 }
 const form = document.getElementById("signupForm");
