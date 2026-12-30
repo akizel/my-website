@@ -74,13 +74,18 @@ nav.away:not(.open,:focus-within){transform:translateY(-101%)}
 .hamburger span{display:block;width:22px;height:2px;margin:6px auto;background:currentColor;transition:transform .35s var(--ease)}
 
 /* Opening: the page takes the colour of the portrait's backdrop, so the photo has no edges */
-.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:3rem;align-items:end;min-height:min(100svh,60rem);padding-top:7rem;padding-bottom:0;background:var(--studio);clip-path:ellipse(140% 100% at 50% 0);overflow:clip}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:3rem;align-items:end;min-height:min(100svh,60rem);padding-top:7rem;padding-bottom:0;background:var(--studio);overflow:clip}
 .hero-text{align-self:center;padding-bottom:4rem}
 h1{font-size:clamp(2.55rem,min(5.7vw,7.8svh),5rem);margin-bottom:1.75rem}
 .hero-text p{text-wrap:pretty;font-size:1.2rem;line-height:1.5;max-width:31em;margin-bottom:.9rem}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
 .hero-photo{align-self:end}
-.hero-photo img{width:auto;max-width:none;height:min(84svh,50rem,58vw);margin-left:50%;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
+.hero-photo .fade{width:max-content;margin-left:50%;transform:translateX(-50%)}
+.hero-photo img{width:auto;max-width:none;height:min(84svh,50rem,58vw)}
+/* photo edges melt into the section because its own colour is laid over them; a mask would be redrawn as you scroll */
+.fade{position:relative}
+.fade::after{content:"";position:absolute;inset:-1px;pointer-events:none}
+.hero .fade::after{background:linear-gradient(90deg,#bcb6b1,#bcb6b100 7% 93%,#bcb6b1)}
 
 /* Four ways in */
 .card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3.5rem}
@@ -102,13 +107,16 @@ h1{font-size:clamp(2.55rem,min(5.7vw,7.8svh),5rem);margin-bottom:1.75rem}
 .run i{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10'%3E%3Crect x='4' y='3.5' width='14' height='3' rx='1.5' fill='%238a1f3d' transform='rotate(-7 11 5)'/%3E%3C/svg%3E") repeat-x 100% 0}
 .tip svg{position:absolute;right:-2.05rem;top:50%;width:12px;height:3.6rem;margin-top:-1.8rem;overflow:visible;transform:rotate(-90deg)}
 
+/* Pinned pictures stay inside their own section, so moving them never disturbs the ones around it */
+.work,.running,.journey{contain:paint}
+
 /* Work */
 .split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2.5rem,7vw,7rem);align-items:start}
 .split figure{position:sticky;top:6.5rem}
 .work .frame{aspect-ratio:4/5;max-height:76svh;width:100%}
 
 /* Silence: dusk, night, then sunrise over the ridge */
-.silence{color:#fbeef0;padding-top:clamp(17rem,30vw,25rem);padding-bottom:0;overflow:clip;background:linear-gradient(#fff,#fdeadb 5rem,#f2b195 9rem,#b9485a 13rem,#5e1a38 17rem,var(--night) 23rem,var(--night) calc(100% - 38rem),#651934 calc(100% - 25rem),#d4553f calc(100% - 14rem),#ffb65c calc(100% - 6rem))}
+.silence{--dim:#fbeef080;color:#fbeef0;padding-top:clamp(17rem,30vw,25rem);padding-bottom:0;overflow:clip;background:linear-gradient(#fff,#fdeadb 5rem,#f2b195 9rem,#b9485a 13rem,#5e1a38 17rem,var(--night) 23rem,var(--night) calc(100% - 38rem),#651934 calc(100% - 25rem),#d4553f calc(100% - 14rem),#ffb65c calc(100% - 6rem))}
 .silence .copy{position:relative;z-index:1;margin:0 auto;max-width:42rem}
 .scene{position:relative;height:clamp(20rem,44vw,38rem);margin:0 calc(var(--gutter)*-1)}
 .scene svg{position:absolute;left:0;bottom:-1px;width:100%}
@@ -134,12 +142,13 @@ blockquote cite{display:block;margin-top:.5rem;font:400 1rem/1.5 var(--sans);let
 .dial i{position:absolute;left:50%;top:50%;width:3px;height:4.2%;margin-left:-1.5px;border-radius:3px;background:var(--accent);transform:rotate(calc(var(--n)*7.5deg)) translateY(-1140%);transform-origin:50% 0}
 
 /* WHY: the section takes the colour of the wall in the photo */
-.why{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;min-height:min(92svh,54rem);padding-top:5rem;padding-bottom:5rem;background:var(--plum);color:#fff;clip-path:ellipse(105% 50%);overflow:clip}
+.why{--dim:#ffffff80;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;min-height:min(92svh,54rem);padding-top:5rem;padding-bottom:5rem;background:var(--plum);color:#fff;overflow:clip}
 .why-text{position:relative;z-index:1}
 .why-text p{font-size:1.15rem;max-width:30rem;color:#f6e3ea}
 .why blockquote{font-size:clamp(1.9rem,3.6vw,3.1rem);line-height:1.18;letter-spacing:-.02em;margin:1.5rem 0 0}
 .why figure{align-self:end;margin:0 calc(var(--gutter)*-1) -5rem -4rem;position:relative}
-.why img{width:100%;-webkit-mask-image:linear-gradient(90deg,#0000,#000 34%),linear-gradient(#0000,#000 34%);mask-image:linear-gradient(90deg,#0000,#000 34%),linear-gradient(#0000,#000 34%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.why img{width:100%}
+.why .fade::after{background:linear-gradient(90deg,#6a2c45,#6a2c4500 34%),linear-gradient(#6a2c45,#6a2c4500 34%)}
 .why figcaption{position:absolute;right:3rem;bottom:4rem;margin:0;padding:.35rem .8rem;border-radius:4px;background:#260a18cc;color:#fff}
 
 /* Timeline */
@@ -174,7 +183,7 @@ blockquote cite{display:block;margin-top:.5rem;font:400 1rem/1.5 var(--sans);let
 .topics li{padding:.85rem 0;border-top:1px solid var(--line);font-family:var(--serif);font-size:1.4rem;line-height:1.3;letter-spacing:-.01em}
 
 /* Forms */
-.signup{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,7rem);align-items:center;padding-top:6rem;padding-bottom:6rem;background:var(--sun);clip-path:ellipse(85% 50%)}
+.signup{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,7rem);align-items:center;padding-top:6rem;padding-bottom:6rem;background:var(--sun)}
 .signup h2{margin-bottom:1rem}
 .signup .form-note{color:#4d4226}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,7vw,7rem)}
@@ -202,6 +211,20 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
 .footer-icons{display:flex}
 .footer-icons a{display:grid;place-items:center;width:44px;height:44px;color:inherit}
 
+/* The curved edges of the coloured sections. A thin white strip is laid over each edge, because
+   cutting the whole section to a curve makes Safari redraw all of it on every step of a scroll. */
+.hero::after,.why::before,.why::after,.signup::before,.signup::after{content:"";position:absolute;z-index:1;left:0;right:0;height:calc(var(--dip) + 1px);pointer-events:none;background:var(--bow) 0 0/100% 100% no-repeat}
+.hero::after,.why::after,.signup::after{bottom:-1px}
+.why::before,.signup::before{top:-1px}
+.hero{--dip:6.60%}
+.hero::after{--bow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0A1400 1516 0 0 0 1000 0V100H0Z'/%3E%3C/svg%3E")}
+.why{--dip:6.03%}
+.why::after{--bow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0A1050 829 0 0 0 1000 0V100H0Z'/%3E%3C/svg%3E")}
+.why::before{--bow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 100A1050 829 0 0 1 1000 100V0H0Z'/%3E%3C/svg%3E")}
+.signup{--dip:9.57%}
+.signup::after{--bow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0A850 523 0 0 0 1000 0V100H0Z'/%3E%3C/svg%3E")}
+.signup::before{--bow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 100A850 523 0 0 1 1000 100V0H0Z'/%3E%3C/svg%3E")}
+
 @media(max-width:960px){
   .hero,.why{min-height:0}
   .hero h1{font-size:2.9rem}
@@ -217,11 +240,13 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
   nav.open .hamburger span:first-child{transform:translateY(4px) rotate(45deg)}
   nav.open .hamburger span:last-child{transform:translateY(-4px) rotate(-45deg)}
   .nav-links a{display:table;padding:.55rem 0;font:400 1.6rem/1.3 var(--serif)}
-  .hero{display:block;min-height:0;padding-top:6rem;clip-path:ellipse(190% 100% at 50% 0)}
+  .hero{display:block;min-height:0;padding-top:6rem}
   .hero-text{display:contents}
   .hero{display:flex;flex-direction:column;align-items:stretch}
   .hero-photo{order:1;margin:0 -1.5rem .5rem}
-  .hero-photo img{height:auto;width:100%;aspect-ratio:1/1.05;object-fit:cover;object-position:top;margin:0;transform:none;-webkit-mask-image:linear-gradient(#000 80%,#0000);mask-image:linear-gradient(#000 80%,#0000)}
+  .hero-photo img{height:auto;width:100%;aspect-ratio:1/1.05;object-fit:cover;object-position:top;margin:0}
+  .hero-photo .fade{width:100%;margin:0;transform:none}
+  .hero .fade::after{background:linear-gradient(#bcb6b100 80%,#bcb6b1)}
   .hero h1{font-size:clamp(2.3rem,10.4vw,4rem);margin-bottom:.75rem}
   .hero-text p{order:2}
   .actions{order:3;margin:1rem 0 3rem}
@@ -237,11 +262,19 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
   .card-grid::-webkit-scrollbar{display:none}
   .card{flex:0 0 74%;scroll-snap-align:start}
   .card:nth-child(even){margin-top:0}
-  .why{padding-bottom:0;gap:1rem;clip-path:ellipse(150% 50%)}
+  .why{padding-bottom:0;gap:1rem}
   .why figure{display:flex;flex-direction:column-reverse;margin:0 -1.5rem}
   .why figcaption{position:relative;z-index:1;inset:auto;margin:1.5rem 1.5rem -1rem;padding:0;background:none;color:#f6e3ea}
-  .why img{-webkit-mask-image:linear-gradient(#0000,#000 45%);mask-image:linear-gradient(#0000,#000 45%)}
+  .why .fade::after{background:linear-gradient(#6a2c45,#6a2c4500 45%)}
   .journey{gap:.5rem}
+  .hero{--dip:3.52%}
+  .hero::after{--bow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0A1900 2837 0 0 0 1000 0V100H0Z'/%3E%3C/svg%3E")}
+  .why{--dip:2.86%}
+  .why::after{--bow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0A1500 1749 0 0 0 1000 0V100H0Z'/%3E%3C/svg%3E")}
+  .why::before{--bow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 100A1500 1749 0 0 1 1000 100V0H0Z'/%3E%3C/svg%3E")}
+  .signup{--dip:2.86%}
+  .signup::after{--bow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0A1500 1749 0 0 0 1000 0V100H0Z'/%3E%3C/svg%3E")}
+  .signup::before{--bow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 100A1500 1749 0 0 1 1000 100V0H0Z'/%3E%3C/svg%3E")}
   .journey h2{position:static;grid-row:auto}
   .talk{margin:0 0 2.5rem}
   .play{left:1rem;bottom:1rem;width:3.75rem;height:3.75rem}
@@ -249,11 +282,11 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
   .speaking .frame{aspect-ratio:4/5}
   .speaking .frame img{object-position:50% 50%}
   .speaking figcaption{padding-left:.75rem}
-  .signup{clip-path:ellipse(150% 50%)}
 }
 
 /* ---------- Motion ----------
-   Only transform and opacity move, so the browser can animate without redrawing the page.
+   Transform and opacity do the moving, so the browser can animate without redrawing the page. The dial marks and
+   the lit words change colour instead: as opacity, each one became a layer of its own, and that slowed Safari.
    Body text never waits for an animation. Everything here is off for people who ask for less motion. */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -277,8 +310,8 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
   .js .rv.in{opacity:1;transform:none}
 
   /* 48 marks, lit one by one */
-  .js .dial i{opacity:.16;transition:opacity .5s calc(var(--n)*45ms)}
-  .js .dial.in i{opacity:1}
+  .js .dial i{background:#8a1f3d29;transition:background-color .5s calc(var(--n)*45ms)}
+  .js .dial.in i{background:var(--accent)}
   @keyframes breathe{to{transform:scale(1.085)}}
   .dial .breath{animation:breathe 4.5s ease-in-out infinite alternate paused}
   .dial.near .breath{animation-play-state:running}
@@ -294,7 +327,7 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
     @keyframes ridge{from{transform:translateY(var(--from))}}
     @keyframes pull{from{transform:translateY(-100%)}}
     @keyframes hold{from{transform:translateY(100%)}}
-    @keyframes light{from{opacity:.5}}
+    @keyframes light{from{color:var(--dim)}}
     @keyframes sew{from{transform:translateX(-100%)}}
     @keyframes stay{from{transform:translateX(100%)}}
     .hero-sink{animation:sink 1s linear both;animation-timeline:scroll(root);animation-range:0 100svh}
@@ -313,6 +346,8 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
     .run,.tip,.run i{animation:sew 1s linear both;animation-timeline:--door;animation-range:cover 5% cover 45%}
     .run i{animation-name:stay}
     .words{view-timeline:--words}
+    /* a section well off the screen lets go of its moving parts, so the browser holds only a few at a time */
+    .js section:not(.live) :is(.hero-sink,.drift img,.frame,.frame img,.sun,.far,.mid,.thread,.needle,.thread i,.run,.tip,.run i,.words span){animation:none}
     .words span{animation:light 1s linear both;animation-timeline:--words;animation-range:cover calc(18% + var(--p)*24%) cover calc(26% + var(--p)*24%)}
   }
 }
@@ -349,7 +384,7 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
       {% if s.signup_show %}<a class="btn light" href="#reflections">{{ s.signup_heading | escape }}</a>{% endif %}
     </div>
   </div>
-  <div class="hero-photo"><div class="hero-sink"><img src="img/portrait-600.webp" width="600" height="900" alt="Akhil Jain" fetchpriority="high"/></div></div>
+  <div class="hero-photo"><div class="hero-sink"><div class="fade"><img src="img/portrait-600.webp" width="600" height="900" alt="Akhil Jain" fetchpriority="high"/></div></div></div>
 </section>
 
 <section class="cards" id="stories">
@@ -445,7 +480,7 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
     <p>A continuing process of reflection helped me articulate the purpose that connects my professional and personal pursuits:</p>
     <blockquote class="words">"To nurture people and build enduring institutions so that future generations inherit opportunities greater than those we received."</blockquote>
   </div>
-  <figure><img src="img/guru-1290.webp" srcset="img/guru-700.webp 700w, img/guru-1290.webp 1290w" sizes="(max-width:768px) 100vw, 50vw" width="1290" height="1265" alt="Akhil Jain smiling, hands folded, beside Acharya, Sh Shiv Muni Ji Maharaj" loading="lazy" decoding="async"/><figcaption>Seeking blessings from Acharya, Sh Shiv Muni Ji Maharaj</figcaption></figure>
+  <figure><div class="fade"><img src="img/guru-1290.webp" srcset="img/guru-700.webp 700w, img/guru-1290.webp 1290w" sizes="(max-width:768px) 100vw, 50vw" width="1290" height="1265" alt="Akhil Jain smiling, hands folded, beside Acharya, Sh Shiv Muni Ji Maharaj" loading="lazy" decoding="async"/></div><figcaption>Seeking blessings from Acharya, Sh Shiv Muni Ji Maharaj</figcaption></figure>
 </section>
 
 <section class="journey" id="journey">
@@ -665,6 +700,12 @@ document.querySelectorAll("[data-video]").forEach(function (link) {
         player.focus();
     });
 });
+
+// Only sections on or near the screen run their scroll animations
+const liveWatch = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) { entry.target.classList.toggle("live", entry.isIntersecting); });
+}, { rootMargin: "60% 0px" });
+document.querySelectorAll("main > section").forEach(function (s) { liveWatch.observe(s); });
 
 // Pictures settle in once, the first time they are reached
 const revealWatch = new IntersectionObserver(function (entries) {
