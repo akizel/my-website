@@ -5,7 +5,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --sans:Figtree,system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif;
-  --ink:#1f1a1c;--ink-mid:#5b5355;--studio:#bcb6b1;--night:#260a18;--sun:#ffe08a;--accent:#8a1f3d;--line:#e4dedb;
+  --ink:#1f1a1c;--ink-mid:#5b5355;--dawn:#fbe3cf;--dawn-low:#f3b89b;--night:#260a18;--sun:#ffe08a;--accent:#8a1f3d;--line:#e4dedb;
   --round:8px;--ease:cubic-bezier(.22,1,.36,1);--gutter:max(1.5rem,calc((100vw - 1080px)/2));
 }
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -30,7 +30,7 @@ body>nav ul,footer ul{display:flex;flex-wrap:wrap;gap:0 1.75rem;list-style:none}
 body>nav li a{display:block;padding:.6rem 0;font-size:1.05rem;color:inherit;text-decoration:none;background:linear-gradient(90deg,currentColor 65%,#0000 0) 0 85%/9px 0 repeat-x}
 body>nav li a[aria-current]{background-size:9px 2px}
 
-.hero{padding:clamp(9rem,17vw,13rem) var(--gutter) clamp(5rem,9vw,8rem);background:var(--studio);clip-path:ellipse(140% 100% at 50% 0)}
+.hero{padding:clamp(9rem,17vw,13rem) var(--gutter) clamp(5rem,9vw,8rem);background:linear-gradient(var(--dawn),var(--dawn-low));clip-path:ellipse(140% 100% at 50% 0)}
 .hero h1{font-size:clamp(2.7rem,7vw,5.6rem);max-width:12em;margin-bottom:1.5rem}
 .hero p{font-size:1.2rem;line-height:1.5;max-width:32em;text-wrap:pretty}
 .hero a{color:inherit}
