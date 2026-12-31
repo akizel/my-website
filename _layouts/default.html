@@ -1,7 +1,8 @@
 {%- assign s = site.data.settings -%}
 {%- if page.layout == "post" -%}
-  {%- assign page_title = page.title | append: " | " | append: site.title -%}
-  {%- assign about = page.summary | default: s.blog_intro -%}
+  {%- assign usual_title = page.title | append: " | " | append: site.title -%}
+  {%- assign page_title = page.seo_title | default: usual_title -%}
+  {%- assign about = page.description | default: page.summary | default: s.blog_intro -%}
 {%- else -%}
   {%- assign page_title = page.title | default: s.blog_heading | append: " | " | append: site.title -%}
   {%- assign about = s.blog_intro -%}
@@ -24,6 +25,9 @@
 <meta property="og:image" content="{{ share_image | absolute_url }}"/>
 <meta name="twitter:card" content="summary_large_image"/>
 {% if page.layout == "post" %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}"/>
+{% if page.category and page.category != "" %}<meta property="article:section" content="{{ page.category | escape }}"/>
+{% endif %}{% for tag in page.tags %}<meta property="article:tag" content="{{ tag | escape }}"/>
+{% endfor -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,6 +38,9 @@
   "datePublished": "{{ page.date | date_to_xmlschema }}",
   "mainEntityOfPage": "{{ page.url | absolute_url }}",
   "inLanguage": "{{ site.lang }}",
+  {% if page.category and page.category != "" %}"articleSection": {{ page.category | jsonify | replace: "</", "<\/" }},
+  {% endif %}{% if page.tags.size > 0 %}"keywords": {{ page.tags | jsonify | replace: "</", "<\/" }},
+  {% endif -%}
   "author": { "@type": "Person", "@id": "{{ site.url }}/#person", "name": {{ site.author | jsonify }}, "url": "{{ site.url }}/" }
 }
 </script>
