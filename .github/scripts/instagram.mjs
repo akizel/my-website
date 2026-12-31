@@ -4,7 +4,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 
-const MAX_POSTS = 6;
+const MAX_POSTS = 3;
 const MAX_BYTES = 2_000_000;
 const DIR = "img/instagram";
 const DATA = "_data/instagram.json";
