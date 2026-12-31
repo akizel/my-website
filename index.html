@@ -21,6 +21,9 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <title>Akhil Jain | Managing Director of Jain Amar and Madame</title>
 <meta name="theme-color" content="#bcb6b1"/>
+<link rel="icon" href="/favicon.ico" sizes="32x32"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="preload" href="fonts/source-serif-400.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin/>
 <script>document.documentElement.classList.add("js")</script>
@@ -73,7 +76,10 @@ nav.solid{background:var(--ground,#fff)}
 nav.dark{color:#fff}
 nav.away:not(.open,:focus-within){transform:translateY(-101%)}
 .bar{display:flex;align-items:center;justify-content:space-between;min-height:4.75rem;padding:0 var(--gutter)}
-.nav-name{view-transition-name:name;font:400 1.5rem/1 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none}
+.nav-name{display:flex;align-items:center;gap:.65rem;view-transition-name:name;font:400 1.5rem/1 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none}
+.logo{flex:none;width:2.5rem;height:2.5rem}
+.logo path{fill:none;stroke:var(--accent);stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round}
+nav.dark .logo path{stroke:var(--sun)}
 .nav-links{display:flex;gap:2rem;list-style:none}
 .nav-links a{display:block;padding:.6rem 0;font-size:1.05rem;color:inherit;text-decoration:none;background:linear-gradient(90deg,currentColor 65%,#0000 0) 0 85%/9px 2px repeat-x;background-size:9px 0}
 .nav-links a[aria-current]{background-size:9px 2px}
@@ -426,7 +432,7 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
 
 <nav id="mainNav" aria-label="Main">
   <div class="bar">
-    <a class="nav-name" href="#home">Akhil Jain</a>
+    <a class="nav-name" href="#home">{% include logo.html %}Akhil Jain</a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#work">Work</a></li>
       <li><a href="#silence">Silence</a></li>
