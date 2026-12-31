@@ -33,19 +33,26 @@ if (!Array.isArray(found) || !found.length) throw new Error("The feed holds no p
 await mkdir(DIR, { recursive: true });
 const have = new Set(await readdir(DIR));
 const posts = [];
+// The kind of picture, read from its first bytes, because the address does not always tell the truth
+function kind(photo) {
+  if (photo.toString("latin1", 8, 12) === "WEBP") return ".webp";
+  if (photo[0] === 0xff && photo[1] === 0xd8 && photo[2] === 0xff) return ".jpg";
+  throw new Error("Not a usable photo");
+}
 for (const post of found.slice(0, MAX_POSTS)) {
   const picture = post.sizes?.medium;
   if (!/^\d+$/.test(post.id) || !picture?.mediaUrl) continue; // its picture is not ready yet
   allowed(post.permalink, /^(www\.)?instagram\.com$/);
-  const name = post.id + ".webp";
-  if (!have.has(name)) {
+  let name = [".webp", ".jpg"].map((end) => post.id + end).find((file) => have.has(file));
+  if (!name) {
     const photo = Buffer.from(await (await get(allowed(picture.mediaUrl, /(^|\.)behold\.pictures$/))).arrayBuffer());
-    if (photo.length > MAX_BYTES || photo.toString("latin1", 8, 12) !== "WEBP") throw new Error("Not a usable photo: " + post.id);
+    if (photo.length > MAX_BYTES) throw new Error("Photo too large: " + post.id);
+    name = post.id + kind(photo);
     await writeFile(`${DIR}/${name}`, photo);
   }
   const words = (post.altText || post.prunedCaption || post.caption || "").replace(/\s+/g, " ").trim();
   posts.push({
-    id: post.id,
+    photo: name,
     link: post.permalink,
     date: post.timestamp,
     width: Number(picture.width) || 700,
@@ -57,6 +64,6 @@ for (const post of found.slice(0, MAX_POSTS)) {
 if (!posts.length) throw new Error("No post had a picture ready, so the last ones stay.");
 
 await writeFile(DATA, JSON.stringify(posts, null, 2) + "\n");
-const keep = new Set(posts.map((post) => post.id + ".webp"));
+const keep = new Set(posts.map((post) => post.photo));
 for (const name of await readdir(DIR)) if (!keep.has(name)) await rm(`${DIR}/${name}`);
 console.log(`${posts.length} posts are in place.`);
