@@ -71,6 +71,7 @@ body>nav li a[aria-current]{background-size:9px 2px}
 .prose table{display:block;overflow-x:auto;border-collapse:collapse}
 .prose :is(td,th){padding:.5rem 1rem .5rem 0;border-bottom:1px solid var(--line);text-align:left}
 .prose pre{overflow-x:auto}
+.tags{max-width:41rem;margin:2.5rem auto 0;padding:0 1.5rem;display:flex;flex-wrap:wrap;gap:.3rem 1.25rem;list-style:none;color:var(--ink-mid)}
 .after{max-width:41rem;margin:3rem auto 0;padding:0 1.5rem;display:flex;gap:1.75rem;align-items:center}
 .share{font:inherit;color:var(--accent);background:none;border:0;padding:.6rem 0;text-decoration:underline;cursor:pointer}
 .more{max-width:41rem;margin:3rem auto 0;padding:0 1.5rem;display:grid;gap:1.5rem}
