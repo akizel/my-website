@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Akhil Jain"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <title>Akhil Jain | Managing Director of Jain Amar and Madame</title>
-<meta name="theme-color" content="#bcb6b1"/>
+<meta name="theme-color" content="#fbe3cf"/>
 <link rel="icon" href="/favicon.ico" sizes="32x32"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
@@ -36,7 +36,8 @@
   --sans:Figtree,system-ui,sans-serif;
   --serif:"Source Serif 4",Georgia,serif;
   --ink:#1f1a1c;--ink-mid:#5b5355;
-  --studio:#bcb6b1;      /* the backdrop of the portrait */
+  --dawn:#fbe3cf;        /* the opening sky, deepening to --dawn-low; the colours of the horizon in the footer */
+  --dawn-low:#f3b89b;
   --night:#260a18;
   --sun:#ffe08a;         /* first light, and the running section */
   --plum:#6a2c45;        /* the wall behind the guru photo */
@@ -87,8 +88,8 @@ nav.dark .logo path{stroke:var(--sun)}
 .hamburger{display:none;width:44px;height:44px;margin-right:-11px;border:0;background:none;color:inherit;cursor:pointer}
 .hamburger span{display:block;width:22px;height:2px;margin:6px auto;background:currentColor;transition:transform .35s var(--ease)}
 
-/* Opening: the page takes the colour of the portrait's backdrop, so the photo has no edges */
-.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:3rem;align-items:end;min-height:min(100svh,60rem);padding-top:7rem;padding-bottom:0;background:var(--studio);overflow:clip}
+/* Opening: first light, with the portrait cut out so it stands in the same sky */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:3rem;align-items:end;min-height:min(100svh,60rem);padding-top:7rem;padding-bottom:0;background:linear-gradient(var(--dawn),var(--dawn-low));overflow:clip}
 .hero-text{align-self:center;padding-bottom:4rem}
 h1{font-size:clamp(2.55rem,min(5.7vw,7.8svh),5rem);margin-bottom:1.75rem}
 .hero-text p{text-wrap:pretty;font-size:1.2rem;line-height:1.5;max-width:31em;margin-bottom:.9rem}
@@ -99,7 +100,6 @@ h1{font-size:clamp(2.55rem,min(5.7vw,7.8svh),5rem);margin-bottom:1.75rem}
 /* photo edges melt into the section because its own colour is laid over them; a mask would be redrawn as you scroll */
 .fade{position:relative}
 .fade::after{content:"";position:absolute;inset:-1px;pointer-events:none}
-.hero .fade::after{background:linear-gradient(90deg,#bcb6b1,#bcb6b100 7% 93%,#bcb6b1)}
 
 /* Four ways in */
 .card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3.5rem}
@@ -259,8 +259,8 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
   .door{display:block;margin-top:3rem}
   .seam{margin:0 2.4rem 2rem -1.5rem}
   .hamburger{display:block}
-  .nav-links{position:absolute;top:100%;left:0;right:0;display:block;padding:.5rem 1.5rem 2rem;background:var(--ground,var(--studio));opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .4s var(--ease),visibility 0s .25s}
-  nav.open{background:var(--ground,var(--studio))}
+  .nav-links{position:absolute;top:100%;left:0;right:0;display:block;padding:.5rem 1.5rem 2rem;background:var(--ground,var(--dawn));opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .4s var(--ease),visibility 0s .25s}
+  nav.open{background:var(--ground,var(--dawn))}
   nav.open .nav-links{opacity:1;visibility:visible;transform:none;transition-delay:0s}
   nav.open .hamburger span:first-child{transform:translateY(4px) rotate(45deg)}
   nav.open .hamburger span:last-child{transform:translateY(-4px) rotate(-45deg)}
@@ -269,9 +269,8 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
   .hero-text{display:contents}
   .hero{display:flex;flex-direction:column;align-items:stretch}
   .hero-photo{order:1;margin:0 -1.5rem .5rem}
-  .hero-photo img{height:auto;width:100%;aspect-ratio:1/1.05;object-fit:cover;object-position:top;margin:0}
+  .hero-photo img{height:auto;width:100%;margin:0}
   .hero-photo .fade{width:100%;margin:0;transform:none}
-  .hero .fade::after{background:linear-gradient(#bcb6b100 80%,#bcb6b1)}
   .hero h1{font-size:clamp(2.3rem,10.4vw,4rem);margin-bottom:.75rem}
   .hero-text p{order:2}
   .actions{order:3;margin:1rem 0 3rem}
@@ -459,7 +458,7 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
       {% if s.signup_show %}<a class="btn light" href="#reflections">{{ s.signup_heading | escape }}</a>{% endif %}
     </div>
   </div>
-  <div class="hero-photo"><div class="hero-sink"><div class="fade"><img src="img/portrait-600.webp" width="600" height="900" alt="Akhil Jain" fetchpriority="high"/></div></div></div>
+  <div class="hero-photo"><div class="hero-sink"><div class="fade"><picture><source media="(max-width:768px)" srcset="img/portrait-cut-phone.webp" width="600" height="630"/><img src="img/portrait-cut-600.webp" width="600" height="900" alt="Akhil Jain" fetchpriority="high"/></picture></div></div></div>
 </section>
 
 <section class="cards" id="stories">
@@ -729,7 +728,7 @@ const sectionWatch = new IntersectionObserver(function (entries) {
 document.querySelectorAll("section[id]").forEach(function (s) { sectionWatch.observe(s); });
 
 // The menu steps aside while you read down, and comes back in the section's colour when you scroll up
-const grounds = { home: "studio", silence: "night", running: "sun", why: "plum", reflections: "sun" };
+const grounds = { home: "dawn", silence: "night", running: "sun", why: "plum", reflections: "sun" };
 const groundWatch = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
