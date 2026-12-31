@@ -30,6 +30,9 @@ async function get(url) {
 const answer = await (await get(allowed(feed, /^feeds\.behold\.so$/))).json();
 const found = Array.isArray(answer) ? answer : answer.posts;
 if (!Array.isArray(found) || !found.length) throw new Error("The feed holds no posts, so the last ones stay.");
+// Newest first, whatever order the feed uses (a pinned post can come first on Instagram)
+found.sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
+for (const post of found) console.log("In the feed:", post.timestamp, post.permalink);
 
 await mkdir(DIR, { recursive: true });
 const have = new Set(await readdir(DIR));
