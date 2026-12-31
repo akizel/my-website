@@ -217,7 +217,8 @@ blockquote cite{display:block;margin-top:.5rem;font:400 1rem/1.5 var(--sans);let
 .social{padding-bottom:0}
 .insta{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:2.5rem}
 .insta a{position:relative;display:block}
-.insta .frame{aspect-ratio:1}
+.insta .frame{aspect-ratio:4/5}
+.insta .frame img{object-position:50% 25%}
 .insta img{transition:transform .9s var(--ease)}
 .insta svg{position:absolute;right:1rem;top:1rem;color:#fff;filter:drop-shadow(0 1px 3px #0008)}
 @media(hover:hover){.insta a:hover img{transform:scale(1.06)}}
@@ -623,7 +624,7 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
 <section class="social" id="instagram">
   <h2>{{ social.heading | escape }}</h2>
   <div class="insta">
-{% for post in site.data.instagram %}    <a class="rv" style="--d:{{ forloop.index0 | modulo: 3 }}" href="{{ post.link | escape }}" target="_blank" rel="noopener"><div class="frame"><img src="img/instagram/{{ post.photo }}" width="{{ post.width }}" height="{{ post.height }}" alt="{% if post.text != "" %}{{ post.text | escape }}{% else %}Instagram post from {{ post.date | date: "%-d %B %Y" }}{% endif %}" loading="lazy" decoding="async"/></div>{% if post.video %}<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M8 5.5v13L18.5 12z"/></svg>{% endif %}</a>
+{% for post in site.data.instagram %}    <a class="rv" style="--d:{{ forloop.index0 | modulo: 3 }}" href="{{ post.link | escape }}" target="_blank" rel="noopener"><div class="frame"><img src="img/instagram/{{ post.photo }}" alt="{% if post.text != "" %}{{ post.text | escape }}{% else %}Instagram post from {{ post.date | date: "%-d %B %Y" }}{% endif %}" loading="lazy" decoding="async"/></div>{% if post.video %}<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M8 5.5v13L18.5 12z"/></svg>{% endif %}</a>
 {% endfor %}  </div>
   <a class="btn" href="{{ social.profile | escape }}" target="_blank" rel="noopener">{{ social.link | escape }}</a>
 </section>
