@@ -6,7 +6,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src https://api.web3forms.com https://*.sibforms.com; form-action https://api.web3forms.com https://web3forms.com; base-uri 'none'; object-src 'none'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src https://api.web3forms.com https://*.sibforms.com https://script.google.com https://script.googleusercontent.com; form-action https://api.web3forms.com https://web3forms.com; base-uri 'none'; object-src 'none'"/>
 <meta name="description" content="I'm Akhil Jain, Managing Director of Jain Amar, the family enterprise behind the women's fashion brand Madame. I write and speak about family enterprise, leadership and endurance."/>
 <link rel="canonical" href="https://akiduggar.com/"/>
 <meta property="og:site_name" content="Akhil Jain"/>
@@ -650,7 +650,7 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
         </a>
       </div>
   </div>
-  <form id="contactForm" data-list="{{ s.brevo_form | escape }}" action="https://api.web3forms.com/submit" method="POST">
+  <form id="contactForm" data-inbox="{{ s.inbox | escape }}" data-list="{{ s.brevo_form | escape }}" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="{{ s.web3forms_key | escape }}">
       <input type="hidden" name="subject" value="New Contact Form Submission">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
@@ -677,7 +677,7 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
       </div>
       <label class="form-check"><input type="checkbox" id="freflection" name="monthly_reflection" value="Yes"> Send me your monthly reflection</label>
       <button type="submit" class="btn">Send</button>
-      <p class="form-note">Consent: Your message comes through Web3Forms. Your contact will be added to the mailing list only if you tick the box above. You can ask to be removed at any time.</p>
+      <p class="form-note">Consent: Your message comes through Web3Forms{% if s.inbox and s.inbox != "" %} and is kept in my private inbox at Google{% endif %}. Your contact will be added to the mailing list only if you tick the box above. You can ask to be removed at any time.</p>
       <p class="form-result" role="status"></p>
     </form>
 </section>
@@ -810,6 +810,15 @@ function joinList(url, email) {
     fetch(url, { method: "POST", mode: "no-cors", body: body }).catch(function (err) { console.error("Newsletter list:", err); });
 }
 
+// Contact messages also go to the inbox in Akhil's dashboard, a script in their own Google account. Its answer isn't needed:
+// the message has already reached Akhil by email, so nothing is lost if this step fails.
+function saveToInbox(url, body) {
+    const copy = new URLSearchParams(body);
+    copy.delete("access_key");
+    // keepalive lets it finish even if the visitor leaves the page straight away, but only allows short messages
+    fetch(url, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: copy.toString().length < 60000, body: copy }).catch(function (err) { console.error("Dashboard inbox:", err); });
+}
+
 function handleForm(id, successText) {
     const form = document.getElementById(id);
     const result = form.querySelector(".form-result");
@@ -838,6 +847,7 @@ function handleForm(id, successText) {
             const box = form.elements.monthly_reflection;
             const joins = form.dataset.list && (!box || box.checked);
             if (joins) joinList(form.dataset.list, form.elements.email.value);
+            if (form.dataset.inbox) saveToInbox(form.dataset.inbox, body);
             show(successText + (joins && box ? " You're on the list for the monthly reflection too." : ""), "ok");
             form.reset();
         } catch (err) {
