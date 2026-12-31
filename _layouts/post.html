@@ -6,11 +6,13 @@ layout: default
 <article>
   <header class="post-head">
     <p class="meta">{{ page.kind }}, <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>, {{ minutes }} min read</p>
+    {% if page.category and page.category != "" %}<p class="meta">{{ page.category | escape }}</p>{% endif %}
     <h1 style="view-transition-name:t-{{ page.slug | slugify }}">{{ page.title | escape }}</h1>
     {% if page.summary and page.summary != "" %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}
   </header>
   {% if page.cover and page.cover != "" %}<img class="cover" src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}">{% endif %}
   <div class="prose">{{ content }}</div>
+  {% if page.tags.size > 0 %}<ul class="tags" aria-label="Tags">{% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>{% endif %}
   <div class="after">
     <button type="button" class="share" hidden>Copy link</button>
     <a href="/blog/">All writing</a>
