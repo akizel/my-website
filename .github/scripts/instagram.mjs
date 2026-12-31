@@ -1,6 +1,7 @@
 // Copies the latest Instagram posts into the site: photos to img/instagram/, details to _data/instagram.json.
 // Visitors therefore load nothing from Instagram or Behold, and the page keeps its last posts if either is down.
 // The feed address is "instagram_feed" in _data/social.json.
+import { execFileSync } from "node:child_process";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 
 const MAX_POSTS = 6;
@@ -39,24 +40,42 @@ function kind(photo) {
   if (photo[0] === 0xff && photo[1] === 0xd8 && photo[2] === 0xff) return ".jpg";
   throw new Error("Not a usable photo");
 }
+async function download(address, pattern) {
+  const photo = Buffer.from(await (await get(allowed(address, pattern))).arrayBuffer());
+  if (photo.length > MAX_BYTES) throw new Error("Photo too large");
+  kind(photo);
+  return photo;
+}
 for (const post of found.slice(0, MAX_POSTS)) {
-  const picture = post.sizes?.medium;
-  if (!/^\d+$/.test(post.id) || !picture?.mediaUrl) continue; // its picture is not ready yet
+  if (!/^\d+$/.test(post.id)) continue;
   allowed(post.permalink, /^(www\.)?instagram\.com$/);
-  let name = [".webp", ".jpg"].map((end) => post.id + end).find((file) => have.has(file));
+  let name = [".webp", ".jpg"].map((end) => `${post.id}-tall${end}`).find((file) => have.has(file));
   if (!name) {
-    const photo = Buffer.from(await (await get(allowed(picture.mediaUrl, /(^|\.)behold\.pictures$/))).arrayBuffer());
-    if (photo.length > MAX_BYTES) throw new Error("Photo too large: " + post.id);
-    name = post.id + kind(photo);
+    let photo;
+    let shape = "-tall";
+    try {
+      // Instagram's own picture shows all of a tall post. Behold's copies are cut to a square, which can cut off heads.
+      photo = await download(post.mediaType === "VIDEO" ? post.thumbnailUrl : post.mediaUrl, /\.(cdninstagram\.com|fbcdn\.net)$/);
+    } catch (problem) {
+      console.log(`Using the square picture for ${post.id}: ${problem.message}`);
+      if (!post.sizes?.medium?.mediaUrl) continue; // no picture is ready yet
+      photo = await download(post.sizes.medium.mediaUrl, /(^|\.)behold\.pictures$/);
+      shape = "";
+    }
+    name = post.id + shape + kind(photo);
     await writeFile(`${DIR}/${name}`, photo);
+    try {
+      execFileSync("convert", [`${DIR}/${name}`, "-resize", "800x>", "-strip", "-quality", "82", `${DIR}/${name}`]);
+    } catch (problem) {
+      await writeFile(`${DIR}/${name}`, photo);
+      console.log(`Kept ${name} at its full size: ${problem.message.split("\n")[0]}`);
+    }
   }
   const words = (post.altText || post.prunedCaption || post.caption || "").replace(/\s+/g, " ").trim();
   posts.push({
     photo: name,
     link: post.permalink,
     date: post.timestamp,
-    width: Number(picture.width) || 700,
-    height: Number(picture.height) || 700,
     video: post.mediaType === "VIDEO",
     text: [...words].slice(0, 140).join(""),
   });
