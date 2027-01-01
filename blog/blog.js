@@ -1,3 +1,18 @@
+// Phone menu, the same as on the home page
+const nav = document.getElementById("mainNav");
+const menuButton = nav.querySelector(".hamburger");
+function setMenu(open) {
+    nav.classList.toggle("open", open);
+    menuButton.setAttribute("aria-expanded", open);
+}
+menuButton.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+document.addEventListener("click", function (e) {
+    if (!nav.contains(e.target) || e.target.closest("a")) setMenu(false);
+});
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuButton.focus(); }
+});
+
 // Show only one category
 const filter = document.querySelector(".filter");
 if (filter) {
