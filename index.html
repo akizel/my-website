@@ -852,6 +852,9 @@ function handleForm(id, successText) {
             const joins = form.dataset.list && (!box || box.checked);
             if (joins) joinList(form.dataset.list, form.elements.email.value);
             if (form.dataset.inbox) saveToInbox(form.dataset.inbox, body);
+            // for stats.js
+            if (id === "contactForm") document.dispatchEvent(new CustomEvent("sent", { detail: "message" }));
+            if (!box || box.checked) document.dispatchEvent(new CustomEvent("sent", { detail: "signup" }));
             show(successText + (joins && box ? " You're on the list for the monthly reflection too." : ""), "ok");
             form.reset();
         } catch (err) {
