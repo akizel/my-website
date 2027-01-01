@@ -61,7 +61,7 @@ img,svg{display:block;max-width:100%}
 img{height:auto}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
-.hero:focus,.fold:focus,.timeline:focus{outline:0}
+.hero:focus,.fold:focus{outline:0}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:1rem;top:1rem;z-index:11;background:#fff;padding:.5rem 1rem}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
@@ -332,13 +332,11 @@ footer{margin-top:clamp(5rem,12vw,11rem)}
 .fold>:last-child{margin-bottom:0}
 @media(max-width:768px){
   section{padding-top:3.5rem;padding-bottom:3.5rem}
-  .js :is(.fold,.timeline):not(.open)+.unfold,.js .years:has(.timeline:not(.open))+.unfold{display:table}
-  .js .fold:not(.open),.js .timeline:not(.open) li:nth-child(n+4){display:none}
-  .js .timeline:not(.open) li:nth-child(3){padding-bottom:0}
+  .js .fold:not(.open)+.unfold{display:table}
+  .js .fold:not(.open){display:none}
   .unfold{margin-top:.35rem;padding:.7rem 0;font:600 1.05rem/1.3 var(--sans);color:var(--accent);border:0;cursor:pointer;background:linear-gradient(90deg,currentColor 65%,#0000 0) 0 85%/9px 2px repeat-x}
   .copy>.unfold{margin-bottom:0}
   .copy>p:has(+.fold:not(.open)){margin-bottom:0}
-  .years+.unfold{justify-self:start;margin:1.5rem 0 0 2.5rem}
   .timeline li{padding-bottom:1.6rem}
   .timeline b{font-size:1.5rem}
   .speaking{padding-top:1rem}
@@ -375,7 +373,7 @@ footer{margin-top:clamp(5rem,12vw,11rem)}
   .js:not(.seen) .rv.in{opacity:1;transform:none}
 
   /* the rest of a story rises in when it is opened */
-  @media(max-width:768px){.js .fold.open,.js .timeline.open li:nth-child(n+4){animation:rise .6s var(--ease) both}}
+  @media(max-width:768px){.js .fold.open{animation:rise .6s var(--ease) both}}
 
   /* 48 marks, lit one by one */
   .js .dial i{background:#8a1f3d29;transition:background-color .5s calc(var(--n)*45ms)}
@@ -613,7 +611,7 @@ footer{margin-top:clamp(5rem,12vw,11rem)}
   <div class="years">
     <div class="thread" aria-hidden="true"><i></i></div>
     <div class="needle" aria-hidden="true"><svg viewBox="0 0 10 48"><path fill="#4b4449" fill-rule="evenodd" d="M5 0C7 0 7.6 2 7.4 6L6 34 5 48 4 34 2.6 6C2.4 2 3 0 5 0ZM5 3C4.3 3 4.2 5 4.3 7L4.7 11H5.3L5.7 7C5.8 5 5.7 3 5 3Z"/></svg></div>
-  <ul class="timeline" id="years-rest">
+  <ul class="timeline">
       <li><b>1999</b><span>The beginning of a personal journal — an ongoing record of experiences, reflections and lessons.</span></li>
       <li><b>2001</b><span>Complete studies at National Institute of Fashion Technology, New Delhi and begin the professional journey in the family enterprise.</span></li>
       <li><b>2004</b><span>First experience of Samayik, beginning a continuing journey of Jain practice and introspection.</span></li>
@@ -627,7 +625,6 @@ footer{margin-top:clamp(5rem,12vw,11rem)}
       <li><b>2026</b><span>Qualify as an Independent Director through the online proficiency test by IICA, under the Government of India.</span><span>Complete the first IRONMAN 70.3 in Bahrain — a milestone in the continuing endurance journey.</span></li>
     </ul>
   </div>
-  <button type="button" class="unfold" aria-expanded="false" aria-controls="years-rest">See every year, up to 2026</button>
 </section>
 
 <section class="speaking" id="speaking">
@@ -788,7 +785,7 @@ function placeMenu() {
 addEventListener("scroll", placeMenu, { passive: true });
 placeMenu();   // a reloaded page can start halfway down
 
-// On a phone, the long stories and the older half of the timeline open on a tap
+// On a phone, the long stories open on a tap
 function unfold(button, focus) {
     const part = document.getElementById(button.getAttribute("aria-controls"));
     button.setAttribute("aria-expanded", "true");
