@@ -9,8 +9,8 @@ layout: default
     <h1 style="view-transition-name:t-{{ page.slug | slugify }}">{{ page.title | escape }}</h1>
     {% if page.summary and page.summary != "" %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}
   </header>
-  {% if page.cover and page.cover != "" %}<img class="cover" src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}">{% endif %}
-  <div class="prose">{{ content }}</div>
+  {% if page.cover and page.cover != "" %}{% assign size = page.cover_size | split: "x" %}<img class="cover" src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}" fetchpriority="high"{% if size.size == 2 %} width="{{ size[0] | plus: 0 }}" height="{{ size[1] | plus: 0 }}" style="--w:{{ size[0] | plus: 0 }};--h:{{ size[1] | plus: 0 }}"{% endif %}>{% endif %}
+  <div class="prose">{{ content | replace: "<img ", '<img loading="lazy" decoding="async" ' }}</div>
   <div class="after">
     <button type="button" class="share" hidden>Copy link</button>
     <a href="/blog/">All writing</a>

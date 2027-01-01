@@ -8,6 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src https://api.web3forms.com https://*.sibforms.com https://script.google.com https://script.googleusercontent.com https://*.goatcounter.com; form-action https://api.web3forms.com https://web3forms.com; base-uri 'none'; object-src 'none'"/>
 <meta name="description" content="I'm Akhil Jain, Managing Director of Jain Amar, the family enterprise behind the women's fashion brand Madame. I write and speak about family enterprise, leadership and endurance."/>
+<meta name="robots" content="max-image-preview:large"/>
 <link rel="canonical" href="https://akiduggar.com/"/>
 <meta property="og:site_name" content="Akhil Jain"/>
 <meta property="og:type" content="profile"/>
@@ -60,6 +61,9 @@ img,svg{display:block;max-width:100%}
 img{height:auto}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.hero:focus{outline:0}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;z-index:11;background:#fff;padding:.5rem 1rem}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
 h2{font-size:clamp(2.2rem,5vw,3.9rem);margin-bottom:1.75rem}
 section{position:relative;padding:clamp(5rem,11vw,9rem) var(--gutter)}
@@ -433,7 +437,7 @@ footer{margin-top:clamp(5rem,12vw,11rem)}
 </script>
 </head>
 <body>
-
+<a class="skip" href="#home">Skip to the text</a>
 <nav id="mainNav" aria-label="Main">
   <div class="bar">
     <a class="nav-name" href="#home">{% include logo.html %}Akhil Jain</a>
@@ -452,7 +456,7 @@ footer{margin-top:clamp(5rem,12vw,11rem)}
 </nav>
 
 <main>
-<section class="hero" id="home">
+<section class="hero" id="home" tabindex="-1">
   <div class="hero-text">
     <h1>I build businesses, nurture people and write about what I learn.</h1>
     <p>I'm Akhil Jain. I joined our family enterprise, Jain Amar, more than two decades ago, beginning without a defined role or a clear roadmap. Today, I serve as its Managing Director and lead Madame, India's iconic women's fashion brand.</p>
