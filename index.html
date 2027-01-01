@@ -6,7 +6,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src https://api.web3forms.com https://*.sibforms.com https://script.google.com https://script.googleusercontent.com; form-action https://api.web3forms.com https://web3forms.com; base-uri 'none'; object-src 'none'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src https://api.web3forms.com https://*.sibforms.com https://script.google.com https://script.googleusercontent.com https://*.goatcounter.com; form-action https://api.web3forms.com https://web3forms.com; base-uri 'none'; object-src 'none'"/>
 <meta name="description" content="I'm Akhil Jain, Managing Director of Jain Amar, the family enterprise behind the women's fashion brand Madame. I write and speak about family enterprise, leadership and endurance."/>
 <link rel="canonical" href="https://akiduggar.com/"/>
 <meta property="og:site_name" content="Akhil Jain"/>
@@ -867,5 +867,6 @@ function handleForm(id, successText) {
 handleForm("contactForm", "Thank you. Your message is on its way to me.");
 if (document.getElementById("reflectionsForm")) handleForm("reflectionsForm", document.getElementById("reflectionsForm").dataset.thanks);
 </script>
-</body>
+{% if s.stats and s.stats != "" %}<script src="/stats.js?v={{ site.time | date: '%s' }}" data-site="{{ s.stats | escape }}" defer></script>
+{% endif %}</body>
 </html>
