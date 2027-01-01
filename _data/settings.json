@@ -2,7 +2,12 @@
   "blog_heading": "What I learn, written down",
   "blog_intro": "Essays and monthly reflections on work, family enterprise, leadership and the practices that shape everyday life.",
   "blog_empty": "The first piece will appear here soon.",
-  "categories": ["Blog", "Essay", "Monthly reflection", "Event"],
+  "categories": [
+    "Blog",
+    "Essay",
+    "Monthly reflection",
+    "Event"
+  ],
   "home_button": "Read my blog",
   "signup_show": true,
   "signup_heading": "Get one reflection a month",
@@ -13,6 +18,6 @@
   "brevo_form": "https://c6384633.sibforms.com/serve/MUIFAGKvkeZvCMTZJY0ZUhtluXkkkEi-60PjNoVOQo4Qt7GEVvzVN2mDlnMwx_ZGz82etpbcAWrkbMD7-eyw3OWlIJY9NSh_Q5Ah-bvHLHBM7vZPLWAGD7ilPy3qrroZjiMTiby3OxRZaIHecYJjT4vX-rX3jztOMPOa1iBrbSbZEswGGylOpwlJF0bd49bTViaWc6gX6YjvZlqlNg==",
   "signup_subject": "Monthly reflection sign-up",
   "inbox": "https://script.google.com/macros/s/AKfycbzsHpELSQWrwCAt0WgEY-wsjtjqic_3G0UiR-ud2FqWaC8TSxg8mXkM9oaohJh8-GqBHw/exec",
-  "stats": "",
+  "stats": "akiduggar",
   "web3forms_key": "c4a705f4-d1b7-4c0e-a686-3ae568bbd922"
 }
