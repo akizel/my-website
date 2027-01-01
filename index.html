@@ -26,7 +26,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="preload" href="fonts/source-serif-400.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin/>
-<script>document.documentElement.classList.add("js")</script>
+<script>
+// "seen": the page was reloaded or come back to, so the opening doesn't play again
+(function (root) {
+    const how = performance.getEntriesByType("navigation")[0];
+    root.classList.add("js");
+    if (how && (how.type === "reload" || how.type === "back_forward")) root.classList.add("seen");
+})(document.documentElement);
+</script>
 <style>
 @font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-400.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-600.woff2) format("woff2")}
@@ -46,7 +53,8 @@
   --ease:cubic-bezier(.22,1,.36,1);
   --gutter:max(1.5rem,calc((100vw - 1180px)/2));
 }
-html{scroll-behavior:smooth;scroll-padding-top:6rem;-webkit-text-size-adjust:100%}
+/* no bounce past the two ends, where the page behind would show as a white band */
+html{scroll-behavior:smooth;scroll-padding-top:6rem;overscroll-behavior-y:none;background:var(--ivory);-webkit-text-size-adjust:100%}
 body{font:400 1.125rem/1.6 var(--sans);background:#fff;color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
 img{height:auto}
@@ -114,7 +122,8 @@ h1{font-size:clamp(2.55rem,min(5.7vw,7.8svh),5rem);margin-bottom:1.75rem}
 
 /* The way to the blog: a thread sewn towards the button */
 .door{display:flex;align-items:center;gap:4.5rem;margin-top:clamp(3.5rem,7vw,5.5rem)}
-.seam{position:relative;flex:1;height:10px;margin-left:calc(var(--gutter)*-1)}
+/* begins 5rem off the page, so the waiting needle isn't left lying at the edge of the screen */
+.seam{position:relative;flex:1;height:10px;margin-left:calc(var(--gutter)*-1 - 5rem)}
 .run,.tip{position:absolute;inset:0}
 .run{overflow:hidden}
 .run i{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10'%3E%3Crect x='4' y='3.5' width='14' height='3' rx='1.5' fill='%238a1f3d' transform='rotate(-7 11 5)'/%3E%3C/svg%3E") repeat-x 100% 0}
@@ -228,12 +237,8 @@ blockquote cite{display:block;margin-top:.5rem;font:400 1rem/1.5 var(--sans);let
 .insta svg{position:absolute;right:1rem;top:1rem;color:#fff;filter:drop-shadow(0 1px 3px #0008)}
 @media(hover:hover){.insta a:hover img{transform:scale(1.06)}}
 
-/* Footer: the same ridge, at night */
-footer{position:relative;margin-top:clamp(5rem,12vw,11rem);padding:2.5rem var(--gutter);background:var(--night);color:#f6e3ea;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
-footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(4rem,11vw,10rem)}
-.footer-icons{display:flex}
-.footer-icons a{display:grid;place-items:center;width:44px;height:44px;color:inherit}
-
+footer{margin-top:clamp(5rem,12vw,11rem)}
+{% include footer.css %}
 /* The curved edges of the coloured sections. A thin white strip is laid over each edge, because
    cutting the whole section to a curve makes Safari redraw all of it on every step of a scroll. */
 .hero::after,.why::before,.why::after,.signup::before,.signup::after{content:"";position:absolute;z-index:1;left:0;right:0;height:calc(var(--dip) + 1px);pointer-events:none;background:var(--bow) 0 0/100% 100% no-repeat}
@@ -252,11 +257,12 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
   .hero,.why{min-height:0}
   .hero h1{font-size:2.9rem}
   .card-grid{grid-template-columns:1fr 1fr}
+  .why figcaption{right:1.5rem;font-size:.85rem;white-space:nowrap}
 }
 @media(max-width:820px){.nav-links{gap:1.4rem}}
 @media(max-width:768px){
   .door{display:block;margin-top:3rem}
-  .seam{margin:0 2.4rem 2rem -1.5rem}
+  .seam{margin:0 2.4rem 2rem -6.5rem}
   .hamburger{display:block}
   .nav-links{position:absolute;top:100%;left:0;right:0;display:block;padding:.5rem 1.5rem 2rem;background:var(--ground,var(--ivory));opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .4s var(--ease),visibility 0s .25s}
   nav.open{background:var(--ground,var(--ivory))}
@@ -280,17 +286,17 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
   .running .copy,.samayik .copy{order:0}
   .running figure{order:-1}
   .running .frame{margin-right:0}
-  /* the four cards become a row you swipe */
-  .card-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:1.5rem;margin:2rem -1.5rem 0;padding:0 1.5rem;gap:1rem;scrollbar-width:none}
+  /* the four cards become a row you swipe, only sideways */
+  .card-grid{display:flex;overflow:auto hidden;overscroll-behavior-x:contain;--drop:0px;scroll-snap-type:x mandatory;scroll-padding:1.5rem;margin:2rem -1.5rem 0;padding:0 1.5rem;gap:1rem;scrollbar-width:none}
   .card-grid::-webkit-scrollbar{display:none}
   .card{flex:0 0 74%;scroll-snap-align:start}
   .card:nth-child(even){margin-top:0}
-  .insta{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:1.5rem;margin:0 -1.5rem 2rem;padding:0 1.5rem;gap:1rem;scrollbar-width:none}
+  .insta{display:flex;overflow:auto hidden;overscroll-behavior-x:contain;--drop:0px;scroll-snap-type:x mandatory;scroll-padding:1.5rem;margin:0 -1.5rem 2rem;padding:0 1.5rem;gap:1rem;scrollbar-width:none}
   .insta::-webkit-scrollbar{display:none}
   .insta a{flex:0 0 74%;scroll-snap-align:start}
   .why{padding-bottom:0;gap:1rem}
   .why figure{display:flex;flex-direction:column-reverse;margin:0 -1.5rem}
-  .why figcaption{position:relative;z-index:1;inset:auto;margin:1.5rem 1.5rem -1rem;padding:0;background:none;color:#f6e3ea}
+  .why figcaption{position:relative;z-index:1;inset:auto;margin:1.5rem 1.5rem -1rem;padding:0;background:none;color:#f6e3ea;font-size:.95rem;white-space:normal}
   .why .fade::after{background:linear-gradient(#6a2c45,#6a2c4500 45%)}
   .journey{gap:.5rem}
   .hero{--dip:3.52%}
@@ -327,13 +333,13 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
   @keyframes page-in{from{opacity:0;transform:translateY(36px)}}
   ::view-transition-old(root){animation:page-out .28s ease-in both}
   ::view-transition-new(root){animation:page-in .6s .12s var(--ease,cubic-bezier(.22,1,.36,1)) both}
-  h1{animation:rise .9s var(--ease) both}
-  .hero-text p,.actions{animation:rise .9s .12s var(--ease) both}
-  .hero-photo{animation:arrive 1.2s var(--ease) both}
+  :root:not(.seen) h1{animation:rise .9s var(--ease) both}
+  :root:not(.seen) :is(.hero-text p,.actions){animation:rise .9s .12s var(--ease) both}
+  :root:not(.seen) .hero-photo{animation:arrive 1.2s var(--ease) both}
 
   /* pictures settle in once, the first time you reach them */
-  .js .rv{opacity:0;transform:translateY(48px) scale(.96);transition:opacity .7s ease-out,transform 1.1s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
-  .js .rv.in{opacity:1;transform:none}
+  .js:not(.seen) .rv{opacity:0;transform:translateY(var(--drop,48px)) scale(.96);transition:opacity .7s ease-out,transform 1.1s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+  .js:not(.seen) .rv.in{opacity:1;transform:none}
 
   /* 48 marks, lit one by one */
   .js .dial i{background:#8a1f3d29;transition:background-color .5s calc(var(--n)*45ms)}
@@ -687,16 +693,7 @@ footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height
 </section>
 </main>
 
-<footer>
-  <svg class="ridge" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path fill="#f0b9a4" d="M0 96 130 40 240 88 392 16 520 84 640 52 790 104 960 28 1090 86 1230 34 1440 92V161H0Z"/><path fill="#260a18" d="M0 128 160 86 310 126 470 74 640 130 830 92 1000 132 1180 78 1320 118 1440 98V161H0Z"/></svg>
-  <p>© 2026 Akhil Jain, Gurugram, India</p>
-  <div class="footer-icons">
-    <a href="https://instagram.com/akiduggar" target="_blank" rel="noopener" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
-    <a href="https://linkedin.com/in/akhilduggarjain" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
-    <a href="https://x.com/akiduggar" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-  </div>
-</footer>
-
+{% include footer.html %}
 <script>
 // Phone menu
 const nav = document.getElementById("mainNav");
@@ -737,14 +734,16 @@ const groundWatch = new IntersectionObserver(function (entries) {
     });
 }, { rootMargin: "-40px 0px -95% 0px" });
 document.querySelectorAll("section[id]").forEach(function (s) { groundWatch.observe(s); });
-let lastY = scrollY;
-addEventListener("scroll", function () {
-    const y = scrollY;
+let lastY = 0;
+function placeMenu() {
+    const y = Math.min(scrollY, document.documentElement.scrollHeight - innerHeight);   // Safari counts on past the end as it bounces
+    nav.classList.toggle("solid", y > 8);   // as soon as the page moves, or words would run through the menu
     if (Math.abs(y - lastY) < 6 && y > 8) return;
     nav.classList.toggle("away", y > lastY && y > 40);
-    nav.classList.toggle("solid", y > 40);
     lastY = y;
-}, { passive: true });
+}
+addEventListener("scroll", placeMenu, { passive: true });
+placeMenu();   // a reloaded page can start halfway down
 
 // 48 marks around the Samayik photo, one for each minute
 const dial = document.querySelector(".dial");
@@ -795,8 +794,12 @@ document.querySelectorAll("main > section").forEach(function (s) { liveWatch.obs
 const revealWatch = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add("in");
-        revealWatch.unobserve(entry.target);
+        // In a row you swipe, the cards still out of sight come in too, so a swipe never lands on a blank one
+        const row = entry.target.parentElement;
+        (row.scrollWidth > row.clientWidth + 1 ? row.querySelectorAll(".rv") : [entry.target]).forEach(function (el) {
+            el.classList.add("in");
+            revealWatch.unobserve(el);
+        });
     });
 }, { rootMargin: "0px 0px -8% 0px" });
 document.querySelectorAll(".rv").forEach(function (el) { revealWatch.observe(el); });

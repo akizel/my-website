@@ -1,0 +1,6 @@
+/* Footer: the same ridge, at night. Every page uses this file and footer.html, so they can't drift apart. */
+footer{position:relative;font:400 1.125rem/1.6 var(--sans);padding:2.5rem var(--gutter);background:var(--night);color:#f6e3ea;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+footer .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(4rem,11vw,10rem)}
+/* each icon has a 44px area to press, pulled out so the drawings themselves line up with the page's edges */
+.footer-icons{display:flex;margin:0 -14px}
+.footer-icons a{display:grid;place-items:center;width:44px;height:44px;color:inherit}
