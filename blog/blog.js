@@ -49,6 +49,7 @@ if (form) {
             const data = await response.json();
             if (!data.success) throw new Error(data.message);
             joinList(form.dataset.list, form.elements.email.value);
+            document.dispatchEvent(new CustomEvent("sent", { detail: "signup" }));   // for stats.js
             result.textContent = form.dataset.thanks;
             result.className = "result ok";
             form.reset();
