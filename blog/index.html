@@ -3,9 +3,6 @@ layout: default
 permalink: /blog/
 ---
 {%- assign s = site.data.settings -%}
-{%- assign essays = site.posts | where: "kind", "Essay" -%}
-{%- assign notes = site.posts | where: "kind", "Monthly reflection" -%}
-{%- assign events = site.posts | where: "kind", "Event" -%}
 <header class="hero">
   <h1>{{ s.blog_heading | escape }}</h1>
   <p>{{ s.blog_intro | escape }}</p>
@@ -18,9 +15,8 @@ permalink: /blog/
   {% assign kinds = site.posts | group_by: "kind" %}{% if kinds.size > 1 %}
   <div class="filter" role="group" aria-label="Show" hidden>
     <button type="button" data-kind="" aria-pressed="true">Everything</button>
-    {% if essays.size > 0 %}<button type="button" data-kind="Essay" aria-pressed="false">Essays</button>{% endif %}
-    {% if notes.size > 0 %}<button type="button" data-kind="Monthly reflection" aria-pressed="false">Monthly reflections</button>{% endif %}
-    {% if events.size > 0 %}<button type="button" data-kind="Event" aria-pressed="false">Events</button>{% endif %}
+    {% for kind in s.categories %}{% for group in kinds %}{% if group.name == kind %}<button type="button" data-kind="{{ kind | escape }}" aria-pressed="false">{{ kind | escape }}</button>
+    {% endif %}{% endfor %}{% endfor %}
   </div>
   {% endif %}
   <ul class="posts">
@@ -28,7 +24,7 @@ permalink: /blog/
     <li data-kind="{{ post.kind | escape }}">
       <a href="{{ post.url | relative_url }}">
         <div>
-          <p class="meta">{{ post.kind }}, <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time></p>
+          <p class="meta">{{ post.kind | escape }}, <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time></p>
           <h2><span style="view-transition-name:t-{{ post.slug | slugify }}">{{ post.title | escape }}</span></h2>
           {% if post.summary and post.summary != "" %}<p>{{ post.summary | escape }}</p>{% endif %}
         </div>

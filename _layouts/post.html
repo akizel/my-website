@@ -5,7 +5,7 @@ layout: default
 {%- assign minutes = words | plus: 199 | divided_by: 200 | at_least: 1 -%}
 <article>
   <header class="post-head">
-    <p class="meta">{{ page.kind }}, <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>, {{ minutes }} min read</p>
+    <p class="meta">{{ page.kind | escape }}, <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>, {{ minutes }} min read</p>
     <h1 style="view-transition-name:t-{{ page.slug | slugify }}">{{ page.title | escape }}</h1>
     {% if page.summary and page.summary != "" %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}
   </header>
