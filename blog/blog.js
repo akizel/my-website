@@ -1,4 +1,4 @@
-// Show only essays or only monthly reflections
+// Show only one category
 const filter = document.querySelector(".filter");
 if (filter) {
     filter.hidden = false;
