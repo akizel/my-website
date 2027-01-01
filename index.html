@@ -50,7 +50,7 @@
   --plum:#6a2c45;        /* the wall behind the guru photo */
   --accent:#8a1f3d;
   --line:#e4dedb;
-  --round:8px;
+  --round:20px;--soft:12px;   /* photos; buttons and boxes */
   --ease:cubic-bezier(.22,1,.36,1);
   --gutter:max(1.5rem,calc((100vw - 1180px)/2));
 }
@@ -76,7 +76,8 @@ figcaption{font-size:.95rem;color:var(--ink-mid);margin-top:.9rem}
 .frame img{width:100%;height:100%;object-fit:cover}
 
 /* Buttons */
-.btn{display:inline-block;font:600 1.05rem/1.2 var(--sans);padding:.95rem 1.5rem;border-radius:5px;border:0;background:var(--accent);color:#fff;text-decoration:none;cursor:pointer;transition:background-color .2s}
+.btn{display:inline-block;font:600 1.05rem/1.2 var(--sans);padding:.95rem 1.5rem;border-radius:var(--soft);border:0;background:var(--accent);color:#fff;text-decoration:none;cursor:pointer;transition:background-color .2s,transform .35s var(--ease)}
+.btn:active{transform:scale(.96)}
 .btn.light{background:#ffffffb8;color:var(--ink)}
 .btn:disabled{opacity:.55;cursor:default}
 @media(hover:hover){.btn:hover{background:#6d1730}.btn.light:hover{background:#fff}}
@@ -85,6 +86,12 @@ figcaption{font-size:.95rem;color:var(--ink-mid);margin-top:.9rem}
    wearing the colour of the section you are in. */
 nav{position:fixed;z-index:10;inset:0 0 auto;color:var(--ink);transition:transform .45s var(--ease)}
 nav.solid{background:var(--ground,#fff)}
+/* frosted glass: the page shows softly through the menu. The open phone menu stays solid, so its words are easy to read */
+@supports((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) and (background:color-mix(in srgb,red,blue)){
+  nav.solid:not(.open){background:color-mix(in srgb,var(--ground,#fff) 80%,#0000);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7)}
+  /* once it has slid out of sight there is nothing to blur, which keeps scrolling light */
+  nav.solid.away:not(.open,:focus-within){-webkit-backdrop-filter:none;backdrop-filter:none;transition:transform .45s var(--ease),-webkit-backdrop-filter 0s .45s,backdrop-filter 0s .45s}
+}
 nav.dark{color:#fff}
 nav.away:not(.open,:focus-within){transform:translateY(-101%)}
 .bar{display:flex;align-items:center;justify-content:space-between;min-height:4.75rem;padding:0 var(--gutter)}
@@ -175,7 +182,7 @@ blockquote cite{display:block;margin-top:.5rem;font:400 1rem/1.5 var(--sans);let
 .why figure{align-self:end;margin:0 calc(var(--gutter)*-1) -5rem -4rem;position:relative}
 .why img{width:100%}
 .why .fade::after{background:linear-gradient(90deg,#6a2c45,#6a2c4500 34%),linear-gradient(#6a2c45,#6a2c4500 34%)}
-.why figcaption{position:absolute;right:3rem;bottom:4rem;margin:0;padding:.35rem .8rem;border-radius:4px;background:#260a18cc;color:#fff}
+.why figcaption{position:absolute;right:3rem;bottom:4rem;margin:0;padding:.35rem .8rem;border-radius:var(--soft);background:#260a18cc;color:#fff}
 
 /* Timeline */
 .journey{display:grid;grid-template-columns:.75fr 1.25fr;gap:3rem}
@@ -215,7 +222,7 @@ blockquote cite{display:block;margin-top:.5rem;font:400 1rem/1.5 var(--sans);let
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,7vw,7rem)}
 .form-field{margin-bottom:1.1rem}
 .form-field label{display:block;font-weight:600;margin-bottom:.35rem}
-.form-field input,.form-field textarea,.form-field select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid #8f8587;border-radius:5px;padding:.8rem 1rem;transition:border-color .2s,box-shadow .2s}
+.form-field input,.form-field textarea,.form-field select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid #8f8587;border-radius:var(--soft);padding:.8rem 1rem;transition:border-color .2s,box-shadow .2s}
 .form-field :is(input,textarea,select):focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px #8a1f3d2e}
 .form-field textarea{min-height:9rem;resize:vertical}
 .form-check{display:flex;align-items:center;gap:.7rem;width:fit-content;min-height:2.75rem;margin-bottom:1.1rem;cursor:pointer}

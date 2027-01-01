@@ -6,7 +6,7 @@
 :root{
   --sans:Figtree,system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif;
   --ink:#1f1a1c;--ink-mid:#5b5355;--ivory:#f8eddd;--night:#260a18;--sun:#ffe08a;--accent:#8a1f3d;--line:#e4dedb;
-  --round:8px;--ease:cubic-bezier(.22,1,.36,1);--gutter:max(1.5rem,calc((100vw - 1180px)/2));
+  --round:20px;--soft:12px;--ease:cubic-bezier(.22,1,.36,1);--gutter:max(1.5rem,calc((100vw - 1180px)/2));
 }
 html{scroll-behavior:smooth;overscroll-behavior-y:none;background:#fff;-webkit-text-size-adjust:100%}
 html.ivory{background:var(--ivory)}
@@ -101,10 +101,11 @@ body>nav li a[aria-current]{background-size:9px 2px}
 article~.signup{margin-top:clamp(4rem,9vw,7rem)}
 .signup h2{font-size:clamp(2.1rem,4.6vw,3.4rem);margin-bottom:1rem}
 .signup label{display:block;font-weight:600;margin-bottom:.35rem}
-.signup input[type=email]{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid #8f8587;border-radius:5px;padding:.8rem 1rem}
+.signup input[type=email]{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid #8f8587;border-radius:var(--soft);padding:.8rem 1rem}
 .signup input[type=email]:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px #8a1f3d2e}
 .trap{display:none}
-.btn{font:600 1.05rem/1.2 var(--sans);margin-top:1rem;padding:.95rem 1.5rem;border-radius:5px;border:0;background:var(--accent);color:#fff;cursor:pointer;transition:background-color .2s}
+.btn{font:600 1.05rem/1.2 var(--sans);margin-top:1rem;padding:.95rem 1.5rem;border-radius:var(--soft);border:0;background:var(--accent);color:#fff;cursor:pointer;transition:background-color .2s,transform .35s var(--ease)}
+.btn:active{transform:scale(.96)}
 .btn:hover{background:#6d1730}.btn:disabled{opacity:.55;cursor:default}
 .note{font-size:.95rem;line-height:1.5;color:#4d4226;margin-top:1.1rem}
 .result{margin-top:1rem;font-weight:600}
