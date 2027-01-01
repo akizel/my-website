@@ -9,19 +9,21 @@
 {%- assign share_image = "/img/share.jpg" -%}
 {%- if page.cover and page.cover != "" %}{% assign share_image = page.cover %}{% endif -%}
 <!DOCTYPE html>
-<html lang="{{ site.lang }}"{% if page.layout != "post" %} class="ivory"{% endif %}>
+<html lang="{{ site.lang }}"{% if page.layout != "post" %} class="ivory{% if page.lost %} lost{% endif %}"{% endif %}>
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'none'; connect-src https://api.web3forms.com https://*.sibforms.com https://*.goatcounter.com; form-action https://api.web3forms.com https://web3forms.com; base-uri 'none'; object-src 'none'"/>
 <title>{{ page_title | escape }}</title>
 <meta name="description" content="{{ about | strip_newlines | escape }}"/>
+<meta name="robots" content="{% if page.lost %}noindex{% else %}max-image-preview:large{% endif %}"/>
 <meta property="og:site_name" content="{{ site.title | escape }}"/>
 <meta property="og:title" content="{{ page.title | default: s.blog_heading | escape }}"/>
 <meta property="og:description" content="{{ about | strip_newlines | escape }}"/>
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}"/>
 <meta property="og:url" content="{{ page.url | absolute_url }}"/>
 <meta property="og:image" content="{{ share_image | absolute_url }}"/>
+<meta property="og:image:alt" content="{% if page.cover and page.cover != "" %}{{ page.cover_alt | escape }}{% else %}{{ site.title | escape }}{% endif %}"/>
 <meta name="twitter:card" content="summary_large_image"/>
 {% if page.layout == "post" %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}"/>
 <script type="application/ld+json">
@@ -43,7 +45,8 @@
 <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32"/>
 <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}"/>
-<link rel="canonical" href="{{ page.url | absolute_url }}"/>
+{% unless page.lost %}<link rel="canonical" href="{{ page.url | absolute_url }}"/>
+{% endunless -%}
 <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/blog/feed.xml' | relative_url }}"/>
 <link rel="preload" href="{{ '/fonts/source-serif-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="{{ '/fonts/figtree-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin/>
@@ -60,13 +63,13 @@
   <ul id="navLinks">
     <li><a href="/">Home</a></li>
     <li><a href="/blog/"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Blog</a></li>
-    {% if s.signup_show %}<li><a href="#signup">Newsletter</a></li>{% endif %}
+    {% if s.signup_show %}<li><a href="{% if page.lost %}/blog/{% endif %}#signup">Newsletter</a></li>{% endif %}
     <li><a href="/#contact">Contact</a></li>
   </ul>
 </nav>
 <main id="main">
 {{ content }}
-{% if s.signup_show %}{% include signup.html %}{% endif %}
+{% if s.signup_show and page.lost != true %}{% include signup.html %}{% endif %}
 </main>
 {% include footer.html %}<script src="{{ '/blog/blog.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {% if s.stats and s.stats != "" %}<script src="/stats.js?v={{ site.time | date: '%s' }}" data-site="{{ s.stats | escape }}" defer></script>
