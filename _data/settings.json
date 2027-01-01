@@ -2,6 +2,7 @@
   "blog_heading": "What I learn, written down",
   "blog_intro": "Essays and monthly reflections on work, family enterprise, leadership and the practices that shape everyday life.",
   "blog_empty": "The first piece will appear here soon.",
+  "categories": ["Blog", "Essay", "Monthly reflection", "Event"],
   "home_button": "Read my blog",
   "signup_show": true,
   "signup_heading": "Get one reflection a month",

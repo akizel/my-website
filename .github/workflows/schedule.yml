@@ -1,0 +1,29 @@
+# Publishes posts at the time chosen in the dashboard. See .github/scripts/publish-scheduled.mjs
+name: Scheduled posts
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"
+  push:
+    branches: [main]
+    paths: ["_posts/**", .github/scripts/publish-scheduled.mjs, .github/workflows/schedule.yml]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+  pages: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Publish posts that are due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp .github/scripts/publish-scheduled.mjs "$RUNNER_TEMP/publish.mjs"
+          node "$RUNNER_TEMP/publish.mjs"
