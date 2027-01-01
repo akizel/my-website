@@ -27,17 +27,26 @@ if (filter) {
     });
 }
 
+// On a phone or tablet this opens its own share sheet, with WhatsApp and the rest. Elsewhere it copies the link.
 const share = document.querySelector(".share");
-if (share && navigator.clipboard) {
+const sheet = !!navigator.share && matchMedia("(pointer: coarse)").matches;
+if (share && (sheet || navigator.clipboard)) {
+    const label = sheet ? "Share" : "Copy link";
+    share.textContent = label;
     share.hidden = false;
     share.addEventListener("click", async function () {
+        const url = location.href.split(/[?#]/)[0];
+        if (sheet) {
+            try { await navigator.share({ title: document.querySelector("h1").textContent, url: url }); return; }
+            catch (err) { if (err.name === "AbortError" || !navigator.clipboard) return; }   // closed without sharing
+        }
         try {
-            await navigator.clipboard.writeText(location.href.split("#")[0]);
+            await navigator.clipboard.writeText(url);
             share.textContent = "Link copied";
         } catch (err) {
             share.textContent = "Couldn't copy the link";
         }
-        setTimeout(function () { share.textContent = "Copy link"; }, 2500);
+        setTimeout(function () { share.textContent = label; }, 2500);
     });
 }
 
