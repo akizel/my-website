@@ -61,7 +61,7 @@ img,svg{display:block;max-width:100%}
 img{height:auto}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
-.hero:focus{outline:0}
+.hero:focus,.fold:focus,.timeline:focus{outline:0}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:1rem;top:1rem;z-index:11;background:#fff;padding:.5rem 1rem}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
@@ -320,6 +320,28 @@ footer{margin-top:clamp(5rem,12vw,11rem)}
   .speaking figcaption{padding-left:.75rem}
 }
 
+/* On a phone the long stories open when you ask for them. Without JavaScript everything is in view. */
+.unfold{display:none}
+.fold>:last-child{margin-bottom:0}
+@media(max-width:768px){
+  section{padding-top:3.5rem;padding-bottom:3.5rem}
+  .js :is(.fold,.timeline):not(.open)+.unfold,.js .years:has(.timeline:not(.open))+.unfold{display:table}
+  .js .fold:not(.open),.js .timeline:not(.open) li:nth-child(n+4){display:none}
+  .js .timeline:not(.open) li:nth-child(3){padding-bottom:0}
+  .unfold{margin-top:.35rem;padding:.7rem 0;font:600 1.05rem/1.3 var(--sans);color:var(--accent);border:0;cursor:pointer;background:linear-gradient(90deg,currentColor 65%,#0000 0) 0 85%/9px 2px repeat-x}
+  .copy>.unfold{margin-bottom:0}
+  .copy>p:has(+.fold:not(.open)){margin-bottom:0}
+  .years+.unfold{justify-self:start;margin:1.5rem 0 0 2.5rem}
+  .timeline li{padding-bottom:1.6rem}
+  .timeline b{font-size:1.5rem}
+  .speaking{padding-top:1rem}
+  .speaking .frame,.work .frame{aspect-ratio:1}
+  .signup{padding-top:5rem;padding-bottom:5rem}
+  .social{padding-bottom:0}
+  .form-field textarea{min-height:7rem}
+  footer{margin-top:4rem}
+}
+
 /* ---------- Motion ----------
    Transform and opacity do the moving, so the browser can animate without redrawing the page. The dial marks and
    the lit words change colour instead: as opacity, each one became a layer of its own, and that slowed Safari.
@@ -344,6 +366,9 @@ footer{margin-top:clamp(5rem,12vw,11rem)}
   /* pictures settle in once, the first time you reach them */
   .js:not(.seen) .rv{opacity:0;transform:translateY(var(--drop,48px)) scale(.96);transition:opacity .7s ease-out,transform 1.1s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
   .js:not(.seen) .rv.in{opacity:1;transform:none}
+
+  /* the rest of a story rises in when it is opened */
+  @media(max-width:768px){.js .fold.open,.js .timeline.open li:nth-child(n+4){animation:rise .6s var(--ease) both}}
 
   /* 48 marks, lit one by one */
   .js .dial i{background:#8a1f3d29;transition:background-color .5s calc(var(--n)*45ms)}
@@ -502,10 +527,13 @@ footer{margin-top:clamp(5rem,12vw,11rem)}
     <div class="copy">
       <h2>More than once, I considered walking away</h2>
       <p>After studying at National Institute of Fashion Technology, New Delhi, I joined our family business. There was no desk waiting for me and no clearly defined role. My first significant assignment was building our men's line, from the ground up.</p>
+      <div class="fold" id="work-rest">
       <p>Later, I took on responsibilities across sales and marketing for Madame. In 2017, I moved to Gurugram to help establish a more structured corporate office. It was a significant transition — professionally and personally — and it shaped my understanding of leadership, alignment and change.</p>
       <p>The journey has had its own share of anxiety from time to time. More than once, I considered walking away. What I learned over time is that moving from a plan to a result in a family business takes far more than strategy. It requires patience, trust, alignment and perseverance.</p>
       <p>Post 2020, I was closely involved in the development of our family constitution and the establishment of a Family Business Board, with professional guidance. The process helped us address important questions around governance, decision-making, succession and shared values across generations.</p>
       <p>I was elevated to the role of CEO in 2025. An important part of my continuing journey is to strengthen institutional leadership and governance, so that the organisation can evolve beyond dependence on any one individual.</p>
+      </div>
+      <button type="button" class="unfold" aria-expanded="false" aria-controls="work-rest">Keep reading</button>
     </div>
     <figure><div class="rv"><div class="frame drift"><img src="img/team-1200.webp" srcset="img/team-700.webp 700w, img/team-1200.webp 1200w" sizes="(max-width:768px) 100vw, 520px" width="1200" height="1594" alt="Akhil Jain with wife Sumedha and brothers Vibhav and Ashish, in front of a Madame backdrop" loading="lazy" decoding="async"/></div></div><figcaption>With my wife, Sumedha, and brothers, Vibhav and Ashish</figcaption></figure>
   </div>
@@ -533,6 +561,7 @@ footer{margin-top:clamp(5rem,12vw,11rem)}
     <div class="copy">
       <h2>I still start too fast</h2>
       <p>My running journey began in 2018, initially as a response to a health wake-up call. What started as a personal fitness goal gradually became a deeper exploration of endurance, discipline and self-discovery. I completed my first half marathon in December 2018, followed by my first full marathon the following year. Covid did pause this journey for two years.</p>
+      <div class="fold" id="running-rest">
       <p>In 2022, I attempted and completed my first ultramarathon — 50 km of trail running at Mukteshwar, Uttarakhand. The experience was a lesson in pacing, preparation and resilience.</p>
       <p>You would think I would have learnt to pace myself by now. Yet, my own training notes often tell a different story.</p>
       <blockquote>"HM-1 amazing<br>HM-2 struggle"<cite>My Strava note after the 2026 Mumbai Marathon</cite></blockquote>
@@ -540,6 +569,8 @@ footer{margin-top:clamp(5rem,12vw,11rem)}
       <blockquote>"First hour - Amazing<br>Next hours - Dead"</blockquote>
       <p>In December 2026, I comfortably crossed the finish line of my first IRONMAN 70.3 in Bahrain.</p>
       <p>I usually run without music or podcasts. Somewhere along the way, the external noise fades and the journey turns inward.</p>
+      </div>
+      <button type="button" class="unfold" aria-expanded="false" aria-controls="running-rest">Keep reading</button>
     </div>
     <figure><div class="frame"><img src="img/ironman-1537.webp" srcset="img/ironman-800.webp 800w, img/ironman-1537.webp 1537w" sizes="(max-width:768px) 100vw, 50vw" width="1537" height="1537" alt="Akhil Jain smiling with both arms raised on the finish line carpet at Ironman Bahrain" loading="lazy" decoding="async"/></div><figcaption>At the finish line at Ironman Bahrain</figcaption></figure>
   </div>
@@ -575,7 +606,7 @@ footer{margin-top:clamp(5rem,12vw,11rem)}
   <div class="years">
     <div class="thread" aria-hidden="true"><i></i></div>
     <div class="needle" aria-hidden="true"><svg viewBox="0 0 10 48"><path fill="#4b4449" fill-rule="evenodd" d="M5 0C7 0 7.6 2 7.4 6L6 34 5 48 4 34 2.6 6C2.4 2 3 0 5 0ZM5 3C4.3 3 4.2 5 4.3 7L4.7 11H5.3L5.7 7C5.8 5 5.7 3 5 3Z"/></svg></div>
-  <ul class="timeline">
+  <ul class="timeline" id="years-rest">
       <li><b>1999</b><span>The beginning of a personal journal — an ongoing record of experiences, reflections and lessons.</span></li>
       <li><b>2001</b><span>Complete studies at National Institute of Fashion Technology, New Delhi and begin the professional journey in the family enterprise.</span></li>
       <li><b>2004</b><span>First experience of Samayik, beginning a continuing journey of Jain practice and introspection.</span></li>
@@ -589,6 +620,7 @@ footer{margin-top:clamp(5rem,12vw,11rem)}
       <li><b>2026</b><span>Qualify as an Independent Director through the online proficiency test by IICA, under the Government of India.</span><span>Complete the first IRONMAN 70.3 in Bahrain — a milestone in the continuing endurance journey.</span></li>
     </ul>
   </div>
+  <button type="button" class="unfold" aria-expanded="false" aria-controls="years-rest">See every year, up to 2026</button>
 </section>
 
 <section class="speaking" id="speaking">
@@ -748,6 +780,24 @@ function placeMenu() {
 }
 addEventListener("scroll", placeMenu, { passive: true });
 placeMenu();   // a reloaded page can start halfway down
+
+// On a phone, the long stories and the older half of the timeline open on a tap
+function unfold(button, focus) {
+    const part = document.getElementById(button.getAttribute("aria-controls"));
+    button.setAttribute("aria-expanded", "true");
+    part.classList.add("open");
+    if (focus) { part.tabIndex = -1; part.focus({ preventScroll: true }); }
+}
+document.querySelectorAll(".unfold").forEach(function (button) {
+    button.addEventListener("click", function () { unfold(button, true); });
+});
+// Someone who taps a story's card has asked for the story, so it is already open when they get there
+document.querySelectorAll(".card").forEach(function (card) {
+    card.addEventListener("click", function () {
+        const button = document.querySelector(card.hash + " .unfold");
+        if (button) unfold(button, false);
+    });
+});
 
 // 48 marks around the Samayik photo, one for each minute
 const dial = document.querySelector(".dial");

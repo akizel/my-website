@@ -85,6 +85,17 @@ body>nav li a[aria-current]{background-size:9px 2px}
 .more a:hover{color:var(--accent)}
 .more span{display:block;font:400 1rem/1.6 var(--sans);color:var(--ink-mid)}
 
+/* The parts of a longer post, and a stitched thread along the top that grows as you read */
+.parts{max-width:41rem;margin:2rem auto 0;padding:0 1.5rem}
+.parts summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 0;border-block:1px solid var(--line);font-weight:600;cursor:pointer;list-style:none}
+.parts summary::-webkit-details-marker{display:none}
+.parts summary::after{content:"";flex:none;width:.55rem;height:.55rem;margin:-.25rem .3rem 0 0;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .3s var(--ease)}
+.parts[open] summary::after{transform:translateY(.25rem) rotate(225deg)}
+.parts ol{list-style:none;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.parts li a{display:block;padding:.55rem 0;font:400 1.2rem/1.3 var(--serif);color:inherit;text-decoration:none}
+.prose h2[id]{scroll-margin-top:1.5rem}
+.progress{display:none}
+
 /* Sign-up */
 .signup{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,6rem);align-items:center;padding:6.5rem var(--gutter);background:var(--sun);clip-path:ellipse(85% 50%)}
 article~.signup{margin-top:clamp(4rem,9vw,7rem)}
@@ -123,6 +134,24 @@ footer{margin-top:clamp(7rem,14vw,13rem)}
   .posts{padding-left:1.6rem}
   .posts a{grid-template-columns:minmax(0,1fr)}
   .posts .thumb{order:-1;width:100%;aspect-ratio:16/10}
+  /* a post in the size phones use for reading, so it takes fewer swipes */
+  .post-head{padding-top:6rem}
+  .lead{font-size:1.15rem}
+  .cover{margin-top:1.75rem}
+  .parts{margin-top:1.25rem}
+  .prose{padding-top:1.5rem;font-size:1.0625rem;line-height:1.6}
+  .prose>*+*{margin-top:1.05rem}
+  .prose h2{font-size:1.65rem;margin-top:2.4rem}
+  .prose h3{font-size:1.3rem;margin-top:1.75rem}
+  /* a quote gets the whole width, as a pause between the parts */
+  .prose blockquote{margin:2.25rem -1.5rem;padding:2rem 1.5rem;background:var(--ivory);font-size:1.5rem}
+  .prose blockquote+h2{margin-top:0}
+  .after{margin-top:2rem}
+  article~.signup{margin-top:3rem}
+  .signup{padding-block:5rem}
+  footer{margin-top:4rem}
+  .progress{display:block;position:fixed;z-index:3;left:0;top:0;width:100%;height:5px;overflow:hidden;pointer-events:none}
+  .progress i{position:absolute;inset:0;background:#fff linear-gradient(90deg,var(--accent) 65%,#0000 0) 0 1px/14px 3px repeat-x;transform:translateX(-100%)}
   .signup{grid-template-columns:minmax(0,1fr);clip-path:ellipse(150% 50%)}
 }
 

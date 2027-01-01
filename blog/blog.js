@@ -27,6 +27,40 @@ if (filter) {
     });
 }
 
+// A longer post gets a list of its parts, closed until someone wants it, and a thread that shows how far they have read
+const prose = document.querySelector(".prose");
+const heads = prose ? prose.querySelectorAll("h2") : [];
+if (heads.length > 3) {
+    const parts = document.createElement("details");
+    const list = document.createElement("ol");
+    parts.className = "parts";
+    parts.append(document.createElement("summary"), list);
+    parts.firstChild.textContent = "In this post";
+    heads.forEach(function (head, i) {
+        head.id = head.id || "part-" + (i + 1);
+        const link = document.createElement("a");
+        link.href = "#" + head.id;
+        link.textContent = head.textContent;
+        list.append(document.createElement("li"));
+        list.lastChild.append(link);
+    });
+    list.addEventListener("click", function (e) { if (e.target.closest("a")) parts.open = false; });
+    prose.before(parts);
+
+    const thread = document.createElement("div");
+    thread.className = "progress";
+    thread.setAttribute("aria-hidden", "true");
+    thread.append(document.createElement("i"));
+    document.body.append(thread);
+    const grow = function () {
+        const box = prose.getBoundingClientRect();
+        const done = Math.min(1, Math.max(0, -box.top / (box.height - innerHeight)));
+        thread.firstChild.style.transform = "translateX(" + (done - 1) * 100 + "%)";
+    };
+    addEventListener("scroll", grow, { passive: true });
+    grow();
+}
+
 // On a phone or tablet this opens its own share sheet, with WhatsApp and the rest. Elsewhere it copies the link.
 const share = document.querySelector(".share");
 const sheet = !!navigator.share && matchMedia("(pointer: coarse)").matches;
